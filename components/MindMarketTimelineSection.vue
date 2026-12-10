@@ -22,14 +22,18 @@
           <div class="lg:col-span-6 space-y-6">
 
             <h2 class="text-3xl sm:text-5xl lg:text-[3.15rem] font-extrabold text-[#0A0A0E] tracking-tight leading-[1.1] text-balance">
-              {{ isEn
+              {{ isFr
+                ? 'CODEVS conçoit des logiciels sur mesure, des bases de données haute performance et des agents IA pour la France et l\'Union Européenne.'
+                : isEn
                 ? 'CODEVS builds custom software, database architectures & AI agents led by senior engineers and software architects.'
                 : 'CODEVS desarrolla software a la medida, bases de datos de alto rendimiento e IA con ingenieros senior y arquitectos de software.'
               }}
             </h2>
 
             <p class="text-base sm:text-xl text-zinc-600 font-medium leading-relaxed max-w-xl">
-              {{ isEn
+              {{ isFr
+                ? 'Pourquoi confier votre croissance à des modèles génériques quand votre plateforme peut être conçue par des architectes logiciels seniors et des experts en bases de données ? Code propre, moteurs PostgreSQL/SQL ultra-rapides, conformité RGPD et agents IA 24/7 prêts à multiplier votre chiffre d\'affaires.'
+                : isEn
                 ? 'Why trust templates or junior freelancers when your system can be architected by senior engineers who specialize in enterprise software and database design? We deliver clean code, optimized PostgreSQL/SQL engines, autonomous 24/7 WhatsApp AI, and turn-key ERPs designed to multiply your revenue.'
                 : '¿Por qué arriesgar tu inversión con plantillas o código improvisado cuando tu plataforma puede ser creada por ingenieros senior y arquitectos de bases de datos? Entregamos código limpio, motores SQL/PostgreSQL ultra rápidos, agentes de IA 24/7 en WhatsApp y sistemas ERP listos para multiplicar tus ventas.'
               }}
@@ -38,16 +42,16 @@
             <!-- High-Conversion Buying Triggers Strip (Red, White & Black) -->
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1">
               <div class="px-3.5 py-2.5 rounded-xl bg-white text-[#0A0A0E] border-0 shadow-md">
-                <div class="text-xs font-black uppercase text-[#E7000B]">{{ isEn ? '7-Day Prototype' : 'Prototipo en 7 Días' }}</div>
-                <div class="text-[11px] font-bold text-[#0A0A0E] mt-0.5">{{ isEn ? 'See before you scale' : 'Valida antes de invertir' }}</div>
+                <div class="text-xs font-black uppercase text-[#E7000B]">{{ isFr ? 'Prototype en 7 Jours' : isEn ? '7-Day Prototype' : 'Prototipo en 7 Días' }}</div>
+                <div class="text-[11px] font-bold text-[#0A0A0E] mt-0.5">{{ isFr ? 'Validez avant d\'investir' : isEn ? 'See before you scale' : 'Valida antes de invertir' }}</div>
               </div>
               <div class="px-3.5 py-2.5 rounded-xl bg-[#0A0A0E] text-white border-0 shadow-md">
-                <div class="text-xs font-black uppercase text-white">{{ isEn ? 'DB & Code Masters' : 'Expertos en BD & SQL' }}</div>
-                <div class="text-[11px] font-bold text-zinc-300 mt-0.5">{{ isEn ? 'Zero slow queries' : 'Cero caídas o lentitud' }}</div>
+                <div class="text-xs font-black uppercase text-white">{{ isFr ? 'Experts BDD & SQL' : isEn ? 'DB & Code Masters' : 'Expertos en BD & SQL' }}</div>
+                <div class="text-[11px] font-bold text-zinc-300 mt-0.5">{{ isFr ? 'Zéro latence ni pannes' : isEn ? 'Zero slow queries' : 'Cero caídas o lentitud' }}</div>
               </div>
               <div class="col-span-2 sm:col-span-1 px-3.5 py-2.5 rounded-xl bg-white text-[#0A0A0E] border-0 shadow-md">
-                <div class="text-xs font-black uppercase text-[#E7000B]">{{ isEn ? '100% IP Guaranteed' : 'Garantía por Contrato' }}</div>
-                <div class="text-[11px] font-bold text-[#0A0A0E] mt-0.5">{{ isEn ? 'Milestone payments' : 'Pagos por avances reales' }}</div>
+                <div class="text-xs font-black uppercase text-[#E7000B]">{{ isFr ? '100% IP & RGPD' : isEn ? '100% IP Guaranteed' : 'Garantía por Contrato' }}</div>
+                <div class="text-[11px] font-bold text-[#0A0A0E] mt-0.5">{{ isFr ? 'Paiement par jalons' : isEn ? 'Milestone payments' : 'Pagos por avances reales' }}</div>
               </div>
             </div>
 
@@ -57,7 +61,7 @@
                   <i class="bi bi-arrow-up-right text-sm"></i>
                 </span>
                 <span class="mm-btn-label">
-                  {{ isEn ? 'Quote My Software Now' : 'Cotizar Mi Software Ahora' }}
+                  {{ isFr ? 'Demander un Devis Logiciel' : isEn ? 'Quote My Software Now' : 'Cotizar Mi Software Ahora' }}
                 </span>
                 <span class="mm-btn-icon -default">
                   <i class="bi bi-arrow-up-right text-sm"></i>
@@ -65,7 +69,9 @@
               </a>
 
               <a
-                :href="isEn
+                :href="isFr
+                  ? 'https://wa.me/573138066800?text=Bonjour%20CODEVS%20!%20Je%20souhaite%20chiffrer%20un%20projet%20logiciel%20ou%20base%20de%20donn%C3%A9es%20pour%20la%20France%20/%20l%27Union%20Europ%C3%A9enne.'
+                  : isEn
                   ? 'https://wa.me/573138066800?text=Hello%20CODEVS!%20I%20want%20to%20quote%20a%20custom%20software%20/%20database%20project%20with%20your%20engineering%20team.'
                   : 'https://wa.me/573138066800?text=Hola%20CODEVS,%20quiero%20cotizar%20un%20proyecto%20de%20desarrollo%20de%20software%20/%20bases%20de%20datos%20con%20su%20equipo%20de%20ingenieros.'"
                 target="_blank"
@@ -76,7 +82,7 @@
                   <i class="bi bi-whatsapp text-sm"></i>
                 </span>
                 <span class="mm-btn-label">
-                  {{ isEn ? 'WhatsApp Senior Engineer' : 'Hablar por WhatsApp' }}
+                  {{ isFr ? 'Parler à un Architecte (WhatsApp)' : isEn ? 'WhatsApp Senior Engineer' : 'Hablar por WhatsApp' }}
                 </span>
                 <span class="mm-btn-icon -default">
                   <i class="bi bi-whatsapp text-sm"></i>
@@ -100,7 +106,7 @@
                   <span class="ml-2 text-xs font-semibold text-zinc-400">codevs-engine://architecture-db-ai</span>
                 </div>
                 <span class="px-2.5 py-0.5 rounded-full bg-[#E7000B] text-white text-[10px] font-black uppercase tracking-wider">
-                  {{ isEn ? 'Sub-Second SLA' : 'Ultra Rápido' }}
+                  {{ isFr ? 'SLA < 1s' : isEn ? 'Sub-Second SLA' : 'Ultra Rápido' }}
                 </span>
               </div>
 
@@ -114,8 +120,8 @@
                     </span>
                     <span class="text-[11px] text-white font-bold tracking-wider">CLEAN CODE</span>
                   </div>
-                  <div class="text-white font-bold text-sm">{{ isEn ? 'Custom Software & AI' : 'Software a Medida & IA' }}</div>
-                  <div class="text-zinc-400 text-xs mt-0.5">{{ isEn ? 'Web, Mobile, SaaS & WhatsApp AI' : 'Web, Apps, ERP y Agentes WhatsApp 24/7' }}</div>
+                  <div class="text-white font-bold text-sm">{{ isFr ? 'Logiciel Sur Mesure & IA' : isEn ? 'Custom Software & AI' : 'Software a Medida & IA' }}</div>
+                  <div class="text-zinc-400 text-xs mt-0.5">{{ isFr ? 'Web, Mobile, SaaS & IA WhatsApp 24/7' : isEn ? 'Web, Mobile, SaaS & WhatsApp AI' : 'Web, Apps, ERP y Agentes WhatsApp 24/7' }}</div>
                 </div>
 
                 <!-- Card Node 2: Database Architecture & Senior Architects -->
@@ -126,8 +132,8 @@
                     </span>
                     <span class="text-[11px] text-[#E7000B] font-bold tracking-wider">SQL / NoSQL</span>
                   </div>
-                  <div class="text-white font-bold text-sm">{{ isEn ? 'Database Architecture' : 'Arquitectura de Bases de Datos' }}</div>
-                  <div class="text-zinc-400 text-xs mt-0.5">{{ isEn ? 'Designed by Senior DB Architects' : 'Por arquitectos senior de software y BD' }}</div>
+                  <div class="text-white font-bold text-sm">{{ isFr ? 'Architecture Bases de Données' : isEn ? 'Database Architecture' : 'Arquitectura de Bases de Datos' }}</div>
+                  <div class="text-zinc-400 text-xs mt-0.5">{{ isFr ? 'Par des architectes BDD seniors' : isEn ? 'Designed by Senior DB Architects' : 'Por arquitectos senior de software y BD' }}</div>
                 </div>
 
                 <!-- Card Node 3 (Full Width Academic & Enterprise Authority Strip) -->
@@ -138,15 +144,15 @@
                     </div>
                     <div>
                       <div class="text-white font-bold text-xs sm:text-sm">
-                        {{ isEn ? 'Engineering + Academic Rigor (PostgreSQL • Spring Boot • Nuxt)' : 'Rigor Académico + Empresarial (PostgreSQL • Spring Boot • Nuxt)' }}
+                        {{ isFr ? 'Rigueur d\'Ingénierie & RGPD (PostgreSQL • Spring Boot • Nuxt)' : isEn ? 'Engineering + Academic Rigor (PostgreSQL • Spring Boot • Nuxt)' : 'Rigor Académico + Empresarial (PostgreSQL • Spring Boot • Nuxt)' }}
                       </div>
                       <div class="text-zinc-300 text-[11px] mt-0.5">
-                        {{ isEn ? 'We build enterprise software AND train teams in programming & databases' : 'Desarrollamos tu plataforma y formamos equipos en programación y bases de datos' }}
+                        {{ isFr ? 'Nous concevons vos plateformes critiques pour la France et l\'Union Européenne' : isEn ? 'We build enterprise software AND train teams in programming & databases' : 'Desarrollamos tu plataforma y formamos equipos en programación y bases de datos' }}
                       </div>
                     </div>
                   </div>
                   <NuxtLink to="/proyectos/sin-huellas" class="hidden sm:inline-flex px-3.5 py-1.5 rounded-full bg-white hover:bg-[#E7000B] text-[#0A0A0E] hover:text-white text-xs font-bold shrink-0 transition-colors">
-                    {{ isEn ? 'See Case →' : 'Ver Caso →' }}
+                    {{ isFr ? 'Voir le Cas →' : isEn ? 'See Case →' : 'Ver Caso →' }}
                   </NuxtLink>
                 </div>
               </div>
@@ -213,7 +219,7 @@
             class="hidden md:flex absolute top-[26%] right-0 sm:right-2 lg:right-4 z-20 px-5 py-3 rounded-full bg-[#0A0A0E] border-0 shadow-2xl rotate-[6deg] items-center gap-2.5 text-white font-black text-sm"
           >
             <i class="bi bi-mortarboard-fill text-[#E7000B]"></i>
-            <span>{{ isEn ? 'Senior Software & DB Architects' : 'Arquitectos de Software y BD' }}</span>
+            <span>{{ isFr ? 'Architectes Logiciels & BDD' : isEn ? 'Senior Software & DB Architects' : 'Arquitectos de Software y BD' }}</span>
           </div>
 
           <!-- Sticker 3: AI LegalTech Badge -->
@@ -222,7 +228,7 @@
             class="hidden md:flex absolute top-[51%] left-0 sm:left-2 lg:left-4 z-20 px-5 py-3 rounded-2xl bg-[#E7000B] border-0 shadow-2xl rotate-[-5deg] items-center gap-2.5 text-white font-black text-sm"
           >
             <i class="bi bi-whatsapp text-lg"></i>
-            <span>{{ isEn ? '24/7 AI Agents' : 'Agentes IA 24/7' }}</span>
+            <span>{{ isFr ? 'Agents IA 24/7' : isEn ? '24/7 AI Agents' : 'Agentes IA 24/7' }}</span>
           </div>
 
           <!-- Sticker 4: 100% IP Shield -->
@@ -333,7 +339,10 @@
           <div class="lg:col-span-6 lg:sticky lg:top-28 space-y-6">
 
             <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#0A0A0E] tracking-tight leading-[1.08]">
-              <template v-if="isEn">
+              <template v-if="isFr">
+                Quelques chiffres derrière l'<strong class="mm-wave-word font-black text-[#E7000B]">impact</strong> que nous livrons.
+              </template>
+              <template v-else-if="isEn">
                 A few numbers behind the <strong class="mm-wave-word font-black text-[#E7000B]">impact</strong> we deliver.
               </template>
               <template v-else>
@@ -342,7 +351,9 @@
             </h2>
 
             <p class="text-base sm:text-xl text-zinc-600 font-medium leading-relaxed max-w-lg pt-2">
-              {{ isEn
+              {{ isFr
+                ? 'Ces chiffres dépassent le simple bilan technique. Ils traduisent des milliers d\'heures opérationnelles économisées, des requêtes SQL optimisées à la milliseconde et un ROI mesurable pour nos clients en France, en Europe et aux Amériques.'
+                : isEn
                 ? 'These numbers are more than milestones. They represent operational hours saved for law firms and enterprises, optimized database queries, and the real-world ROI our software creates for you.'
                 : 'Estas cifras son más que hitos técnicos. Representan miles de horas operativas ahorradas a firmas legales y empresas, bases de datos optimizadas al milisegundo y retorno de inversión real.'
               }}
@@ -356,7 +367,7 @@
                 <span class="w-10 h-10 rounded-full bg-zinc-800 text-white font-black text-xs flex items-center justify-center border-2 border-[#F7F7FA]">AF</span>
               </div>
               <div class="text-xs sm:text-sm font-bold text-[#0A0A0E]">
-                {{ isEn ? 'Trusted by Sin Huellas, Moments Gallery & 45+ partners' : 'Respaldado por Sin Huellas, Moments Gallery y +45 aliados' }}
+                {{ isFr ? 'Approuvé par Sin Huellas, Moments Gallery & +45 partenaires' : isEn ? 'Trusted by Sin Huellas, Moments Gallery & 45+ partners' : 'Respaldado por Sin Huellas, Moments Gallery y +45 aliados' }}
               </div>
             </div>
 
@@ -366,7 +377,7 @@
                   <i class="bi bi-arrow-up-right text-sm"></i>
                 </span>
                 <span class="mm-btn-label">
-                  {{ isEn ? 'Request Free Architecture Audit' : 'Solicitar Diagnóstico Gratuito' }}
+                  {{ isFr ? 'Demander un Audit d\'Architecture Gratuit' : isEn ? 'Request Free Architecture Audit' : 'Solicitar Diagnóstico Gratuito' }}
                 </span>
                 <span class="mm-btn-icon -default">
                   <i class="bi bi-arrow-up-right text-sm"></i>
@@ -438,12 +449,14 @@
 
         <div class="container mx-auto max-w-5xl relative z-10 text-center space-y-8">
           <h2 class="text-5xl sm:text-7xl lg:text-[5.5rem] font-extrabold text-white tracking-tight leading-[1.02]">
-            {{ isEn ? 'Ready when' : '¡Listos cuando' }}<br />
-            <span class="text-[#0A0A0E] bg-white px-5 py-1 rounded-3xl inline-block mt-2 shadow-lg">{{ isEn ? 'you are!' : 'tú lo estés!' }}</span>
+            {{ isFr ? 'Prêts quand' : isEn ? 'Ready when' : '¡Listos cuando' }}<br />
+            <span class="text-[#0A0A0E] bg-white px-5 py-1 rounded-3xl inline-block mt-2 shadow-lg">{{ isFr ? 'vous l\'êtes !' : isEn ? 'you are!' : 'tú lo estés!' }}</span>
           </h2>
 
           <p class="text-lg sm:text-2xl text-white/95 font-medium max-w-3xl mx-auto leading-relaxed text-balance">
-            {{ isEn
+            {{ isFr
+              ? 'Que vous ayez besoin d\'un logiciel sur mesure, d\'optimisation de bases de données haute charge, d\'agents IA 24/7 ou d\'une escouade dédiée pour la France et l\'UE, nous passons de l\'idée à la production en un temps record.'
+              : isEn
               ? 'Whether you need custom software, high-concurrency database optimization, 24/7 WhatsApp AI, or corporate technical training, we take you from idea to production in record time.'
               : 'Ya sea que necesites desarrollo de software a la medida, arquitectura de bases de datos, agentes de IA en WhatsApp o formación técnica especializada, llevamos tu proyecto a producción en tiempo récord.'
             }}
@@ -453,13 +466,15 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left max-w-4xl mx-auto pt-2">
             <div class="p-6 rounded-2xl bg-[#0A0A0E] border-0 shadow-2xl">
               <div class="text-xs font-black text-[#E7000B] uppercase tracking-wider">
-                {{ isEn ? 'STEP 01 • TODAY (FREE)' : 'PASO 01 • HOY (GRATIS)' }}
+                {{ isFr ? 'ÉTAPE 01 • AUJOURD\'HUI (GRATUIT)' : isEn ? 'STEP 01 • TODAY (FREE)' : 'PASO 01 • HOY (GRATIS)' }}
               </div>
               <div class="text-lg font-extrabold text-white mt-1">
-                {{ isEn ? '15-Min Technical Diagnosis' : 'Diagnóstico Técnico en 15 Min' }}
+                {{ isFr ? 'Diagnostic Technique en 15 Min' : isEn ? '15-Min Technical Diagnosis' : 'Diagnóstico Técnico en 15 Min' }}
               </div>
               <p class="text-xs sm:text-sm text-zinc-300 mt-1.5 leading-relaxed">
-                {{ isEn
+                {{ isFr
+                  ? 'Échangez directement avec un Architecte Senior & Lead BDD. Nous cadrons périmètre, délais et budget exact.'
+                  : isEn
                   ? 'Talk directly with a Senior Architect & DB Lead. We map your scope, ROI, and exact investment.'
                   : 'Hablas directo con un Arquitecto Senior y Especialista en BD. Definimos alcance, tiempos y presupuesto exacto.'
                 }}
@@ -468,13 +483,15 @@
 
             <div class="p-6 rounded-2xl bg-white text-[#0A0A0E] border-0 shadow-2xl">
               <div class="text-xs font-black text-[#E7000B] uppercase tracking-wider">
-                {{ isEn ? 'STEP 02 • IN 7 DAYS' : 'PASO 02 • EN 7 DÍAS' }}
+                {{ isFr ? 'ÉTAPE 02 • EN 7 JOURS' : isEn ? 'STEP 02 • IN 7 DAYS' : 'PASO 02 • EN 7 DÍAS' }}
               </div>
               <div class="text-lg font-extrabold text-[#0A0A0E] mt-1">
-                {{ isEn ? 'Interactive Prototype & DB Model' : 'Prototipo Interactivo y Modelo BD' }}
+                {{ isFr ? 'Prototype Interactif & Modèle BDD' : isEn ? 'Interactive Prototype & DB Model' : 'Prototipo Interactivo y Modelo BD' }}
               </div>
               <p class="text-xs sm:text-sm text-zinc-600 mt-1.5 leading-relaxed">
-                {{ isEn
+                {{ isFr
+                  ? 'Vous testez les écrans réels et validez l\'architecture de base de données avant le développement complet.'
+                  : isEn
                   ? 'You test the real screens and database architecture before full-scale development even begins.'
                   : 'Pruebas las pantallas reales y validamos el modelo de base de datos antes de programar a gran escala.'
                 }}
@@ -483,13 +500,15 @@
 
             <div class="p-6 rounded-2xl bg-[#0A0A0E] border-0 shadow-2xl">
               <div class="text-xs font-black text-[#E7000B] uppercase tracking-wider">
-                {{ isEn ? 'STEP 03 • TURN-KEY DELIVERY' : 'PASO 03 • ENTREGA LLAVE EN MANO' }}
+                {{ isFr ? 'ÉTAPE 03 • CLÉ EN MAIN' : isEn ? 'STEP 03 • TURN-KEY DELIVERY' : 'PASO 03 • ENTREGA LLAVE EN MANO' }}
               </div>
               <div class="text-lg font-extrabold text-white mt-1">
-                {{ isEn ? '100% IP + Milestone Guarantee' : 'Código 100% Tuyo + Garantía' }}
+                {{ isFr ? '100% Propriété IP + Garantie' : isEn ? '100% IP + Milestone Guarantee' : 'Código 100% Tuyo + Garantía' }}
               </div>
               <p class="text-xs sm:text-sm text-zinc-300 mt-1.5 leading-relaxed">
-                {{ isEn
+                {{ isFr
+                  ? 'Livraisons hebdomadaires vérifiables, déploiement cloud UE conforme RGPD, formation et cession totale du code.'
+                  : isEn
                   ? 'Weekly sprint deliveries, cloud deployment, team training, and 100% source code ownership.'
                   : 'Entregas semanales verificables, despliegue en la nube, capacitación a tu equipo y propiedad intelectual total.'
                 }}
@@ -503,7 +522,7 @@
                 <i class="bi bi-arrow-up-right text-sm"></i>
               </span>
               <span class="mm-btn-label">
-                {{ isEn ? 'Get My Custom Quote Now' : 'Cotizar Mi Proyecto Ahora' }}
+                {{ isFr ? 'Obtenir mon Devis Sur Mesure' : isEn ? 'Get My Custom Quote Now' : 'Cotizar Mi Proyecto Ahora' }}
               </span>
               <span class="mm-btn-icon -default">
                 <i class="bi bi-arrow-up-right text-sm"></i>
@@ -511,7 +530,9 @@
             </a>
 
             <a
-              :href="isEn
+              :href="isFr
+                ? 'https://wa.me/573138066800?text=Bonjour%20CODEVS%20!%20Je%20souhaite%20planifier%20mon%20diagnostic%20technique%20gratuit%20de%2015%20minutes.'
+                : isEn
                 ? 'https://wa.me/573138066800?text=Hello%20CODEVS!%20I%20would%20like%20to%20schedule%20my%20free%2015-minute%20technical%20diagnosis.'
                 : 'https://wa.me/573138066800?text=Hola%20CODEVS,%20quiero%20agendar%20mi%20diagn%C3%B3stico%20t%C3%A9cnico%20gratuito%20de%2015%20minutos.'"
               target="_blank"
@@ -522,7 +543,7 @@
                 <i class="bi bi-whatsapp text-sm"></i>
               </span>
               <span class="mm-btn-label">
-                {{ isEn ? 'Chat on WhatsApp (< 5 min)' : 'Cotizar por WhatsApp (< 5 min)' }}
+                {{ isFr ? 'Échanger sur WhatsApp (< 5 min)' : isEn ? 'Chat on WhatsApp (< 5 min)' : 'Cotizar por WhatsApp (< 5 min)' }}
               </span>
               <span class="mm-btn-icon -default">
                 <i class="bi bi-whatsapp text-sm"></i>
@@ -534,15 +555,15 @@
           <div class="pt-10 mt-8 border-t border-white/25 grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm sm:text-base font-bold text-white">
             <div class="flex items-center justify-center gap-2">
               <i class="bi bi-check-circle-fill text-white"></i>
-              <span>{{ isEn ? 'Senior Engineers & DB Architects' : 'Ingenieros Senior y Arquitectos de BD' }}</span>
+              <span>{{ isFr ? 'Architectes Seniors & Experts BDD' : isEn ? 'Senior Engineers & DB Architects' : 'Ingenieros Senior y Arquitectos de BD' }}</span>
             </div>
             <div class="flex items-center justify-center gap-2">
               <i class="bi bi-check-circle-fill text-white"></i>
-              <span>{{ isEn ? 'Milestone-based payments' : 'Pagos seguros por avances entregados' }}</span>
+              <span>{{ isFr ? 'Paiements sécurisés par jalons' : isEn ? 'Milestone-based payments' : 'Pagos seguros por avances entregados' }}</span>
             </div>
             <div class="flex items-center justify-center gap-2">
               <i class="bi bi-check-circle-fill text-white"></i>
-              <span>{{ isEn ? '100% proprietary IP ownership' : '100% código propietario sin plantillas' }}</span>
+              <span>{{ isFr ? '100% code propriétaire & RGPD' : isEn ? '100% proprietary IP ownership' : '100% código propietario sin plantillas' }}</span>
             </div>
           </div>
         </div>
@@ -562,6 +583,7 @@ import RocketScroll from '~/components/ui/RocketScroll.vue';
 const NuxtLinkComponent = resolveComponent('NuxtLink');
 const route = useRoute();
 const isEn = computed(() => route.path.startsWith('/en'));
+const isFr = computed(() => route.path.startsWith('/fr'));
 
 const rootRef = ref(null);
 const timelineSectionRef = ref(null);
@@ -575,6 +597,58 @@ let handleResize = null;
 
 // 4 Story Tiles along "The Thread" (Strict Red #E7000B & Carbon Black #0A0A0E Alternating Palette)
 const timelineTiles = computed(() => {
+  if (isFr.value) {
+    return [
+      {
+        badge: '01 • Logiciel & Bases de Données Unifiés',
+        title: 'Fini le chaos technique.',
+        description: 'Bases de données lentes, tableurs manuels, prospects WhatsApp sans réponse et outils cloisonnés vous coûtent des ventes chaque jour. Chez CODEVS, nous unifions toute votre architecture logicielle : zéro friction, zéro template — uniquement de l\'ingénierie full-stack conçue pour performer.',
+        chips: ['Spring Boot', 'Nuxt 3 / Vue', 'PostgreSQL & SQL', 'AWS & Docker UE'],
+        accentColor: '#E7000B',
+        badgeTextColor: '#ffffff',
+        btnVariant: '',
+        ctaLabel: 'Chiffrer Mon Logiciel',
+        ctaLink: '#contact',
+        isInternal: false
+      },
+      {
+        badge: '02 • Architectes Logiciels Seniors',
+        title: 'Conçu par des architectes logiciels & experts BDD.',
+        description: 'Notre équipe réunit des architectes logiciels seniors maîtrisant les algorithmes, le cloud et les bases de données relationnelles/NoSQL. Qu\'il s\'agisse de bâtir un ERP métier, d\'optimiser des requêtes PostgreSQL critiques ou d\'accompagner vos équipes en France et en Europe, vous obtenez rigueur et vélocité.',
+        chips: ['Architectes Seniors', 'Modélisation BDD', 'Optimisation SQL', 'Prototype en 7 Jours'],
+        accentColor: '#0A0A0E',
+        badgeTextColor: '#ffffff',
+        btnVariant: '-dark',
+        ctaLabel: 'Explorer Nos Solutions',
+        ctaLink: '#services',
+        isInternal: false
+      },
+      {
+        badge: '03 • ROI Sectoriel Prouvé',
+        title: 'Nous parlons le langage de votre métier.',
+        description: 'De la LegalTech pour des cabinets comme Sin Huellas Nuevas Oportunidades (+70% de temps opérationnel économisé grâce à nos agents IA WhatsApp 24/7 et ERP/CRM juridique) aux marketplaces comme Moments Gallery. Nos ingénieurs transforment votre logique métier en avantage compétitif.',
+        chips: ['Cabinet Sin Huellas', '+70% Temps Économisé', 'IA WhatsApp 24/7', 'ERP & CRM Métier'],
+        accentColor: '#E7000B',
+        badgeTextColor: '#ffffff',
+        btnVariant: '',
+        ctaLabel: 'Lire l\'Étude de Cas Sin Huellas',
+        ctaLink: '/proyectos/sin-huellas',
+        isInternal: true
+      },
+      {
+        badge: '04 • Livraison Sécurisée UE & France',
+        title: 'Échelle européenne, RGPD & 100% votre IP.',
+        description: 'Que vous digitalisiez une PME en France ou déployiez un SaaS multi-tenant dans toute l\'Union Européenne, nous sécurisons votre investissement par contrat : conformité RGPD native, paiements par jalons, Core Web Vitals sub-seconde et cession totale de la propriété intellectuelle.',
+        chips: ['Conformité RGPD', '100% Propriété IP', '99.9% Uptime Cloud UE', 'Garantie Contractuelle'],
+        accentColor: '#0A0A0E',
+        badgeTextColor: '#ffffff',
+        btnVariant: '-dark',
+        ctaLabel: 'Lancer Mon Projet',
+        ctaLink: '#contact',
+        isInternal: false
+      }
+    ];
+  }
   if (isEn.value) {
     return [
       {
@@ -682,6 +756,54 @@ const timelineTiles = computed(() => {
 
 // 4 Stacking Stat Cards (Strict Red #E7000B, Pure White #FFFFFF & Carbon Black #0A0A0E)
 const numberCards = computed(() => {
+  if (isFr.value) {
+    return [
+      {
+        tag: 'Efficacité Opérationnelle • LegalTech IA',
+        number: '+70%',
+        numberColor: '#E7000B',
+        description: 'De temps opérationnel économisé au quotidien dans la gestion des dossiers et clients — prouvé en production chez le cabinet Sin Huellas.',
+        bg: '#ffffff',
+        textColor: '#0A0A0E',
+        iconBg: '#E7000B',
+        iconColor: '#ffffff',
+        icon: 'bi bi-graph-up-arrow'
+      },
+      {
+        tag: 'Omnicanalité Autonome • WhatsApp API',
+        number: '25+ h',
+        numberColor: '#ffffff',
+        description: 'D\'heures hebdomadaires gagnées par juriste et équipe métier grâce à nos agents IA 24/7 de qualification, relance et routage CRM.',
+        bg: '#0A0A0E',
+        textColor: '#ffffff',
+        iconBg: '#E7000B',
+        iconColor: '#ffffff',
+        icon: 'bi bi-robot'
+      },
+      {
+        tag: 'Logiciel, BDD & IA • France, UE & Amériques',
+        number: '45+',
+        numberColor: '#ffffff',
+        description: 'Plateformes web, bases de données haute concurrence, ERP d\'entreprise et startups développés par nos architectes logiciels seniors.',
+        bg: '#E7000B',
+        textColor: '#ffffff',
+        iconBg: '#0A0A0E',
+        iconColor: '#ffffff',
+        icon: 'bi bi-rocket-takeoff-fill'
+      },
+      {
+        tag: 'Performance, RGPD & Propriété Intellectuelle',
+        number: '100%',
+        numberColor: '#E7000B',
+        description: 'Propriété intellectuelle intégrale et architecture sur mesure conforme RGPD, conçue pour charger en moins d\'une seconde.',
+        bg: '#ffffff',
+        textColor: '#0A0A0E',
+        iconBg: '#0A0A0E',
+        iconColor: '#ffffff',
+        icon: 'bi bi-lightning-charge-fill'
+      }
+    ];
+  }
   if (isEn.value) {
     return [
       {

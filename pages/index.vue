@@ -92,7 +92,9 @@ useJsonld(() => [
     'areaServed': [
       { '@type': 'Country', 'name': 'Colombia' },
       { '@type': 'AdministrativeArea', 'name': 'Latinoamérica' },
-      { '@type': 'Country', 'name': 'United States' }
+      { '@type': 'Country', 'name': 'United States' },
+      { '@type': 'Country', 'name': 'France' },
+      { '@type': 'AdministrativeArea', 'name': 'European Union' }
     ],
     'aggregateRating': {
       '@type': 'AggregateRating',

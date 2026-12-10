@@ -44,16 +44,21 @@
               </span>
             </h1>
 
-            <!-- Kinetic Rotating Title Estilo Huge Inc -->
-            <div class="flex items-center flex-wrap gap-2 text-base sm:text-xl font-bold text-white/90">
-              <span>Creamos tecnología que multiplica las ventas de</span>
-              <span class="relative inline-block text-[#E7000B] overflow-hidden h-[1.3em] min-w-[130px] sm:min-w-[160px] text-left">
-                <Transition name="huge-slide" mode="out-in">
-                  <span :key="currentRotatingWord" class="inline-block font-black underline decoration-red-600/50 decoration-2 underline-offset-4">
-                    {{ currentRotatingWord }}
-                  </span>
-                </Transition>
-              </span>
+            <!-- Kinetic Rotating Title de Alto Impacto (Estructura de 2 líneas fijas: Cero Layout Shift) -->
+            <div class="py-1">
+              <div class="text-lg sm:text-2xl lg:text-[1.65rem] font-extrabold tracking-tight leading-snug">
+                <span class="block text-white/95">Creamos tecnología que multiplica las ventas de</span>
+                <span class="relative block text-[#E7000B] overflow-hidden h-[1.35em] text-left mt-0.5">
+                  <Transition name="huge-slide" mode="out-in">
+                    <span
+                      :key="currentRotatingWord"
+                      class="inline-block font-black bg-gradient-to-r from-red-500 via-rose-500 to-red-400 bg-clip-text text-transparent underline decoration-red-600/40 decoration-2 underline-offset-8"
+                    >
+                      {{ currentRotatingWord }}
+                    </span>
+                  </Transition>
+                </span>
+              </div>
             </div>
 
             <!-- Párrafo Descriptivo con Alta Autoridad Académica y de Negocio -->
@@ -174,8 +179,14 @@ import 'swiper/css/pagination';
 
 let rotateInterval = null;
 
-// Kinetic Rotating Words Estilo Huge Inc
-const rotatingWords = ['empresas líderes.', 'firmas de abogados.', 'startups de alto impacto.', 'operaciones complejas.', 'ecosistemas cloud.'];
+// Kinetic Rotating Words Estilo Huge Inc (Alto Impacto)
+const rotatingWords = [
+  'ecosistemas cloud.',
+  'startups de alto impacto.',
+  'operaciones complejas.',
+  'firmas de abogados.',
+  'empresas líderes.'
+];
 const currentWordIndex = ref(0);
 const currentRotatingWord = computed(() => rotatingWords[currentWordIndex.value]);
 

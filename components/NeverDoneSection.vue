@@ -8,9 +8,11 @@
     <div class="container mx-auto px-6 sm:px-12 max-w-7xl relative z-20">
       <div class="max-w-3xl space-y-3">
         <h2 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.08]">
-          {{ isEn 
-            ? 'We co-create the future with our partners, measure real impact, and continuously innovate.' 
-            : 'Co-creamos el futuro con nuestros clientes, medimos el impacto y volvemos a innovar.' 
+          {{ isFr
+            ? 'Nous co-créons l\'avenir avec nos partenaires en France et en Europe, mesurons l\'impact réel et innovons sans relâche.'
+            : isEn
+            ? 'We co-create the future with our partners, measure real impact, and continuously innovate.'
+            : 'Co-creamos el futuro con nuestros clientes, medimos el impacto y volvemos a innovar.'
           }}
         </h2>
       </div>
@@ -79,9 +81,9 @@
 
       <div class="flex items-center justify-between text-xs text-zinc-400">
         <span class="flex items-center gap-2">
-          <span>{{ isEn ? 'Scroll down to explore case showcase' : 'Desplaza para explorar proyectos destacados' }}</span>
+          <span>{{ isFr ? 'Faites défiler pour explorer nos réalisations' : isEn ? 'Scroll down to explore case showcase' : 'Desplaza para explorar proyectos destacados' }}</span>
         </span>
-        <span class="font-mono uppercase tracking-widest text-zinc-500">
+        <span class="uppercase tracking-widest text-zinc-500">
           CODEVS // 01 — 07
         </span>
       </div>
@@ -98,6 +100,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const route = useRoute();
 const isEn = computed(() => route.path.startsWith('/en'));
+const isFr = computed(() => route.path.startsWith('/fr'));
 
 const sectionRef = ref(null);
 const cardsTrack = ref(null);
@@ -222,7 +225,66 @@ const englishCards = [
   }
 ];
 
-const currentCards = computed(() => isEn.value ? englishCards : spanishCards);
+const frenchCards = [
+  {
+    brand: 'Sin Huellas (Cabinet Juridique)',
+    category: 'LegalTech • IA & ERP',
+    title: 'LegalTech, ERP & Suite Omnicanale IA pour transformer les opérations.',
+    subtitle: 'Réingénierie complète : agents juridiques IA 24/7 sur WhatsApp Cloud API et gestion centralisée des dossiers.',
+    image: '/assets/img/projects/sin-huellas.jpg',
+    link: '/proyectos/sin-huellas'
+  },
+  {
+    brand: 'Ingénierie & Cloud (FR / UE)',
+    category: 'Architecture Logicielle',
+    title: 'Évolution continue. Multiples secteurs. Réinvention permanente.',
+    subtitle: 'Partenariats techniques stratégiques conformes RGPD pour propulser les entreprises européennes.',
+    image: '/img/working-2.jpg',
+    link: '/fr/services/developpement-logiciel'
+  },
+  {
+    brand: 'Alacranes AFC',
+    category: 'Plateforme Web & Identité',
+    title: 'Défier les codes avec une identité digitale sportive à fort impact.',
+    subtitle: 'Plateforme officielle avec catalogue de merchandising interactif et vitrine partenaires.',
+    image: '/assets/img/projects/alacranes.jpg',
+    link: '/proyectos/alacranes-afc'
+  },
+  {
+    brand: 'Systèmes d\'Entreprise',
+    category: 'SaaS & APIs Cloud',
+    title: 'Développer des écosystèmes numériques intelligents à haute charge.',
+    subtitle: 'Architecture évolutive Spring Boot & Nuxt conçue pour des opérations critiques haute disponibilité.',
+    image: '/img/working-4.jpg',
+    link: '/servicios/automatizaciones-omnicanalidad'
+  },
+  {
+    brand: 'Moments Gallery',
+    category: 'Startup Tech • Marketplace',
+    title: 'Incuber des startups dès le jour 1 : marketplace de photographie événementielle.',
+    subtitle: 'Plateforme transactionnelle haute concurrence avec paiements automatisés et livraison instantanée.',
+    image: '/assets/img/projects/moments.jpg',
+    link: '/proyectos/moments-gallery'
+  },
+  {
+    brand: 'IPTV Max UI',
+    category: 'Design UX/UI & Interfaces TV',
+    title: 'Concevoir des interfaces modernes avec une précision millimétrique.',
+    subtitle: 'Design UX/UI de haute volée pensé pour une navigation fluide sur écrans interactifs.',
+    image: '/img/UI/pantalla-principal.png',
+    link: '/proyectos/iptv-max-ui'
+  },
+  {
+    brand: 'IPTV Max Player',
+    category: 'Streaming & Moteur Vidéo',
+    title: 'Moteur de streaming ultra-basse latence calibré pour du 60 FPS.',
+    subtitle: 'Lecteur vidéo natif avec gestion optimisée du tampon pour des audiences exigeantes.',
+    image: '/img/iptv/iptv-max.png',
+    link: '/proyectos/iptv-max-player'
+  }
+];
+
+const currentCards = computed(() => isFr.value ? frenchCards : isEn.value ? englishCards : spanishCards);
 
 onMounted(() => {
   if (import.meta.client) {

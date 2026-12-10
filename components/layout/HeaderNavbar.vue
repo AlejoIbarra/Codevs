@@ -4,7 +4,7 @@
       <HeaderTitle />
 
       <!-- Botón Hamburguesa Móvil -->
-      <button @click="toggleMenu" class="lg:hidden focus:outline-none z-50 mr-2 p-1 rounded-lg border border-white/10 bg-zinc-900" aria-label="Abrir menú">
+      <button @click="toggleMenu" class="lg:hidden focus:outline-none z-50 mr-2 p-1 rounded-lg border border-white/10 bg-zinc-900" :aria-label="menuAriaLabel">
         <div class="hamburger" :class="{ open: isMenuOpen }">
           <svg viewBox="0 0 32 32" class="w-6 h-6">
             <path class="line line-top-bottom"
@@ -22,18 +22,33 @@
           :title="option.title" :url="option.url" :isSelected="option.url === currentRoute" />
       </nav>
 
-      <!-- CTA Botón Desktop -->
+      <!-- CTA Botón Desktop + Selector de Idioma ES / EN / FR -->
       <div class="hidden lg:flex items-center gap-3">
-        <NuxtLink :to="isEnglish ? '/' : '/en'"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900/80 hover:border-red-500/40 text-xs font-bold transition-colors"
-          :title="isEnglish ? 'Ver versión en Español' : 'Switch to US English site'">
-          <span :class="isEnglish ? 'text-zinc-500 hover:text-white' : 'text-red-500 font-extrabold'">ES</span>
-          <span class="text-zinc-600">/</span>
-          <span :class="isEnglish ? 'text-red-500 font-extrabold' : 'text-zinc-500 hover:text-white'">EN</span>
-        </NuxtLink>
+        <div class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900/80 text-xs font-bold">
+          <NuxtLink
+            to="/"
+            class="px-1 transition-colors"
+            :class="locale === 'es' ? 'text-red-500 font-extrabold' : 'text-zinc-500 hover:text-white'"
+            title="Versión en Español"
+          >ES</NuxtLink>
+          <span class="text-zinc-700">/</span>
+          <NuxtLink
+            to="/en"
+            class="px-1 transition-colors"
+            :class="locale === 'en' ? 'text-red-500 font-extrabold' : 'text-zinc-500 hover:text-white'"
+            title="Switch to English (US)"
+          >EN</NuxtLink>
+          <span class="text-zinc-700">/</span>
+          <NuxtLink
+            to="/fr"
+            class="px-1 transition-colors"
+            :class="locale === 'fr' ? 'text-red-500 font-extrabold' : 'text-zinc-500 hover:text-white'"
+            title="Version Française (France & UE)"
+          >FR</NuxtLink>
+        </div>
 
-        <a :href="isEnglish ? '/en#contact' : '/#contact'" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E7000B] hover:bg-red-700 text-white hover:text-white text-sm font-semibold transition-all duration-300 shadow-lg shadow-red-950/40">
-          <span>{{ isEnglish ? 'Hire Engineers' : 'Iniciar Proyecto' }}</span>
+        <a :href="ctaHref" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E7000B] hover:bg-red-700 text-white hover:text-white text-sm font-semibold transition-all duration-300 shadow-lg shadow-red-950/40">
+          <span>{{ ctaLabel }}</span>
           <i class="bi bi-arrow-up-right text-xs"></i>
         </a>
       </div>
@@ -47,12 +62,28 @@
           :title="option.title" :url="option.url" :isSelected="option.url === currentRoute" @click="isMenuOpen = false" />
         
         <div class="pt-4 border-t border-white/10 flex flex-col gap-3">
-          <NuxtLink :to="isEnglish ? '/' : '/en'" @click="isMenuOpen = false"
-            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-900 text-xs font-bold text-white">
-            <span>{{ isEnglish ? 'Cambiar a Español 🇨🇴' : 'Switch to English (US) 🇺🇸' }}</span>
-          </NuxtLink>
-          <a :href="isEnglish ? '/en#contact' : '/#contact'" @click="isMenuOpen = false" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#E7000B] hover:bg-red-700 text-white hover:text-white text-sm font-semibold">
-            <span>{{ isEnglish ? 'Hire Engineers' : 'Iniciar Proyecto' }}</span>
+          <div class="grid grid-cols-3 gap-2">
+            <NuxtLink
+              to="/"
+              @click="isMenuOpen = false"
+              class="inline-flex items-center justify-center py-2.5 rounded-xl border text-xs font-bold transition-colors"
+              :class="locale === 'es' ? 'border-red-500/50 bg-red-600/20 text-white' : 'border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-white'"
+            >ES</NuxtLink>
+            <NuxtLink
+              to="/en"
+              @click="isMenuOpen = false"
+              class="inline-flex items-center justify-center py-2.5 rounded-xl border text-xs font-bold transition-colors"
+              :class="locale === 'en' ? 'border-red-500/50 bg-red-600/20 text-white' : 'border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-white'"
+            >EN</NuxtLink>
+            <NuxtLink
+              to="/fr"
+              @click="isMenuOpen = false"
+              class="inline-flex items-center justify-center py-2.5 rounded-xl border text-xs font-bold transition-colors"
+              :class="locale === 'fr' ? 'border-red-500/50 bg-red-600/20 text-white' : 'border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-white'"
+            >FR</NuxtLink>
+          </div>
+          <a :href="ctaHref" @click="isMenuOpen = false" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#E7000B] hover:bg-red-700 text-white hover:text-white text-sm font-semibold">
+            <span>{{ ctaLabel }}</span>
             <i class="bi bi-arrow-up-right text-xs"></i>
           </a>
         </div>
@@ -68,7 +99,11 @@ import HeaderTitle from '~/components/common/Title.vue';
 import BaseButtonNavbarLanding from '~/components/common/BaseButtonNavbarLanding.vue';
 
 const route = useRoute();
-const isEnglish = computed(() => route?.path ? route.path.startsWith('/en') : false);
+const locale = computed(() => {
+  if (route?.path?.startsWith('/fr')) return 'fr';
+  if (route?.path?.startsWith('/en')) return 'en';
+  return 'es';
+});
 
 const isMenuOpen = ref(false);
 const toggleMenu = () => {
@@ -99,7 +134,40 @@ const englishOptions = [
   { title: "Contact", url: "/en#contact", highlight: false }
 ];
 
-const options = computed(() => isEnglish.value ? englishOptions : spanishOptions);
+const frenchOptions = [
+  { title: "Accueil", url: "/fr#hero", highlight: false },
+  { title: "Expertise", url: "/fr#about", highlight: false },
+  { title: "Clients", url: "/fr#clients", highlight: false },
+  { title: "Solutions", url: "/fr#services", highlight: false },
+  { title: "Réalisations", url: "/fr#portfolio", highlight: false },
+  { title: "Carrières", url: "/fr/carrieres", highlight: false },
+  { title: "Blog", url: "/blog", highlight: false },
+  { title: "Contact", url: "/fr#contact", highlight: false }
+];
+
+const options = computed(() => {
+  if (locale.value === 'fr') return frenchOptions;
+  if (locale.value === 'en') return englishOptions;
+  return spanishOptions;
+});
+
+const ctaHref = computed(() => {
+  if (locale.value === 'fr') return '/fr#contact';
+  if (locale.value === 'en') return '/en#contact';
+  return '/#contact';
+});
+
+const ctaLabel = computed(() => {
+  if (locale.value === 'fr') return 'Lancer un Projet';
+  if (locale.value === 'en') return 'Hire Engineers';
+  return 'Iniciar Proyecto';
+});
+
+const menuAriaLabel = computed(() => {
+  if (locale.value === 'fr') return 'Ouvrir le menu';
+  if (locale.value === 'en') return 'Open menu';
+  return 'Abrir menú';
+});
 </script>
 
 <style scoped>

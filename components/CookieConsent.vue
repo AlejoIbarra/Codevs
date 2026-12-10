@@ -18,10 +18,10 @@
             </div>
             <div>
               <h3 class="text-base font-bold text-white tracking-wide">
-                Privacidad & Cookies
+                {{ t.title }}
               </h3>
               <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
-                Utilizamos cookies propias y de terceros para optimizar la velocidad del sitio, analizar el tráfico y mejorar tu experiencia según los estándares de Google Consent Mode v2 y la Ley 1581 de Habeas Data.
+                {{ t.description }}
               </p>
             </div>
           </div>
@@ -30,16 +30,16 @@
           <div v-if="showSettings" class="space-y-3 py-3 border-y border-white/10 my-4 text-xs">
             <div class="flex items-center justify-between">
               <div>
-                <span class="font-bold text-white block">Cookies Necesarias</span>
-                <span class="text-zinc-500">Esenciales para la seguridad y navegación básica.</span>
+                <span class="font-bold text-white block">{{ t.essentialTitle }}</span>
+                <span class="text-zinc-500">{{ t.essentialDesc }}</span>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-400 text-[10px] font-bold uppercase">Siempre activas</span>
+              <span class="px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-400 text-[10px] font-bold uppercase">{{ t.alwaysOn }}</span>
             </div>
 
             <div class="flex items-center justify-between">
               <div>
-                <span class="font-bold text-white block">Cookies de Análisis & Google</span>
-                <span class="text-zinc-500">Miden rendimiento, velocidad y uso de la página.</span>
+                <span class="font-bold text-white block">{{ t.analyticsTitle }}</span>
+                <span class="text-zinc-500">{{ t.analyticsDesc }}</span>
               </div>
               <label class="relative inline-flex items-center cursor-pointer">
                 <input type="checkbox" v-model="consentOptions.analytics" class="sr-only peer">
@@ -49,8 +49,8 @@
 
             <div class="flex items-center justify-between">
               <div>
-                <span class="font-bold text-white block">Cookies de Personalización</span>
-                <span class="text-zinc-500">Recuerdan tus preferencias de interfaz y proyectos.</span>
+                <span class="font-bold text-white block">{{ t.prefTitle }}</span>
+                <span class="text-zinc-500">{{ t.prefDesc }}</span>
               </div>
               <label class="relative inline-flex items-center cursor-pointer">
                 <input type="checkbox" v-model="consentOptions.preferences" class="sr-only peer">
@@ -65,7 +65,7 @@
               @click="acceptAll"
               class="w-full sm:flex-1 py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition-all shadow-lg shadow-red-950/40 text-center"
             >
-              Aceptar Todas
+              {{ t.acceptAll }}
             </button>
 
             <button 
@@ -73,7 +73,7 @@
               @click="showSettings = true"
               class="w-full sm:w-auto py-2.5 px-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-zinc-300 hover:text-white font-medium text-xs transition-all text-center"
             >
-              Configurar
+              {{ t.configure }}
             </button>
 
             <button 
@@ -81,14 +81,14 @@
               @click="savePreferences"
               class="w-full sm:w-auto py-2.5 px-3.5 rounded-xl bg-white/15 hover:bg-white/20 border border-white/20 text-white font-bold text-xs transition-all text-center"
             >
-              Guardar Selección
+              {{ t.save }}
             </button>
 
             <button 
               @click="rejectNonEssential"
               class="w-full sm:w-auto py-2.5 px-3.5 rounded-xl text-zinc-400 hover:text-white text-xs font-medium transition-colors text-center"
             >
-              Solo Necesarias
+              {{ t.essentialOnly }}
             </button>
           </div>
 
@@ -98,7 +98,7 @@
               to="/politica-privacidad" 
               class="text-[11px] text-zinc-500 hover:text-red-400 underline transition-colors"
             >
-              Leer Política de Privacidad & Tratamiento de Datos
+              {{ t.policyLink }}
             </NuxtLink>
           </div>
 
@@ -109,7 +109,70 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, computed, onMounted } from 'vue';
+import { useRoute } from 'vue-router';
+
+const route = useRoute();
+const locale = computed(() => {
+  if (route?.path?.startsWith('/fr')) return 'fr';
+  if (route?.path?.startsWith('/en')) return 'en';
+  return 'es';
+});
+
+const t = computed(() => {
+  if (locale.value === 'fr') {
+    return {
+      title: 'Confidentialité & Cookies (RGPD)',
+      description: 'Nous utilisons des cookies propres et tiers afin d\'optimiser les performances du site, analyser le trafic et respecter vos droits conformément au RGPD (UE) et à Google Consent Mode v2.',
+      essentialTitle: 'Cookies Essentiels',
+      essentialDesc: 'Indispensables à la sécurité et à la navigation de base.',
+      alwaysOn: 'Toujours actifs',
+      analyticsTitle: 'Cookies d\'Analyse & Performance',
+      analyticsDesc: 'Mesurent la vitesse, la stabilité et l\'utilisation du site.',
+      prefTitle: 'Cookies de Personnalisation',
+      prefDesc: 'Mémorisent vos préférences de langue et d\'interface.',
+      acceptAll: 'Tout Accepter',
+      configure: 'Personnaliser',
+      save: 'Enregistrer',
+      essentialOnly: 'Refuser',
+      policyLink: 'Consulter la Politique de Confidentialité & RGPD'
+    };
+  }
+  if (locale.value === 'en') {
+    return {
+      title: 'Privacy & Cookies',
+      description: 'We use first-party and third-party cookies to optimize site speed, analyze traffic, and improve your experience under Google Consent Mode v2 and GDPR standards.',
+      essentialTitle: 'Essential Cookies',
+      essentialDesc: 'Required for core security and site navigation.',
+      alwaysOn: 'Always Active',
+      analyticsTitle: 'Analytics & Performance',
+      analyticsDesc: 'Measure page speed, performance, and usage.',
+      prefTitle: 'Preference Cookies',
+      prefDesc: 'Remember your interface and language preferences.',
+      acceptAll: 'Accept All',
+      configure: 'Configure',
+      save: 'Save Selection',
+      essentialOnly: 'Essential Only',
+      policyLink: 'Read Privacy & Data Processing Policy'
+    };
+  }
+  return {
+    title: 'Privacidad & Cookies',
+    description: 'Utilizamos cookies propias y de terceros para optimizar la velocidad del sitio, analizar el tráfico y mejorar tu experiencia según los estándares de Google Consent Mode v2, RGPD y la Ley 1581 de Habeas Data.',
+    essentialTitle: 'Cookies Necesarias',
+    essentialDesc: 'Esenciales para la seguridad y navegación básica.',
+    alwaysOn: 'Siempre activas',
+    analyticsTitle: 'Cookies de Análisis & Google',
+    analyticsDesc: 'Miden rendimiento, velocidad y uso de la página.',
+    prefTitle: 'Cookies de Personalización',
+    prefDesc: 'Recuerdan tus preferencias de interfaz y proyectos.',
+    acceptAll: 'Aceptar Todas',
+    configure: 'Configurar',
+    save: 'Guardar Selección',
+    essentialOnly: 'Solo Necesarias',
+    policyLink: 'Leer Política de Privacidad & Tratamiento de Datos'
+  };
+});
 
 const COOKIE_STORAGE_KEY = 'codevs_cookie_consent_v2';
 const showBanner = ref(false);
@@ -167,7 +230,6 @@ const saveConsentData = () => {
 
 onMounted(() => {
   if (typeof window !== 'undefined') {
-    // Escuchar evento personalizado por si el usuario hace clic en "Preferencias de Cookies" en el footer
     window.addEventListener('open-cookie-settings', () => {
       showSettings.value = true;
       showBanner.value = true;
@@ -175,7 +237,6 @@ onMounted(() => {
 
     const saved = localStorage.getItem(COOKIE_STORAGE_KEY);
     if (!saved) {
-      // Mostrar banner con un sutil retardo para no afectar el LCP (Largest Contentful Paint)
       setTimeout(() => {
         showBanner.value = true;
       }, 1200);

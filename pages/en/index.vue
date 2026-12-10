@@ -46,16 +46,21 @@
                 </span>
               </h1>
 
-              <!-- Kinetic Rotating Title Style Huge Inc -->
-              <div class="flex items-center flex-wrap gap-2 text-base sm:text-xl font-bold text-white/90">
-                <span>We build custom technology that scales</span>
-                <span class="relative inline-block text-[#E7000B] overflow-hidden h-[1.3em] min-w-[130px] sm:min-w-[160px] text-left">
-                  <Transition name="huge-slide" mode="out-in">
-                    <span :key="currentRotatingWord" class="inline-block font-black underline decoration-red-600/50 decoration-2 underline-offset-4">
-                      {{ currentRotatingWord }}
-                    </span>
-                  </Transition>
-                </span>
+              <!-- Kinetic Rotating Title (High-Impact 2-Line Structure: Zero Layout Shift) -->
+              <div class="py-1">
+                <div class="text-lg sm:text-2xl lg:text-[1.65rem] font-extrabold tracking-tight leading-snug">
+                  <span class="block text-white/95">We build custom technology that scales</span>
+                  <span class="relative block text-[#E7000B] overflow-hidden h-[1.35em] text-left mt-0.5">
+                    <Transition name="huge-slide" mode="out-in">
+                      <span
+                        :key="currentRotatingWord"
+                        class="inline-block font-black bg-gradient-to-r from-red-500 via-rose-500 to-red-400 bg-clip-text text-transparent underline decoration-red-600/40 decoration-2 underline-offset-8"
+                      >
+                        {{ currentRotatingWord }}
+                      </span>
+                    </Transition>
+                  </span>
+                </div>
               </div>
 
               <!-- Value Narrative + Engineering Authority -->
@@ -1173,8 +1178,13 @@ useHead({
   ],
   link: [
     { rel: 'canonical', href: 'https://www.codevs.dev/en' },
+    { rel: 'alternate', hreflang: 'en', href: 'https://www.codevs.dev/en' },
     { rel: 'alternate', hreflang: 'en-US', href: 'https://www.codevs.dev/en' },
-    { rel: 'alternate', hreflang: 'es-CO', href: 'https://www.codevs.dev/' }
+    { rel: 'alternate', hreflang: 'es', href: 'https://www.codevs.dev/' },
+    { rel: 'alternate', hreflang: 'es-CO', href: 'https://www.codevs.dev/' },
+    { rel: 'alternate', hreflang: 'fr', href: 'https://www.codevs.dev/fr' },
+    { rel: 'alternate', hreflang: 'fr-FR', href: 'https://www.codevs.dev/fr' },
+    { rel: 'alternate', hreflang: 'x-default', href: 'https://www.codevs.dev/' }
   ]
 });
 
@@ -1185,12 +1195,14 @@ useJsonld(() => ({
   'alternateName': ['CODEVS', 'CODEVS Software Engineering'],
   'url': 'https://www.codevs.dev/en',
   'image': 'https://www.codevs.dev/img/codevs.png',
-  'description': 'Custom Software Development, Database Architecture (SQL/PostgreSQL/NoSQL), and AI Automation led by Senior Engineers and Software Architects.',
+  'description': 'Custom Software Development, Database Architecture (SQL/PostgreSQL/NoSQL), and AI Automation led by Senior Engineers and Software Architects across the US, France, the European Union, and LATAM.',
   'priceRange': '$$$',
   'telephone': '+57 3008051304',
   'areaServed': [
     { '@type': 'Country', 'name': 'United States' },
     { '@type': 'Country', 'name': 'Canada' },
+    { '@type': 'Country', 'name': 'France' },
+    { '@type': 'AdministrativeArea', 'name': 'European Union' },
     { '@type': 'Country', 'name': 'Colombia' }
   ]
 }));
