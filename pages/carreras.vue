@@ -59,14 +59,6 @@
         </div>
       </section>
 
-      <!-- Switcher to English Version -->
-      <div class="mt-16 text-center pt-8 border-t border-white/5">
-        <NuxtLink to="/en/careers" class="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 hover:text-white transition">
-          <span>🇺🇸 Looking for the English version? View Careers at /en/careers</span>
-          <i class="bi bi-arrow-right"></i>
-        </NuxtLink>
-      </div>
-
     </div>
   </div>
 </template>
@@ -93,7 +85,6 @@ useHead({
   link: [
     { rel: 'canonical', href: 'https://www.codevs.dev/carreras' },
     { rel: 'alternate', hreflang: 'es', href: 'https://www.codevs.dev/carreras' },
-    { rel: 'alternate', hreflang: 'en', href: 'https://www.codevs.dev/en/careers' },
     { rel: 'alternate', hreflang: 'x-default', href: 'https://www.codevs.dev/carreras' }
   ]
 });

@@ -665,23 +665,7 @@
       </div>
     </section>
 
-    <!-- 8. Careers Teaser Banner (Direct link to /fr/carrieres) -->
-    <section class="py-16 bg-[#0a0a0f] border-t border-white/10 text-white relative overflow-hidden">
-      <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl flex flex-col md:flex-row items-center justify-between gap-6">
-        <div class="space-y-2">
-          <h3 class="text-2xl sm:text-3xl font-black text-white">Architecte Logiciel Senior ou Ingénieur IA ?</h3>
-          <p class="text-zinc-400 text-sm max-w-2xl">
-            Concevez des systèmes cloud haute concurrence et des agents IA autonomes avec nos équipes d'ingénierie. 100% télétravail pour des clients en France, dans l'UE et aux Amériques.
-          </p>
-        </div>
-        <NuxtLink to="/fr/carrieres" class="shrink-0 px-6 py-3.5 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-extrabold text-sm flex items-center gap-2 transition-all shadow-xl group">
-          <span>Découvrir nos Carrières &amp; Postuler</span>
-          <i class="bi bi-arrow-right group-hover:translate-x-1 transition-transform"></i>
-        </NuxtLink>
-      </div>
-    </section>
-
-    <!-- 9. CONTACT & DISCOVERY FORM SECTION -->
+    <!-- 8. CONTACT & DISCOVERY FORM SECTION -->
     <section
       id="contact"
       class="contact-section bg-[#07070a] text-gray-200 py-28 lg:py-36 border-t border-zinc-900 relative overflow-hidden"

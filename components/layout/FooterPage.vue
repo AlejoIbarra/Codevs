@@ -48,10 +48,10 @@
           <li><a :href="locale === 'fr' ? '/fr#about' : locale === 'en' ? '/en#about' : '/#about'" class="hover:text-red-500 transition">{{ locale === 'fr' ? 'Notre Expertise' : locale === 'en' ? 'Why CODEVS' : 'Nosotros' }}</a></li>
           <li><a :href="locale === 'fr' ? '/fr#services' : locale === 'en' ? '/en#services' : '/#services'" class="hover:text-red-500 transition">{{ locale === 'fr' ? 'Solutions' : locale === 'en' ? 'Solutions' : 'Servicios' }}</a></li>
           <li><a :href="locale === 'fr' ? '/fr#portfolio' : locale === 'en' ? '/en#portfolio' : '/#portfolio'" class="hover:text-red-500 transition">{{ locale === 'fr' ? 'Réalisations' : locale === 'en' ? 'Case Studies' : 'Proyectos' }}</a></li>
-          <li>
-            <NuxtLink :to="locale === 'fr' ? '/fr/carrieres' : locale === 'en' ? '/en/careers' : '/carreras'" class="hover:text-white text-[#ff4d55] font-bold transition flex items-center gap-1.5">
-              <span>{{ locale === 'fr' ? 'Carrières (Rejoindre l\'équipe)' : locale === 'en' ? 'Careers (Join the Team)' : 'Trabaja con Nosotros' }}</span>
-              <span class="text-[10px] uppercase px-1.5 py-0.5 rounded bg-red-600/20 text-[#ff4d55] border border-red-500/30">{{ locale === 'fr' ? 'Recrutement' : 'Hiring' }}</span>
+          <li v-if="locale === 'es'">
+            <NuxtLink to="/carreras" class="hover:text-white text-[#ff4d55] font-bold transition flex items-center gap-1.5">
+              <span>Trabaja con Nosotros</span>
+              <span class="text-[10px] uppercase px-1.5 py-0.5 rounded bg-red-600/20 text-[#ff4d55] border border-red-500/30">Hiring</span>
             </NuxtLink>
           </li>
           <li><NuxtLink to="/blog" class="hover:text-red-500 text-zinc-300 transition font-medium">{{ locale === 'fr' ? 'Blog Tech' : locale === 'en' ? 'Tech Blog' : 'Blog de Tecnología' }}</NuxtLink></li>

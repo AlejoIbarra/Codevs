@@ -676,23 +676,7 @@
       </div>
     </section>
 
-    <!-- 8. Careers & Engineering Studios Banner (Direct link to /en/careers) -->
-    <section class="py-16 bg-[#0a0a0f] border-t border-white/10 text-white relative overflow-hidden">
-      <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl flex flex-col md:flex-row items-center justify-between gap-6">
-        <div class="space-y-2">
-          <h3 class="text-2xl sm:text-3xl font-black text-white">Senior Software Architect or AI Engineer?</h3>
-          <p class="text-zinc-400 text-sm max-w-2xl">
-            Architect high-concurrency cloud systems and autonomous AI solutions with our elite engineering squads. 100% remote across LATAM with US time-zone overlap.
-          </p>
-        </div>
-        <NuxtLink to="/en/careers" class="shrink-0 px-6 py-3.5 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-extrabold text-sm flex items-center gap-2 transition-all shadow-xl group">
-          <span>Explore Careers &amp; Apply</span>
-          <i class="bi bi-arrow-right group-hover:translate-x-1 transition-transform"></i>
-        </NuxtLink>
-      </div>
-    </section>
-
-    <!-- 9. Contact & Discovery Form Section (Flat Solid Dark Card) -->
+    <!-- 8. Contact & Discovery Form Section (Flat Solid Dark Card) -->
     <section
       id="contact"
       class="contact-section bg-[#07070a] text-gray-200 py-28 lg:py-36 border-t border-zinc-900 relative overflow-hidden"

@@ -59,8 +59,6 @@ export default defineNuxtConfig({
         '/en',
         '/fr',
         '/carreras',
-        '/en/careers',
-        '/fr/carrieres',
         '/fr/services/developpement-logiciel',
         '/fr/services/developpement-logiciel/france',
         '/fr/services/developpement-logiciel/union-europeenne',
