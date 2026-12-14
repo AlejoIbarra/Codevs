@@ -15,49 +15,75 @@
         <span class="text-red-500 font-bold">Carreras CODEVS</span>
       </nav>
 
-      <!-- Integrated Careers Core Component -->
-      <CareersSection />
+      <!-- Integrated Careers Core Component (Solo Colombia) -->
+      <template v-if="geoChecked && isColombia">
+        <CareersSection />
 
-      <!-- Proceso de Selección Ágil (Globant Style) -->
-      <section class="mt-20 pt-16 border-t border-white/10">
-        <div class="max-w-3xl mb-12">
-          <h2 class="text-3xl sm:text-4xl font-black text-white">Cómo es nuestro proceso de contratación</h2>
-          <p class="text-zinc-400 text-sm sm:text-base mt-2">
-            Odiamos los procesos burocráticos de 8 semanas. Nuestro proceso dura entre 3 y 7 días hábiles y hablas directamente con líderes técnicos y arquitectos de software.
-          </p>
-        </div>
+        <!-- Proceso de Selección Ágil (Globant Style) -->
+        <section class="mt-20 pt-16 border-t border-white/10">
+          <div class="max-w-3xl mb-12">
+            <h2 class="text-3xl sm:text-4xl font-black text-white">Cómo es nuestro proceso de contratación</h2>
+            <p class="text-zinc-400 text-sm sm:text-base mt-2">
+              Odiamos los procesos burocráticos de 8 semanas. Nuestro proceso dura entre 3 y 7 días hábiles y hablas directamente con líderes técnicos y arquitectos de software.
+            </p>
+          </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="p-6 rounded-2xl bg-[#0e0e14] border border-white/10 space-y-3 hover:border-red-500/40 transition">
-            <span class="text-3xl font-black text-red-500 tracking-tighter">01</span>
-            <h3 class="text-base font-bold text-white">Revisión de CV & Portafolio</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              Revisamos tu experiencia, repositorios de GitHub o proyectos reales. Respondemos en menos de 48 horas hábiles.
-            </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 rounded-2xl bg-[#0e0e14] border border-white/10 space-y-3 hover:border-red-500/40 transition">
+              <span class="text-3xl font-black text-red-500 tracking-tighter">01</span>
+              <h3 class="text-base font-bold text-white">Revisión de CV &amp; Portafolio</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed">
+                Revisamos tu experiencia, repositorios de GitHub o proyectos reales. Respondemos en menos de 48 horas hábiles.
+              </p>
+            </div>
+            <div class="p-6 rounded-2xl bg-[#0e0e14] border border-white/10 space-y-3 hover:border-red-500/40 transition">
+              <span class="text-3xl font-black text-red-500 tracking-tighter">02</span>
+              <h3 class="text-base font-bold text-white">Diálogo Técnico (25 min)</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed">
+                Conversación técnica informal con un Líder de Arquitectura para conocer tu visión de software y afinidad con el equipo.
+              </p>
+            </div>
+            <div class="p-6 rounded-2xl bg-[#0e0e14] border border-white/10 space-y-3 hover:border-red-500/40 transition">
+              <span class="text-3xl font-black text-red-500 tracking-tighter">03</span>
+              <h3 class="text-base font-bold text-white">Prueba Práctica Real</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed">
+                Nada de preguntas capciosas de pizarrón. Un caso práctico real de arquitectura o código según tu stack tecnológico.
+              </p>
+            </div>
+            <div class="p-6 rounded-2xl bg-[#0e0e14] border border-white/10 space-y-3 hover:border-red-500/40 transition">
+              <span class="text-3xl font-black text-red-500 tracking-tighter">04</span>
+              <h3 class="text-base font-bold text-white">Oferta &amp; Onboarding</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed">
+                Propuesta económica formal clara, firma de contrato en Colombia y bienvenida a tu squad de ingeniería.
+              </p>
+            </div>
           </div>
-          <div class="p-6 rounded-2xl bg-[#0e0e14] border border-white/10 space-y-3 hover:border-red-500/40 transition">
-            <span class="text-3xl font-black text-red-500 tracking-tighter">02</span>
-            <h3 class="text-base font-bold text-white">Diálogo Técnico (25 min)</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              Conversación técnica informal con un Líder de Arquitectura para conocer tu visión de software y afinidad con el equipo.
-            </p>
-          </div>
-          <div class="p-6 rounded-2xl bg-[#0e0e14] border border-white/10 space-y-3 hover:border-red-500/40 transition">
-            <span class="text-3xl font-black text-red-500 tracking-tighter">03</span>
-            <h3 class="text-base font-bold text-white">Prueba Práctica Real</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              Nada de preguntas capciosas de pizarrón. Un caso práctico real de arquitectura o código según tu stack tecnológico.
-            </p>
-          </div>
-          <div class="p-6 rounded-2xl bg-[#0e0e14] border border-white/10 space-y-3 hover:border-red-500/40 transition">
-            <span class="text-3xl font-black text-red-500 tracking-tighter">04</span>
-            <h3 class="text-base font-bold text-white">Oferta & Onboarding</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              Propuesta económica formal clara, firma de contrato y bienvenida a tu squad de ingeniería.
-            </p>
-          </div>
+        </section>
+      </template>
+
+      <!-- Aviso para visitantes fuera de Colombia -->
+      <div v-else-if="geoChecked && !isColombia" class="my-20 max-w-2xl mx-auto p-10 rounded-3xl bg-[#0e0e14] border border-white/15 text-center space-y-5">
+        <div class="w-14 h-14 rounded-2xl bg-red-600/15 border border-red-500/30 flex items-center justify-center text-red-500 text-2xl mx-auto">
+          <i class="bi bi-geo-alt-fill"></i>
         </div>
-      </section>
+        <h1 class="text-2xl sm:text-3xl font-black text-white">Vacantes disponibles exclusivamente en Colombia</h1>
+        <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+          Actualmente nuestras convocatorias laborales están habilitadas únicamente para residentes en Colombia. Si deseas cotizar un proyecto de software, bases de datos o IA para tu empresa, contáctanos directamente.
+        </p>
+        <div class="pt-2 flex flex-wrap justify-center gap-3">
+          <NuxtLink to="/" class="px-6 py-3 rounded-xl bg-[#E7000B] hover:bg-red-700 text-white font-bold text-sm transition">
+            Volver al Inicio
+          </NuxtLink>
+          <NuxtLink to="/#contact" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm transition">
+            Cotizar un Proyecto
+          </NuxtLink>
+        </div>
+      </div>
+
+      <!-- Estado de verificación inicial -->
+      <div v-else class="py-32 flex justify-center">
+        <div class="w-8 h-8 border-2 border-red-600 border-t-transparent rounded-full animate-spin"></div>
+      </div>
 
     </div>
   </div>
@@ -65,6 +91,8 @@
 
 <script setup>
 import CareersSection from '~/components/CareersSection.vue';
+
+const { isColombia, geoChecked } = useColombiaGeo();
 
 definePageMeta({
   alias: ['/trabaja-con-nosotros']

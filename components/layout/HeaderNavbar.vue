@@ -99,6 +99,7 @@ import HeaderTitle from '~/components/common/Title.vue';
 import BaseButtonNavbarLanding from '~/components/common/BaseButtonNavbarLanding.vue';
 
 const route = useRoute();
+const { isColombia } = useColombiaGeo();
 const locale = computed(() => {
   if (route?.path?.startsWith('/fr')) return 'fr';
   if (route?.path?.startsWith('/en')) return 'en';
@@ -112,16 +113,23 @@ const toggleMenu = () => {
 
 const currentRoute = ref('#hero');
 
-const spanishOptions = [
-  { title: "Inicio", url: "/#hero", highlight: false },
-  { title: "Nosotros", url: "/#about", highlight: false },
-  { title: "Clientes", url: "/#clientes", highlight: false },
-  { title: "Servicios", url: "/#services", highlight: false },
-  { title: "Proyectos", url: "/#portfolio", highlight: false },
-  { title: "Carreras", url: "/carreras", highlight: false },
-  { title: "Blog", url: "/blog", highlight: false },
-  { title: "Contacto", url: "/#contact", highlight: false }
-];
+const spanishOptions = computed(() => {
+  const items = [
+    { title: "Inicio", url: "/#hero", highlight: false },
+    { title: "Nosotros", url: "/#about", highlight: false },
+    { title: "Clientes", url: "/#clientes", highlight: false },
+    { title: "Servicios", url: "/#services", highlight: false },
+    { title: "Proyectos", url: "/#portfolio", highlight: false }
+  ];
+  if (isColombia.value) {
+    items.push({ title: "Carreras", url: "/carreras", highlight: false });
+  }
+  items.push(
+    { title: "Blog", url: "/blog", highlight: false },
+    { title: "Contacto", url: "/#contact", highlight: false }
+  );
+  return items;
+});
 
 const englishOptions = [
   { title: "Overview", url: "/en#hero", highlight: false },
@@ -146,7 +154,7 @@ const frenchOptions = [
 const options = computed(() => {
   if (locale.value === 'fr') return frenchOptions;
   if (locale.value === 'en') return englishOptions;
-  return spanishOptions;
+  return spanishOptions.value;
 });
 
 const ctaHref = computed(() => {

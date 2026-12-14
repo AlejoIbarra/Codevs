@@ -24,8 +24,8 @@
     <!-- 8. Sección FAQ para Dominar el Algoritmo de Google y Búsquedas por IA -->
     <FaqSection />
 
-    <!-- 9. Teaser de Carreras & Trabaja con Nosotros (Enlace a /carreras) -->
-    <section class="py-16 bg-[#0a0a0f] border-t border-white/10 text-white relative overflow-hidden">
+    <!-- 9. Teaser de Carreras & Trabaja con Nosotros (Solo visible en Colombia) -->
+    <section v-if="isColombia" class="py-16 bg-[#0a0a0f] border-t border-white/10 text-white relative overflow-hidden">
       <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="space-y-2">
           <h3 class="text-2xl sm:text-3xl font-black text-white">¿Eres Ingeniero Senior o Arquitecto de Software?</h3>
@@ -55,6 +55,8 @@ import PortfolioSection from '~/components/PortfolioSection.vue';
 import BlogSection from '~/components/BlogSection.vue';
 import FaqSection from '~/components/FaqSection.vue';
 import ContactSection from '~/components/ContactSection.vue';
+
+const { isColombia } = useColombiaGeo();
 
 // Metadatos SEO de Alta Precisión e Indexación Global (#1 en CODEVS, Desarrollo de Software y Bases de Datos)
 useHead({
