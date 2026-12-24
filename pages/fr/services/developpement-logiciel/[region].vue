@@ -1,56 +1,63 @@
 <template>
-  <div class="min-h-screen bg-[#07070a] text-white font-sans">
-    <section class="relative pt-16 pb-20 lg:pt-24 lg:pb-28 border-b border-zinc-900 overflow-hidden">
-      <div class="absolute top-0 left-1/3 w-[650px] h-[650px] bg-red-600/15 rounded-full blur-[160px] pointer-events-none"></div>
-      <div class="absolute bottom-0 right-10 w-[450px] h-[450px] bg-rose-950/20 rounded-full blur-[130px] pointer-events-none"></div>
-
+  <div class="min-h-screen bg-black text-white font-sans">
+    <!-- 1. Hero Section (Dark Resend) -->
+    <section class="relative pt-20 pb-20 lg:pt-24 lg:pb-24 border-b border-white/[0.08] overflow-hidden bg-black">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-zinc-400 mb-8">
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-zinc-500 mb-8">
           <NuxtLink to="/fr" class="hover:text-white transition-colors">Accueil</NuxtLink>
           <i class="bi bi-chevron-right text-[10px]"></i>
           <NuxtLink to="/fr/services/developpement-logiciel" class="hover:text-white transition-colors">Développement Logiciel</NuxtLink>
           <i class="bi bi-chevron-right text-[10px]"></i>
-          <span class="text-red-500 font-bold">{{ regionData.name }}</span>
+          <span class="text-[#E7000B] font-semibold">{{ regionData.name }}</span>
         </nav>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div class="lg:col-span-7 space-y-6">
-            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.03]">
+            <div class="resend-badge">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+              <span>CODEVS // {{ regionData.name }} &amp; Union Européenne</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] text-white">
               {{ regionData.h1Prefix }}
-              <span class="block bg-gradient-to-r from-red-500 via-rose-500 to-red-600 bg-clip-text text-transparent">
+              <span class="block text-[#E7000B]">
                 {{ regionData.h1Highlight }}
               </span>
             </h1>
 
-            <p class="text-zinc-300 text-base sm:text-xl leading-relaxed max-w-2xl">
+            <p class="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-2xl">
               {{ regionData.intro }}
             </p>
 
-            <div class="flex flex-wrap gap-4 pt-2">
-              <NuxtLink to="/fr#contact" class="px-7 py-4 rounded-2xl bg-[#E7000B] hover:bg-red-700 text-white font-extrabold text-sm transition-all shadow-xl shadow-red-950/40 inline-flex items-center gap-2">
+            <div class="flex flex-wrap gap-3 pt-2">
+              <NuxtLink to="/fr#contact" class="resend-btn-brand group">
                 <span>Chiffrer Mon Projet à {{ regionData.shortName }}</span>
-                <i class="bi bi-arrow-right"></i>
+                <i class="bi bi-arrow-right text-xs group-hover:translate-x-0.5 transition-transform"></i>
               </NuxtLink>
-              <a :href="whatsappUrl" target="_blank" rel="noopener noreferrer" class="px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-sm transition-all inline-flex items-center gap-2">
-                <i class="bi bi-whatsapp text-red-500"></i>
+              <a :href="whatsappUrl" target="_blank" rel="noopener noreferrer" class="resend-btn-primary">
+                <i class="bi bi-whatsapp text-sm text-[#E7000B]"></i>
                 <span>WhatsApp Architecte</span>
               </a>
             </div>
           </div>
 
           <div class="lg:col-span-5">
-            <div class="p-8 rounded-[32px] bg-[#0e0e14] border border-white/15 shadow-2xl space-y-5">
-              <div class="flex items-center gap-2 pb-4 border-b border-white/10">
-                <span class="w-3 h-3 rounded-full bg-red-500"></span>
-                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
-                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-                <span class="ml-2 text-xs text-zinc-400">codevs://{{ slug }}</span>
+            <div class="resend-card p-6 sm:p-8 shadow-2xl space-y-5">
+              <div class="resend-hairline-top"></div>
+              <div class="flex items-center justify-between pb-4 border-b border-white/[0.08]">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#E7000B]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-800"></span>
+                  <span class="ml-1.5 text-xs text-zinc-500">codevs://{{ slug }}</span>
+                </div>
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">RGPD &amp; EUR</span>
               </div>
               <div class="space-y-3">
-                <div class="text-xs font-bold uppercase tracking-wider text-red-500">Garanties {{ regionData.name }}</div>
+                <div class="text-xs font-bold uppercase tracking-wider text-[#E7000B]">Garanties {{ regionData.name }}</div>
                 <ul class="space-y-3 text-sm text-zinc-300">
                   <li v-for="(benefit, idx) in regionData.benefits" :key="idx" class="flex items-start gap-2.5">
-                    <i class="bi bi-check-circle-fill text-red-500 mt-0.5 shrink-0"></i>
+                    <i class="bi bi-check-circle-fill text-[#E7000B] mt-0.5 shrink-0"></i>
                     <span>{{ benefit }}</span>
                   </li>
                 </ul>
@@ -61,41 +68,169 @@
       </div>
     </section>
 
-    <!-- Sectors Served -->
-    <section class="py-20 border-b border-zinc-900 bg-zinc-950/60">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mb-14">
-          <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
-            Secteurs clés accompagnés — <span class="text-red-500">{{ regionData.name }}</span>
-          </h2>
-          <p class="text-zinc-400 text-base sm:text-lg mt-4">
-            Nos architectes seniors conçoivent des solutions sur mesure conformes RGPD adaptées aux exigences de votre marché.
-          </p>
+    <!-- 2. Secteurs Clés & 6 Expertises Techniques Déployées (Light Contrast #FAFAFA) -->
+    <section class="py-20 lg:py-24 border-b border-zinc-200 bg-[#FAFAFA] text-zinc-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <div>
+          <div class="max-w-3xl mb-12">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-zinc-200 text-xs font-semibold text-zinc-700 mb-4">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+              <span>Secteurs &amp; Cas d'Usage</span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold text-zinc-950 tracking-tight">
+              Secteurs clés accompagnés — <span class="text-[#E7000B]">{{ regionData.name }}</span>
+            </h2>
+            <p class="text-zinc-600 text-base sm:text-lg mt-4">
+              Nos architectes seniors conçoivent des solutions sur mesure conformes RGPD adaptées aux exigences réglementaires et économiques de votre marché.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div v-for="(sector, sIdx) in regionData.sectors" :key="sIdx" class="p-7 rounded-2xl bg-white border border-zinc-200 hover:border-zinc-400 shadow-sm transition-colors space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-red-50 border border-red-100 flex items-center justify-center text-[#E7000B]">
+                <i :class="sector.icon" class="text-xl"></i>
+              </div>
+              <h3 class="text-xl font-bold text-zinc-950">{{ sector.title }}</h3>
+              <p class="text-zinc-600 text-sm leading-relaxed">{{ sector.desc }}</p>
+            </div>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div v-for="(sector, sIdx) in regionData.sectors" :key="sIdx" class="p-7 rounded-3xl bg-[#0e0e14] border border-white/10 hover:border-red-500/40 transition-all space-y-3">
-            <i :class="sector.icon" class="text-2xl text-red-500 block"></i>
-            <h3 class="text-xl font-bold text-white">{{ sector.title }}</h3>
-            <p class="text-zinc-400 text-sm leading-relaxed">{{ sector.desc }}</p>
+        <!-- 6 Expertises Techniques -->
+        <div class="pt-8 border-t border-zinc-200">
+          <div class="max-w-3xl mb-10">
+            <h3 class="text-2xl sm:text-4xl font-extrabold text-zinc-950 tracking-tight">
+              Solutions logicielles livrées en <span class="text-[#E7000B]">{{ regionData.name }}</span>
+            </h3>
+            <p class="text-zinc-600 text-sm sm:text-base mt-2">
+              De l'architecture back-end haute disponibilité jusqu'aux interfaces web ultrarrapides et agents IA autonomes.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div v-for="(exp, eIdx) in frExpertises" :key="eIdx" class="p-6 rounded-2xl bg-white border border-zinc-200 shadow-sm space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#E7000B]">{{ exp.tag }}</span>
+                <i :class="exp.icon" class="text-zinc-400 text-lg"></i>
+              </div>
+              <h4 class="text-lg font-bold text-zinc-950">{{ exp.title }}</h4>
+              <p class="text-zinc-600 text-sm leading-relaxed">{{ exp.desc }}</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Other European Regions -->
-    <section class="py-16">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h3 class="text-xl font-black text-white mb-6">Autres zones couvertes en France &amp; Union Européenne</h3>
-        <div class="flex flex-wrap gap-3">
-          <NuxtLink
-            v-for="r in otherRegions"
-            :key="r.slug"
-            :to="`/fr/services/developpement-logiciel/${r.slug}`"
-            class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-red-600 border border-white/10 text-xs font-bold text-zinc-200 hover:text-white transition-all"
-          >
-            {{ r.name }}
-          </NuxtLink>
+    <!-- 3. Méthodologie en 4 Étapes & Avantage CODEVS (Dark Resend) -->
+    <section class="py-20 lg:py-24 bg-black text-white border-b border-white/[0.08]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+        <div class="max-w-3xl">
+          <div class="resend-badge mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+            <span>Méthodologie &amp; Livraison UE</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            De l'architecture à la production en <span class="text-[#E7000B]">4 étapes claires.</span>
+          </h2>
+          <p class="text-zinc-400 text-base sm:text-lg mt-4">
+            Synchronisation sur le fuseau horaire de Paris (CET/CEST), livraisons hebdomadaires et transparence totale sur le code source.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="resend-card p-6 space-y-3">
+            <div class="resend-hairline-top"></div>
+            <span class="text-xs font-bold text-[#E7000B] uppercase tracking-wider">Étape 01 • Jour 1</span>
+            <h3 class="text-lg font-bold text-white">Cadrage Technique 15 min</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Échange direct avec un Architecte Senior : objectifs, périmètre fonctionnel, budget EUR et planning exact.</p>
+          </div>
+          <div class="resend-card p-6 space-y-3">
+            <div class="resend-hairline-top"></div>
+            <span class="text-xs font-bold text-[#E7000B] uppercase tracking-wider">Étape 02 • 7 Jours</span>
+            <h3 class="text-lg font-bold text-white">Prototype Figma &amp; BDD</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Validation des maquettes UX/UI interactives et du schéma PostgreSQL/SQL avant le développement intensif.</p>
+          </div>
+          <div class="resend-card p-6 space-y-3">
+            <div class="resend-hairline-top"></div>
+            <span class="text-xs font-bold text-[#E7000B] uppercase tracking-wider">Étape 03 • Sprints</span>
+            <h3 class="text-lg font-bold text-white">Sprints Hebdomadaires</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Démos chaque semaine à l'heure de Paris, tests automatisés, revue de code et intégration continue CI/CD.</p>
+          </div>
+          <div class="resend-card p-6 space-y-3">
+            <div class="resend-hairline-top"></div>
+            <span class="text-xs font-bold text-[#E7000B] uppercase tracking-wider">Étape 04 • Clé en main</span>
+            <h3 class="text-lg font-bold text-white">Déploiement UE &amp; 100% IP</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Mise en production sur serveurs européens (OVHcloud, Scaleway, AWS Paris) et cession totale de la propriété intellectuelle.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FAQ Dédiée France & Union Européenne (Light White) -->
+    <section class="py-20 lg:py-24 bg-white text-zinc-950 border-b border-zinc-200">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-xs font-semibold text-zinc-700 mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+            <span>FAQ {{ regionData.name }}</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-zinc-950 tracking-tight">
+            Questions fréquentes — <span class="text-[#E7000B]">{{ regionData.name }} &amp; UE</span>
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          <div v-for="(faq, fIdx) in frFaqs" :key="fIdx" class="bg-[#FAFAFA] border border-zinc-200 rounded-2xl overflow-hidden">
+            <button
+              @click="openFaq = openFaq === fIdx ? null : fIdx"
+              class="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-zinc-950 text-base cursor-pointer"
+            >
+              <span>{{ faq.question }}</span>
+              <i class="bi text-[#E7000B] text-lg" :class="openFaq === fIdx ? 'bi-dash-lg' : 'bi-plus-lg'"></i>
+            </button>
+            <div v-show="openFaq === fIdx" class="px-5 pb-5 text-zinc-600 text-sm leading-relaxed border-t border-zinc-200 pt-3">
+              {{ faq.answer }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Autres Zones & CTA Final (Dark) -->
+    <section class="py-20 bg-black text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+        <div>
+          <h3 class="text-xl font-extrabold text-white mb-5">Autres zones couvertes en France &amp; Union Européenne</h3>
+          <div class="flex flex-wrap gap-2.5">
+            <NuxtLink
+              v-for="r in otherRegions"
+              :key="r.slug"
+              :to="`/fr/services/developpement-logiciel/${r.slug}`"
+              class="px-4 py-2 rounded-full bg-[#09090b] hover:bg-[#E7000B] border border-white/[0.08] text-xs font-semibold text-zinc-300 hover:text-white transition-colors"
+            >
+              {{ r.name }}
+            </NuxtLink>
+          </div>
+        </div>
+
+        <div class="resend-card p-8 sm:p-12 text-center">
+          <div class="resend-hairline-top"></div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">
+            Prêt à lancer votre projet à <span class="text-[#E7000B]">{{ regionData.shortName }}</span> ?
+          </h2>
+          <p class="text-zinc-400 text-base mb-8 max-w-xl mx-auto">
+            Recevez un diagnostic technique gratuit et un devis détaillé en Euros sous 24 heures ouvrées.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <NuxtLink to="/fr#contact" class="resend-btn-brand group">
+              <span>Demander un Devis Gratuit</span>
+              <i class="bi bi-arrow-right text-xs group-hover:translate-x-0.5 transition-transform"></i>
+            </NuxtLink>
+            <a :href="whatsappUrl" target="_blank" rel="noopener noreferrer" class="resend-btn-primary">
+              <i class="bi bi-whatsapp text-sm text-[#E7000B]"></i>
+              <span>WhatsApp Architecte</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -103,11 +238,40 @@
 </template>
 
 <script setup>
-import { computed } from 'vue';
+import { ref, computed } from 'vue';
 import { useRoute } from 'vue-router';
 
 const route = useRoute();
 const slug = computed(() => String(route.params.region || 'france').toLowerCase());
+const openFaq = ref(0);
+
+const frExpertises = [
+  { tag: 'ERP / CRM', icon: 'bi bi-building-gear', title: 'Logiciels Métier Sur Mesure', desc: 'Systèmes de gestion internes, facturation, workflows juridiques et tableaux de bord temps réel adaptés à vos processus.' },
+  { tag: 'SaaS Cloud', icon: 'bi bi-layers', title: 'Plateformes SaaS Multi-Tenant', desc: 'Architectures évolutives (Nuxt 3, Spring Boot, Node.js) prêtes pour la montée en charge et la monétisation Stripe.' },
+  { tag: 'Bases de Données', icon: 'bi bi-database-check', title: 'PostgreSQL & Haute Concurrence', desc: 'Modélisation relationnelle avancée, indexation, réplication et requêtes optimisées sous la milliseconde.' },
+  { tag: 'IA & RAG', icon: 'bi bi-cpu', title: 'Agents IA & RAG Souverains', desc: 'Intégration d\'assistants IA 24/7 sur WhatsApp API et base documentaire vectorielle (pgvector) sans fuite de données.' },
+  { tag: 'Web & SEO #1', icon: 'bi bi-globe', title: 'Sites Web & Portails Ultra-Rapides', desc: 'Rendu SSR sub-seconde, score 100/100 Core Web Vitals et SEO sémantique pour dominer Google France.' },
+  { tag: 'Mobile', icon: 'bi bi-phone', title: 'Applications iOS & Android', desc: 'Applications natives et multiplateformes Flutter fluides à 60 FPS avec notifications push et mode hors-ligne.' }
+];
+
+const frFaqs = [
+  {
+    question: 'Comment garantissez-vous la conformité RGPD et l\'hébergement souverain en France ?',
+    answer: 'Toutes nos architectures destinées à la France et à l\'Union Européenne sont déployées exclusivement sur des datacenters situés en UE (AWS Paris eu-west-3, OVHcloud, Scaleway ou Hetzner), avec DPA contractuel, chiffrement AES-256/TLS et zéro transfert hors UE non autorisé.'
+  },
+  {
+    question: 'Comment fonctionne la facturation en Euros et le paiement par jalons ?',
+    answer: 'Nous émettons des factures conformes en Euros (€) payables par virement SEPA selon des jalons vérifiables (prototype à 7 jours, sprints de développement, mise en production). Aucun paiement intégral à l\'avance.'
+  },
+  {
+    question: 'Qui détient la propriété intellectuelle du code source développé ?',
+    answer: 'Votre entreprise détient 100% de la propriété intellectuelle (IP) dès la livraison de chaque jalon, incluant les dépôts Git, la documentation technique, les schémas de bases de données et les maquettes Figma, sous NDA mutuel.'
+  },
+  {
+    question: 'Travaillez-vous sur le fuseau horaire de Paris (CET / CEST) ?',
+    answer: 'Oui. Nos architectes seniors et chefs de projet assurent un chevauchement quotidien sur les heures ouvrées françaises (Paris, Lyon, Marseille, Bruxelles, Genève) avec des points hebdomadaires en direct.'
+  }
+];
 
 const regionsMap = {
   france: {
@@ -291,7 +455,11 @@ useHead(() => ({
   meta: [
     {
       name: 'description',
-      content: `${regionData.value.intro}`
+      content: `${regionData.value.intro} Conformité RGPD, facturation EUR/SEPA, hébergement souverain UE et propriété intellectuelle 100%.`
+    },
+    {
+      name: 'keywords',
+      content: `développement logiciel sur mesure ${regionData.value.name}, agence développement web ${regionData.value.shortName}, création logiciel métier erp crm france, architecture base de données postgresql rgpd, codevs`
     },
     { property: 'og:locale', content: 'fr_FR' },
     { property: 'og:url', content: `https://www.codevs.dev/fr/services/developpement-logiciel/${slug.value}` }
@@ -300,4 +468,34 @@ useHead(() => ({
     { rel: 'canonical', href: `https://www.codevs.dev/fr/services/developpement-logiciel/${slug.value}` }
   ]
 }));
+
+useJsonld(() => [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    'name': `Développement Logiciel Sur Mesure — ${regionData.value.name}`,
+    'description': regionData.value.intro,
+    'provider': {
+      '@type': 'ProfessionalService',
+      'name': 'CODEVS',
+      'url': 'https://www.codevs.dev/fr'
+    },
+    'areaServed': {
+      '@type': 'Place',
+      'name': regionData.value.name
+    }
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': frFaqs.map(f => ({
+      '@type': 'Question',
+      'name': f.question,
+      'acceptedAnswer': {
+        '@type': 'Answer',
+        'text': f.answer
+      }
+    }))
+  }
+]);
 </script>

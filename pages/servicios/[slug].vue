@@ -1,65 +1,75 @@
 <template>
   <div class="min-h-screen bg-black text-white">
 
-    <!-- Hero Banner -->
-    <section class="relative pt-32 pb-20 overflow-hidden">
-      <!-- Ambient lights -->
-      <div
-        class="absolute top-0 left-1/3 w-[600px] h-[600px] bg-red-600/10 rounded-full blur-[150px] pointer-events-none">
-      </div>
-      <div
-        class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-rose-900/5 rounded-full blur-[100px] pointer-events-none">
-      </div>
-      <div
-        class="absolute inset-0 bg-[linear-gradient(to_right,#1f1f2312_1px,transparent_1px),linear-gradient(to_bottom,#1f1f2312_1px,transparent_1px)] bg-[size:5rem_5rem] [mask-image:radial-gradient(ellipse_70%_50%_at_50%_50%,#000_60%,transparent_100%)] pointer-events-none">
-      </div>
-
+    <!-- 1. Hero Banner (Negro Puro Resend) -->
+    <section class="relative pt-24 pb-20 border-b border-white/[0.08] overflow-hidden bg-black">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         <!-- Breadcrumb -->
-        <nav class="flex items-center gap-2 text-sm text-zinc-500 mb-8">
-          <NuxtLink to="/" class="hover:text-red-500 transition-colors">Inicio</NuxtLink>
-          <i class="bi bi-chevron-right text-xs"></i>
-          <NuxtLink to="/#services" class="hover:text-red-500 transition-colors">Servicios</NuxtLink>
-          <i class="bi bi-chevron-right text-xs"></i>
+        <nav class="flex items-center gap-2 text-xs text-zinc-500 mb-8">
+          <NuxtLink to="/" class="hover:text-[#E7000B] transition-colors">Inicio</NuxtLink>
+          <i class="bi bi-chevron-right text-[10px]"></i>
+          <NuxtLink to="/#services" class="hover:text-[#E7000B] transition-colors">Servicios</NuxtLink>
+          <i class="bi bi-chevron-right text-[10px]"></i>
           <span class="text-zinc-300">{{ service.title }}</span>
         </nav>
 
-        <div class="flex flex-col lg:flex-row gap-12 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <!-- Text -->
-          <div class="lg:w-7/12 space-y-6">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="resend-badge">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+              <span>CODEVS // Ingeniería de Software #1</span>
+            </div>
 
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1]">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
               {{ service.title.split(' ').slice(0, -1).join(' ') }}
-              <span class="bg-gradient-to-r from-red-500 via-rose-500 to-red-600 bg-clip-text text-transparent">
+              <span class="text-[#E7000B]">
                 {{ service.title.split(' ').slice(-1)[0] }}
               </span>
             </h1>
 
-            <p class="text-zinc-300 text-lg leading-relaxed max-w-2xl">
+            <p class="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-2xl">
               {{ service.description }}
             </p>
 
-            <div class="flex flex-wrap gap-4 pt-4">
-              <NuxtLink to="/#contact"
-                class="inline-flex items-center justify-center px-8 py-3.5 bg-red-600 hover:bg-red-700 text-white rounded-xl font-semibold text-sm transition-all duration-300 shadow-lg shadow-red-950/40">
-                Solicitar Cotización
+            <!-- Mini Trust Bullets -->
+            <div class="flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm text-zinc-300 pt-1">
+              <span class="flex items-center gap-1.5"><i class="bi bi-check-circle-fill text-[#E7000B]"></i> Prototipo en 7 días</span>
+              <span class="flex items-center gap-1.5"><i class="bi bi-check-circle-fill text-[#E7000B]"></i> 100% Código Propietario</span>
+              <span class="flex items-center gap-1.5"><i class="bi bi-check-circle-fill text-[#E7000B]"></i> SEO Técnico #1 en Google</span>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <NuxtLink to="/#contact" class="resend-btn-brand group">
+                <span>Solicitar Cotización</span>
+                <i class="bi bi-arrow-right text-xs group-hover:translate-x-0.5 transition-transform"></i>
               </NuxtLink>
-              <NuxtLink to="/#services"
-                class="inline-flex items-center justify-center px-8 py-3.5 border border-zinc-800 rounded-xl hover:border-red-600 hover:text-red-500 transition-all duration-300 font-medium text-sm bg-zinc-900/40 backdrop-blur-sm">
-                Ver Más Servicios
-              </NuxtLink>
+              <a
+                href="https://wa.me/573138066800?text=Hola%20CODEVS,%20quiero%20cotizar%20el%20servicio%20de%20desarrollo%20con%20ustedes."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="resend-btn-primary"
+              >
+                <i class="bi bi-whatsapp text-sm text-[#E7000B]"></i>
+                <span>Hablar con un Ingeniero</span>
+              </a>
             </div>
           </div>
 
           <!-- Image -->
-          <div class="lg:w-5/12">
-            <div class="relative rounded-3xl overflow-hidden border border-zinc-800 shadow-2xl shadow-red-950/20">
-              <img :src="service.image" :alt="service.title" class="w-full h-80 object-cover" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
-              <div
-                class="absolute top-4 right-4 w-12 h-12 rounded-xl bg-black/70 border border-zinc-700 backdrop-blur-md flex items-center justify-center">
-                <i :class="service.icon" class="text-2xl text-red-500"></i>
+          <div class="lg:col-span-5">
+            <div class="resend-card p-3 shadow-2xl">
+              <div class="resend-hairline-top"></div>
+              <div class="relative rounded-xl overflow-hidden bg-zinc-950 border border-white/[0.06]">
+                <img :src="service.image" :alt="service.title" class="w-full h-72 sm:h-80 object-cover" />
+                <div class="absolute top-3 right-3 w-10 h-10 rounded-lg bg-black/80 border border-white/[0.15] backdrop-blur-md flex items-center justify-center">
+                  <i :class="service.icon" class="text-lg text-[#E7000B]"></i>
+                </div>
+              </div>
+              <div class="flex items-center justify-between px-2 pt-3 pb-1 text-xs text-zinc-400">
+                <span class="text-zinc-200 font-medium">Arquitectura Lista para Producción</span>
+                <span class="text-[#E7000B] font-semibold">SLA &lt;24h</span>
               </div>
             </div>
           </div>
@@ -67,61 +77,167 @@
       </div>
     </section>
 
-    <!-- Features / What We Offer -->
-    <section class="py-20 border-t border-zinc-900">
+    <!-- 2. Qué incluye este servicio (Fondo Blanco Suave #FAFAFA) -->
+    <section class="py-20 lg:py-24 bg-[#FAFAFA] text-zinc-950 border-b border-zinc-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-          <h2 class="text-3xl sm:text-4xl font-black text-white">¿Qué incluye este <span
-              class="text-red-500">servicio</span>?</h2>
-          <div class="w-20 h-1.5 bg-gradient-to-r from-red-600 to-rose-500 mx-auto mt-4 rounded-full"></div>
+        <div class="max-w-3xl mb-14">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-zinc-200 text-xs font-semibold text-zinc-700 mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+            <span>Alcance Técnico &amp; Entregables</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-zinc-950 tracking-tight">
+            ¿Qué incluye este <span class="text-[#E7000B]">servicio</span>?
+          </h2>
+          <p class="text-zinc-600 text-base sm:text-lg mt-3 leading-relaxed">
+            Cada solución es diseñada a la medida por ingenieros senior y arquitectos de software para garantizar velocidad extrema, escalabilidad y retorno de inversión real.
+          </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div v-for="(feature, i) in service.features" :key="i"
-            class="group bg-zinc-900/80 border border-zinc-800 hover:border-red-500/40 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1">
-            <div
-              class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-600/20 to-red-950/50 flex items-center justify-center border border-red-500/30 mb-4 group-hover:scale-110 transition-transform">
-              <i :class="feature.icon" class="text-xl text-red-500"></i>
+            class="bg-white border border-zinc-200 hover:border-zinc-400 rounded-2xl p-6 sm:p-7 shadow-sm transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-red-50 border border-red-100 flex items-center justify-center mb-4">
+              <i :class="feature.icon" class="text-xl text-[#E7000B]"></i>
             </div>
-            <h3 class="text-lg font-bold text-white mb-2">{{ feature.title }}</h3>
-            <p class="text-zinc-400 text-sm leading-relaxed">{{ feature.text }}</p>
+            <h3 class="text-lg font-bold text-zinc-950 mb-2">{{ feature.title }}</h3>
+            <p class="text-zinc-600 text-sm leading-relaxed">{{ feature.text }}</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Technologies -->
-    <section class="py-20 border-t border-zinc-900">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl sm:text-4xl font-black text-white">Tecnologías que <span
-              class="text-red-500">Utilizamos</span></h2>
-          <div class="w-20 h-1.5 bg-gradient-to-r from-red-600 to-rose-500 mx-auto mt-4 rounded-full"></div>
+    <!-- 3. Proceso de Ingeniería en 4 Fases + Garantías SEO & Rendimiento (Fondo Negro) -->
+    <section class="py-20 lg:py-24 bg-black text-white border-b border-white/[0.08]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <div class="max-w-3xl">
+          <div class="resend-badge mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+            <span>Metodología CODEVS</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            De la idea al #1 de Google en <span class="text-[#E7000B]">4 fases claras.</span>
+          </h2>
+          <p class="text-zinc-400 text-base sm:text-lg mt-4 leading-relaxed">
+            Sin improvisaciones ni plantillas lentas. Trabajamos con entregas semanales verificables, diseño UX/UI en Figma y arquitectura optimizada para Core Web Vitals y conversión comercial.
+          </p>
         </div>
 
-        <div class="flex flex-wrap justify-center gap-4">
-          <span v-for="(tech, i) in service.technologies" :key="i"
-            class="px-5 py-2.5 bg-zinc-900/80 border border-zinc-800 rounded-full text-sm font-semibold text-zinc-300 hover:border-red-500/40 hover:text-red-400 transition-all duration-300">
-            {{ tech }}
-          </span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="resend-card p-6 space-y-3">
+            <div class="resend-hairline-top"></div>
+            <span class="text-xs font-bold text-[#E7000B] uppercase tracking-wider">Fase 01 • Día 1</span>
+            <h3 class="text-lg font-bold text-white">Diagnóstico &amp; Arquitectura</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Definimos objetivos de negocio, estructura de URLs SEO, flujos de conversión y modelo de datos SQL/NoSQL.</p>
+          </div>
+          <div class="resend-card p-6 space-y-3">
+            <div class="resend-hairline-top"></div>
+            <span class="text-xs font-bold text-[#E7000B] uppercase tracking-wider">Fase 02 • 7 Días</span>
+            <h3 class="text-lg font-bold text-white">Prototipo Interactivo UX/UI</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Validas el diseño visual completo y la experiencia en móvil/desktop antes de pasar a producción.</p>
+          </div>
+          <div class="resend-card p-6 space-y-3">
+            <div class="resend-hairline-top"></div>
+            <span class="text-xs font-bold text-[#E7000B] uppercase tracking-wider">Fase 03 • Sprints</span>
+            <h3 class="text-lg font-bold text-white">Desarrollo &amp; SEO Técnico</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Programación limpia, marcado Schema.org, SSR ultrarrápido (&lt; 1s) e integración con WhatsApp, CRM y pagos.</p>
+          </div>
+          <div class="resend-card p-6 space-y-3">
+            <div class="resend-hairline-top"></div>
+            <span class="text-xs font-bold text-[#E7000B] uppercase tracking-wider">Fase 04 • Lanzamiento</span>
+            <h3 class="text-lg font-bold text-white">Cloud, Analítica &amp; Garantía</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Despliegue seguro con SSL, Google Search Console, GA4 y entrega del 100% del código fuente propietario.</p>
+          </div>
+        </div>
+
+        <!-- Tipos de Soluciones / Casos de Uso -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+          <div class="p-7 rounded-2xl bg-[#09090b] border border-white/[0.08] space-y-2.5">
+            <i class="bi bi-building-check text-2xl text-[#E7000B] block"></i>
+            <h3 class="text-lg font-bold text-white">Plataformas Corporativas &amp; B2B</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">Sitios diseñados para proyectar autoridad empresarial, capturar leads calificados y posicionar tus servicios clave en Google.</p>
+          </div>
+          <div class="p-7 rounded-2xl bg-[#09090b] border border-white/[0.08] space-y-2.5">
+            <i class="bi bi-bag-check text-2xl text-[#E7000B] block"></i>
+            <h3 class="text-lg font-bold text-white">E-Commerce &amp; Pasarelas de Pago</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">Tiendas rápidas con checkout sin fricción, integración con Wompi, MercadoPago, PSE, Stripe y control de inventario en tiempo real.</p>
+          </div>
+          <div class="p-7 rounded-2xl bg-[#09090b] border border-white/[0.08] space-y-2.5">
+            <i class="bi bi-graph-up-arrow text-2xl text-[#E7000B] block"></i>
+            <h3 class="text-lg font-bold text-white">Sistemas a la Medida &amp; SaaS</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">Portales de clientes, ERPs, CRMs y plataformas con automatización en WhatsApp API y bases de datos PostgreSQL de alto tráfico.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="py-20 border-t border-zinc-900">
-      <div class="max-w-4xl mx-auto px-4 text-center">
-        <div
-          class="bg-gradient-to-r from-zinc-900 via-zinc-950 to-zinc-900 border border-zinc-800 rounded-3xl p-10 sm:p-14">
-          <h2 class="text-3xl sm:text-4xl font-black text-white mb-4">¿Listo para empezar tu <span
-              class="text-red-500">proyecto</span>?</h2>
-          <p class="text-zinc-400 text-lg mb-8 max-w-xl mx-auto">Contáctanos y en menos de 24 horas recibirás una
-            propuesta personalizada para tu negocio.</p>
-          <NuxtLink to="/#contact"
-            class="inline-flex items-center justify-center px-10 py-4 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold text-base transition-all duration-300 shadow-lg shadow-red-950/40">
-            Solicitar Cotización Gratis
-            <i class="bi bi-arrow-right ml-2"></i>
-          </NuxtLink>
+    <!-- 4. Preguntas Frecuentes SEO (Fondo Blanco) -->
+    <section class="py-20 lg:py-24 bg-white text-zinc-950 border-b border-zinc-200">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-xs font-semibold text-zinc-700 mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+            <span>Preguntas Frecuentes</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-zinc-950 tracking-tight">
+            Dudas frecuentes sobre <span class="text-[#E7000B]">{{ service.title }}</span>
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          <div v-for="(faq, fIdx) in serviceFaqs" :key="fIdx" class="bg-[#FAFAFA] border border-zinc-200 rounded-2xl overflow-hidden">
+            <button
+              @click="openFaq = openFaq === fIdx ? null : fIdx"
+              class="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-zinc-950 text-base cursor-pointer"
+            >
+              <span>{{ faq.question }}</span>
+              <i class="bi text-[#E7000B] text-lg" :class="openFaq === fIdx ? 'bi-dash-lg' : 'bi-plus-lg'"></i>
+            </button>
+            <div v-show="openFaq === fIdx" class="px-5 pb-5 text-zinc-600 text-sm leading-relaxed border-t border-zinc-200 pt-3">
+              {{ faq.answer }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Tecnologías & CTA Final (Fondo Negro) -->
+    <section class="py-20 bg-black text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <div class="text-center">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-6">
+            Stack Tecnológico <span class="text-[#E7000B]">Utilizado</span>
+          </h2>
+          <div class="flex flex-wrap justify-center gap-2.5">
+            <span v-for="(tech, i) in service.technologies" :key="i"
+              class="px-4 py-2 bg-[#09090b] border border-white/[0.08] rounded-full text-xs sm:text-sm font-medium text-zinc-300">
+              {{ tech }}
+            </span>
+          </div>
+        </div>
+
+        <div class="max-w-4xl mx-auto resend-card p-8 sm:p-12 text-center">
+          <div class="resend-hairline-top"></div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">
+            ¿Listo para empezar tu <span class="text-[#E7000B]">proyecto</span>?
+          </h2>
+          <p class="text-zinc-400 text-base mb-8 max-w-xl mx-auto">
+            Contáctanos hoy y en menos de 24 horas recibirás una propuesta técnica y comercial clara para tu empresa.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <NuxtLink to="/#contact" class="resend-btn-brand group">
+              <span>Solicitar Cotización Gratis</span>
+              <i class="bi bi-arrow-right text-xs group-hover:translate-x-0.5 transition-transform"></i>
+            </NuxtLink>
+            <a
+              href="https://wa.me/573138066800?text=Hola%20CODEVS,%20quiero%20cotizar%20un%20proyecto%20ahora."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="resend-btn-primary"
+            >
+              <i class="bi bi-whatsapp text-sm text-[#E7000B]"></i>
+              <span>Cotizar por WhatsApp</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -130,8 +246,29 @@
 </template>
 
 <script setup>
+import { ref } from 'vue';
 const route = useRoute();
 const slug = route.params.slug;
+const openFaq = ref(0);
+
+const serviceFaqs = [
+  {
+    question: '¿En cuánto tiempo entregan un proyecto o página web profesional?',
+    answer: 'Entregamos un prototipo interactivo en Figma y la arquitectura técnica en los primeros 7 días. Sitios web corporativos y landing pages de alto rendimiento se lanzan entre 2 y 3 semanas; plataformas a la medida, ERPs o E-Commerce avanzados entre 4 y 8 semanas.'
+  },
+  {
+    question: '¿La página web queda optimizada para salir de primera en Google (SEO)?',
+    answer: 'Sí. Implementamos SEO técnico nativo desde la arquitectura del código: renderizado ultrarrápido (SSR con Nuxt/Next), puntuación 95-100 en Core Web Vitals, datos estructurados Schema.org, sitemaps XML y jerarquía semántica diseñada para posicionar por encima de la competencia.'
+  },
+  {
+    question: '¿El código fuente y el dominio son 100% de mi empresa?',
+    answer: 'Sí. Entregamos el 100% de la propiedad intelectual, repositorios Git, bases de datos y accesos cloud a nombre de tu empresa, sin ataduras ni licencias ocultas ni plantillas genéricas.'
+  },
+  {
+    question: '¿Cómo funcionan los pagos y la garantía de entrega?',
+    answer: 'Trabajamos con pagos seguros por hitos entregados y verificables, respaldados por contrato de prestación de servicios y garantía técnica post-lanzamiento.'
+  }
+];
 
 const servicesData = {
   'desarrollo-software': {
@@ -282,44 +419,52 @@ useHead({
   ]
 });
 
-useJsonld(() => ({
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  'name': service.title,
-  'serviceType': service.title,
-  'description': service.description,
-  'provider': {
-    '@type': 'LocalBusiness',
-    'name': 'CODEVS',
-    'url': 'https://www.codevs.dev',
-    'telephone': '+57 3138066800',
-    'address': {
-      '@type': 'PostalAddress',
-      'addressCountry': 'CO'
+useJsonld(() => [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    'name': service.title,
+    'serviceType': service.title,
+    'description': service.description,
+    'provider': {
+      '@type': 'LocalBusiness',
+      'name': 'CODEVS',
+      'url': 'https://www.codevs.dev',
+      'telephone': '+57 3138066800',
+      'address': {
+        '@type': 'PostalAddress',
+        'addressCountry': 'CO'
+      }
+    },
+    'areaServed': [
+      { '@type': 'Country', 'name': 'Colombia' },
+      { '@type': 'AdministrativeArea', 'name': 'Latinoamérica' },
+      { '@type': 'Country', 'name': 'United States' }
+    ],
+    'hasOfferCatalog': {
+      '@type': 'OfferCatalog',
+      'name': service.title,
+      'itemListElement': service.features.map(f => ({
+        '@type': 'Offer',
+        'itemOffered': {
+          '@type': 'Service',
+          'name': f.title,
+          'description': f.text
+        }
+      }))
     }
   },
-  'areaServed': [
-    { '@type': 'Country', 'name': 'Colombia' },
-    { '@type': 'AdministrativeArea', 'name': 'Latinoamérica' },
-    { '@type': 'Country', 'name': 'United States' }
-  ],
-  'hasOfferCatalog': {
-    '@type': 'OfferCatalog',
-    'name': service.title,
-    'itemListElement': service.features.map(f => ({
-      '@type': 'Offer',
-      'itemOffered': {
-        '@type': 'Service',
-        'name': f.title,
-        'description': f.text
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': serviceFaqs.map(f => ({
+      '@type': 'Question',
+      'name': f.question,
+      'acceptedAnswer': {
+        '@type': 'Answer',
+        'text': f.answer
       }
     }))
   }
-}));
+]);
 </script>
-
-<style scoped>
-section {
-  background-color: #000000 !important;
-}
-</style>
