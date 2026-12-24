@@ -57,30 +57,36 @@
             </div>
           </div>
 
-          <!-- SaaS Browser Product Frame (TurboStarter Edge Visual Style) -->
+          <!-- SaaS Browser Product Frame with Interactive Mode Switcher (TurboStarter Edge Style) -->
           <div class="lg:col-span-5">
             <div class="resend-card p-2.5 shadow-2xl group">
               <div class="resend-hairline-top"></div>
 
-              <!-- macOS Browser Chrome -->
-              <div class="flex items-center justify-between px-3 py-2.5 border-b border-white/[0.08]">
-                <div class="flex items-center gap-1.5">
+              <!-- macOS Browser Chrome + Interactive View Tabs -->
+              <div class="flex items-center justify-between px-3 py-2 border-b border-white/[0.08] gap-2">
+                <div class="flex items-center gap-1.5 shrink-0">
                   <span class="w-2.5 h-2.5 rounded-full bg-[#E7000B]"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-zinc-800"></span>
                 </div>
-                <div class="px-3 py-0.5 rounded-md bg-black border border-white/[0.08] text-[10px] text-zinc-400 truncate max-w-[180px]">
-                  https://codevs.dev/{{ slug }}
+                <div class="flex items-center gap-1 bg-black p-0.5 rounded-lg border border-white/[0.08]">
+                  <button
+                    v-for="tab in previewTabs"
+                    :key="tab.id"
+                    @click="activePreviewTab = tab.id"
+                    class="px-2.5 py-1 rounded-md text-[10px] font-semibold transition-colors cursor-pointer"
+                    :class="activePreviewTab === tab.id ? 'bg-[#E7000B] text-white' : 'text-zinc-400 hover:text-white'"
+                  >
+                    {{ tab.label }}
+                  </button>
                 </div>
-                <span class="text-[10px] font-bold text-[#E7000B]">100 FPS</span>
+                <span class="text-[10px] font-bold text-[#E7000B] shrink-0">100 FPS</span>
               </div>
 
-              <!-- Main Visual Preview -->
-              <div class="relative rounded-xl overflow-hidden bg-zinc-950 border border-white/[0.06] mt-2">
+              <!-- Tab 1: Vista UI -->
+              <div v-if="activePreviewTab === 'ui'" class="relative rounded-xl overflow-hidden bg-zinc-950 border border-white/[0.06] mt-2">
                 <img :src="service.image" :alt="service.title" class="w-full h-72 sm:h-80 object-cover transform transition-transform duration-700 group-hover:scale-105" />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
-
-                <!-- Floating Telemetry Pill -->
                 <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-black/85 backdrop-blur-md border border-white/[0.12]">
                   <div class="flex items-center gap-2.5">
                     <div class="w-8 h-8 rounded-lg bg-[#E7000B] text-white flex items-center justify-center shrink-0">
@@ -93,6 +99,48 @@
                   </div>
                   <span class="px-2 py-0.5 rounded-full bg-[#E7000B]/20 text-[#E7000B] text-[10px] font-bold border border-[#E7000B]/30">LIVE</span>
                 </div>
+              </div>
+
+              <!-- Tab 2: Edge Code / Config -->
+              <div v-else-if="activePreviewTab === 'code'" class="rounded-xl bg-black border border-white/[0.06] mt-2 p-5 h-72 sm:h-80 flex flex-col justify-between font-mono text-xs overflow-hidden">
+                <div class="space-y-2 text-zinc-300 leading-relaxed">
+                  <div class="text-zinc-500">// codevs.edge.config.ts</div>
+                  <div><span class="text-[#E7000B]">export default</span> defineEdgeStack(&#123;</div>
+                  <div class="pl-4">framework: <span class="text-emerald-400">'Nuxt 4 + Nitro Edge'</span>,</div>
+                  <div class="pl-4">database: <span class="text-emerald-400">'PostgreSQL + Redis'</span>,</div>
+                  <div class="pl-4">seoSchema: [<span class="text-amber-300">'Service'</span>, <span class="text-amber-300">'FAQPage'</span>],</div>
+                  <div class="pl-4">ttfbTarget: <span class="text-[#E7000B]">'&lt; 45ms'</span>,</div>
+                  <div class="pl-4">ownership: <span class="text-emerald-400">'100% Client IP'</span></div>
+                  <div>&#125;);</div>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-white/[0.08] text-[11px] font-sans text-zinc-400">
+                  <span>Zero-Config CI/CD</span>
+                  <span class="text-emerald-400 font-semibold">✓ Production Ready</span>
+                </div>
+              </div>
+
+              <!-- Tab 3: Lighthouse & Metrics -->
+              <div v-else class="rounded-xl bg-black border border-white/[0.06] mt-2 p-5 h-72 sm:h-80 flex flex-col justify-between">
+                <div class="text-xs font-bold uppercase tracking-wider text-zinc-400">Auditoría Google Lighthouse</div>
+                <div class="grid grid-cols-2 gap-3 my-auto">
+                  <div class="p-3.5 rounded-xl bg-[#09090b] border border-white/[0.08] text-center">
+                    <div class="text-2xl font-extrabold text-emerald-400">100</div>
+                    <div class="text-[11px] text-zinc-400 mt-0.5">Performance</div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-[#09090b] border border-white/[0.08] text-center">
+                    <div class="text-2xl font-extrabold text-emerald-400">100</div>
+                    <div class="text-[11px] text-zinc-400 mt-0.5">SEO Técnico</div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-[#09090b] border border-white/[0.08] text-center">
+                    <div class="text-2xl font-extrabold text-white">0.3s</div>
+                    <div class="text-[11px] text-zinc-400 mt-0.5">First Paint</div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-[#09090b] border border-white/[0.08] text-center">
+                    <div class="text-2xl font-extrabold text-[#E7000B]">#1</div>
+                    <div class="text-[11px] text-zinc-400 mt-0.5">Conversión</div>
+                  </div>
+                </div>
+                <div class="text-[11px] text-zinc-500 text-center">Optimizado para Google &amp; Motores de IA</div>
               </div>
             </div>
           </div>
@@ -208,6 +256,57 @@
           </div>
         </div>
 
+        <!-- Configurador Interactivo de Proyecto (Estilo TurboStarter Edge Kit) -->
+        <div class="resend-card p-6 sm:p-10 shadow-2xl space-y-6">
+          <div class="resend-hairline-top"></div>
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/[0.08] pb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#E7000B]">Configurador Interactivo</span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Arma tu solución a la medida</h3>
+              <p class="text-zinc-400 text-sm mt-1">Selecciona los módulos que necesitas y calcula el plazo estimado de lanzamiento.</p>
+            </div>
+            <div class="px-5 py-3 rounded-xl bg-black border border-white/[0.08] text-right shrink-0">
+              <div class="text-[11px] text-zinc-400 uppercase tracking-wider font-semibold">Tiempo Estimado</div>
+              <div class="text-2xl font-extrabold text-[#E7000B]">{{ estimatedWeeks }} semanas</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <button
+              v-for="mod in builderModules"
+              :key="mod.id"
+              type="button"
+              @click="toggleModule(mod.id)"
+              class="p-4 rounded-xl border text-left transition-all cursor-pointer flex items-start gap-3"
+              :class="selectedModules.includes(mod.id)
+                ? 'bg-[#E7000B]/10 border-[#E7000B] text-white'
+                : 'bg-black border-white/[0.08] text-zinc-400 hover:border-white/[0.2]'"
+            >
+              <i class="bi mt-0.5 text-base" :class="selectedModules.includes(mod.id) ? 'bi-check-square-fill text-[#E7000B]' : 'bi-square text-zinc-600'"></i>
+              <div>
+                <div class="text-sm font-bold text-white">{{ mod.label }}</div>
+                <div class="text-xs text-zinc-400 mt-0.5">{{ mod.desc }}</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
+            <div class="text-xs text-zinc-400">
+              <strong class="text-white">{{ selectedModules.length }} módulos</strong> seleccionados • Incluye prototipo en 7 días y 100% código propietario.
+            </div>
+            <a
+              :href="whatsappConfiguredUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="resend-btn-brand group"
+            >
+              <i class="bi bi-whatsapp text-sm"></i>
+              <span>Cotizar esta Configuración</span>
+              <i class="bi bi-arrow-right text-xs group-hover:translate-x-0.5 transition-transform"></i>
+            </a>
+          </div>
+        </div>
+
         <!-- Visual Studio Showcase: De Figma a Producción -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4 items-stretch">
           <div class="lg:col-span-7 resend-card p-3 group">
@@ -314,10 +413,52 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 const route = useRoute();
 const slug = route.params.slug;
 const openFaq = ref(0);
+const activePreviewTab = ref('ui');
+
+const previewTabs = [
+  { id: 'ui', label: 'Vista UI' },
+  { id: 'code', label: 'Stack' },
+  { id: 'metrics', label: '100/100' }
+];
+
+const builderModules = [
+  { id: 'ux', label: 'Diseño UX/UI en Figma', desc: 'Prototipo interactivo en 7 días', weeks: 1 },
+  { id: 'ssr', label: 'Web / SaaS Ultrarrápida', desc: 'Nuxt/Next SSR sub-segundo', weeks: 2 },
+  { id: 'seo', label: 'SEO Técnico Google #1', desc: 'Schema.org + Core Web Vitals', weeks: 1 },
+  { id: 'db', label: 'Base de Datos PostgreSQL', desc: 'Arquitectura SQL escalable', weeks: 1 },
+  { id: 'payments', label: 'E-Commerce & Pasarelas', desc: 'Wompi, Stripe, PSE, MercadoPago', weeks: 1 },
+  { id: 'ai', label: 'Agente IA WhatsApp 24/7', desc: 'Atención y ventas automatizadas', weeks: 2 }
+];
+
+const selectedModules = ref(['ux', 'ssr', 'seo']);
+const toggleModule = (id) => {
+  if (selectedModules.value.includes(id)) {
+    if (selectedModules.value.length > 1) {
+      selectedModules.value = selectedModules.value.filter(m => m !== id);
+    }
+  } else {
+    selectedModules.value.push(id);
+  }
+};
+
+const estimatedWeeks = computed(() => {
+  const total = builderModules
+    .filter(m => selectedModules.value.includes(m.id))
+    .reduce((acc, m) => acc + m.weeks, 0);
+  return Math.max(2, Math.min(10, total));
+});
+
+const whatsappConfiguredUrl = computed(() => {
+  const names = builderModules
+    .filter(m => selectedModules.value.includes(m.id))
+    .map(m => m.label)
+    .join(', ');
+  return `https://wa.me/573138066800?text=${encodeURIComponent(`Hola CODEVS, quiero cotizar el servicio (${slug}) con estos módulos: ${names}. Plazo estimado: ${estimatedWeeks.value} semanas.`)}`;
+});
 
 const serviceFaqs = [
   {

@@ -44,24 +44,46 @@
           <div class="lg:col-span-5">
             <div class="resend-card p-3 shadow-2xl space-y-4 group">
               <div class="resend-hairline-top"></div>
-              <div class="flex items-center justify-between px-2 pb-2 border-b border-white/[0.08]">
-                <div class="flex items-center gap-1.5">
+              <div class="flex items-center justify-between px-2 pb-2 border-b border-white/[0.08] gap-2">
+                <div class="flex items-center gap-1.5 shrink-0">
                   <span class="w-2.5 h-2.5 rounded-full bg-[#E7000B]"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-zinc-800"></span>
-                  <span class="ml-1.5 text-[11px] text-zinc-500">codevs://{{ slug }}</span>
                 </div>
-                <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">RGPD &amp; EUR</span>
+                <div class="flex items-center gap-1 bg-black p-0.5 rounded-lg border border-white/[0.08]">
+                  <button
+                    v-for="tab in frPreviewTabs"
+                    :key="tab.id"
+                    @click="activePreviewTab = tab.id"
+                    class="px-2.5 py-1 rounded-md text-[10px] font-semibold transition-colors cursor-pointer"
+                    :class="activePreviewTab === tab.id ? 'bg-[#E7000B] text-white' : 'text-zinc-400 hover:text-white'"
+                  >
+                    {{ tab.label }}
+                  </button>
+                </div>
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 shrink-0">RGPD</span>
               </div>
 
-              <!-- Visual SaaS Dashboard Preview -->
-              <div class="relative rounded-xl overflow-hidden border border-white/[0.06] bg-zinc-950 h-44">
+              <!-- Tab 1: Dashboard Preview -->
+              <div v-if="activePreviewTab === 'ui'" class="relative rounded-xl overflow-hidden border border-white/[0.06] bg-zinc-950 h-44">
                 <img src="/assets/img/projects/sin-huellas-dossier.jpg" alt="Architecture Logicielle CODEVS France et UE" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                 <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px]">
                   <span class="text-white font-semibold">Cloud Souverain UE • AWS Paris / OVH</span>
                   <span class="px-2 py-0.5 rounded-full bg-[#E7000B] text-white font-bold text-[10px]">100% IP</span>
                 </div>
+              </div>
+
+              <!-- Tab 2: Architecture & RGPD Config -->
+              <div v-else class="rounded-xl bg-black border border-white/[0.06] p-4 h-44 flex flex-col justify-between font-mono text-[11px] overflow-hidden">
+                <div class="space-y-1 text-zinc-300">
+                  <div class="text-zinc-500">// eu-sovereign.config.ts</div>
+                  <div>region: <span class="text-emerald-400">'eu-west-3 (Paris)'</span>,</div>
+                  <div>compliance: <span class="text-emerald-400">'RGPD + DPA + SEPA'</span>,</div>
+                  <div>database: <span class="text-amber-300">'PostgreSQL + pgvector'</span>,</div>
+                  <div>ownership: <span class="text-[#E7000B]">'100% Client IP'</span></div>
+                </div>
+                <div class="text-[10px] font-sans text-emerald-400 font-semibold">✓ Prêt pour l'audit technique</div>
               </div>
 
               <div class="px-2 pb-2 space-y-2.5">
@@ -211,6 +233,57 @@
           </div>
         </div>
 
+        <!-- Configurateur Interactif de Projet France & UE -->
+        <div class="resend-card p-6 sm:p-10 shadow-2xl space-y-6">
+          <div class="resend-hairline-top"></div>
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/[0.08] pb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#E7000B]">Configurateur Interactif</span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Composez votre architecture {{ regionData.shortName }}</h3>
+              <p class="text-zinc-400 text-sm mt-1">Sélectionnez vos briques techniques pour estimer le délai de mise en production.</p>
+            </div>
+            <div class="px-5 py-3 rounded-xl bg-black border border-white/[0.08] text-right shrink-0">
+              <div class="text-[11px] text-zinc-400 uppercase tracking-wider font-semibold">Délai Estimé</div>
+              <div class="text-2xl font-extrabold text-[#E7000B]">{{ estimatedFrWeeks }} semaines</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <button
+              v-for="mod in frBuilderModules"
+              :key="mod.id"
+              type="button"
+              @click="toggleFrModule(mod.id)"
+              class="p-4 rounded-xl border text-left transition-all cursor-pointer flex items-start gap-3"
+              :class="selectedFrModules.includes(mod.id)
+                ? 'bg-[#E7000B]/10 border-[#E7000B] text-white'
+                : 'bg-black border-white/[0.08] text-zinc-400 hover:border-white/[0.2]'"
+            >
+              <i class="bi mt-0.5 text-base" :class="selectedFrModules.includes(mod.id) ? 'bi-check-square-fill text-[#E7000B]' : 'bi-square text-zinc-600'"></i>
+              <div>
+                <div class="text-sm font-bold text-white">{{ mod.label }}</div>
+                <div class="text-xs text-zinc-400 mt-0.5">{{ mod.desc }}</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
+            <div class="text-xs text-zinc-400">
+              <strong class="text-white">{{ selectedFrModules.length }} modules</strong> sélectionnés • Prototype en 7 jours • Facturation EUR / SEPA.
+            </div>
+            <a
+              :href="whatsappFrConfiguredUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="resend-btn-brand group"
+            >
+              <i class="bi bi-whatsapp text-sm"></i>
+              <span>Chiffrer cette Architecture</span>
+              <i class="bi bi-arrow-right text-xs group-hover:translate-x-0.5 transition-transform"></i>
+            </a>
+          </div>
+        </div>
+
         <!-- Visual Studio Showcase: Figma to Cloud EU -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           <div class="lg:col-span-7 resend-card p-3 group">
@@ -319,6 +392,47 @@ import { useRoute } from 'vue-router';
 const route = useRoute();
 const slug = computed(() => String(route.params.region || 'france').toLowerCase());
 const openFaq = ref(0);
+const activePreviewTab = ref('ui');
+
+const frPreviewTabs = [
+  { id: 'ui', label: 'Aperçu UI' },
+  { id: 'code', label: 'RGPD Stack' }
+];
+
+const frBuilderModules = [
+  { id: 'ux', label: 'Design UX/UI Figma', desc: 'Prototype interactif en 7 jours', weeks: 1 },
+  { id: 'saas', label: 'Plateforme SaaS / Web', desc: 'Nuxt / Next.js SSR sub-seconde', weeks: 2 },
+  { id: 'db', label: 'Base PostgreSQL UE', desc: 'Hébergement Paris / OVHcloud', weeks: 1 },
+  { id: 'ai', label: 'Agent IA & RAG pgvector', desc: 'IA souveraine sans fuite RGPD', weeks: 2 },
+  { id: 'erp', label: 'Connecteurs ERP / SEPA', desc: 'Stripe, facturation EUR & APIs', weeks: 1 },
+  { id: 'seo', label: 'SEO Technique Google FR', desc: 'Schema.org + Core Web Vitals', weeks: 1 }
+];
+
+const selectedFrModules = ref(['ux', 'saas', 'db']);
+const toggleFrModule = (id) => {
+  if (selectedFrModules.value.includes(id)) {
+    if (selectedFrModules.value.length > 1) {
+      selectedFrModules.value = selectedFrModules.value.filter(m => m !== id);
+    }
+  } else {
+    selectedFrModules.value.push(id);
+  }
+};
+
+const estimatedFrWeeks = computed(() => {
+  const total = frBuilderModules
+    .filter(m => selectedFrModules.value.includes(m.id))
+    .reduce((acc, m) => acc + m.weeks, 0);
+  return Math.max(2, Math.min(10, total));
+});
+
+const whatsappFrConfiguredUrl = computed(() => {
+  const names = frBuilderModules
+    .filter(m => selectedFrModules.value.includes(m.id))
+    .map(m => m.label)
+    .join(', ');
+  return `https://wa.me/573138066800?text=${encodeURIComponent(`Bonjour CODEVS, je souhaite chiffrer un projet (${regionData.value.name}) avec ces modules : ${names}. Délai estimé : ${estimatedFrWeeks.value} semaines.`)}`;
+});
 
 const frExpertises = [
   { tag: 'ERP / CRM', icon: 'bi bi-building-gear', title: 'Logiciels Métier Sur Mesure', desc: 'Systèmes de gestion internes, facturation, workflows juridiques et tableaux de bord temps réel adaptés à vos processus.' },
