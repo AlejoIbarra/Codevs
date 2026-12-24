@@ -42,21 +42,32 @@
           </div>
 
           <div class="lg:col-span-5">
-            <div class="resend-card p-6 sm:p-8 shadow-2xl space-y-5">
+            <div class="resend-card p-3 shadow-2xl space-y-4 group">
               <div class="resend-hairline-top"></div>
-              <div class="flex items-center justify-between pb-4 border-b border-white/[0.08]">
-                <div class="flex items-center gap-2">
+              <div class="flex items-center justify-between px-2 pb-2 border-b border-white/[0.08]">
+                <div class="flex items-center gap-1.5">
                   <span class="w-2.5 h-2.5 rounded-full bg-[#E7000B]"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-zinc-800"></span>
-                  <span class="ml-1.5 text-xs text-zinc-500">codevs://{{ slug }}</span>
+                  <span class="ml-1.5 text-[11px] text-zinc-500">codevs://{{ slug }}</span>
                 </div>
                 <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">RGPD &amp; EUR</span>
               </div>
-              <div class="space-y-3">
-                <div class="text-xs font-bold uppercase tracking-wider text-[#E7000B]">Garanties {{ regionData.name }}</div>
-                <ul class="space-y-3 text-sm text-zinc-300">
-                  <li v-for="(benefit, idx) in regionData.benefits" :key="idx" class="flex items-start gap-2.5">
+
+              <!-- Visual SaaS Dashboard Preview -->
+              <div class="relative rounded-xl overflow-hidden border border-white/[0.06] bg-zinc-950 h-44">
+                <img src="/assets/img/projects/sin-huellas-dossier.jpg" alt="Architecture Logicielle CODEVS France et UE" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px]">
+                  <span class="text-white font-semibold">Cloud Souverain UE • AWS Paris / OVH</span>
+                  <span class="px-2 py-0.5 rounded-full bg-[#E7000B] text-white font-bold text-[10px]">100% IP</span>
+                </div>
+              </div>
+
+              <div class="px-2 pb-2 space-y-2.5">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[#E7000B]">Garanties {{ regionData.name }}</div>
+                <ul class="space-y-2 text-xs text-zinc-300">
+                  <li v-for="(benefit, idx) in regionData.benefits" :key="idx" class="flex items-start gap-2">
                     <i class="bi bi-check-circle-fill text-[#E7000B] mt-0.5 shrink-0"></i>
                     <span>{{ benefit }}</span>
                   </li>
@@ -105,6 +116,42 @@
             <p class="text-zinc-600 text-sm sm:text-base mt-2">
               De l'architecture back-end haute disponibilité jusqu'aux interfaces web ultrarrapides et agents IA autonomes.
             </p>
+          </div>
+
+          <!-- Visual Product Bento Showcase (TurboStarter Style) -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+            <div class="bg-white border border-zinc-200 rounded-2xl overflow-hidden shadow-sm group">
+              <div class="h-48 overflow-hidden border-b border-zinc-200 bg-zinc-100">
+                <img src="/img/UI/pantalla-principal.png" alt="Plateformes SaaS et Web France" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              </div>
+              <div class="p-6 space-y-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#E7000B]">SaaS &amp; Portails B2B</span>
+                <h3 class="text-lg font-extrabold text-zinc-950">Interfaces Modernes &amp; SEO #1</h3>
+                <p class="text-zinc-600 text-sm leading-relaxed">Applications web Nuxt/Next ultra-rapides, score Lighthouse 100/100 et conformité RGPD native.</p>
+              </div>
+            </div>
+
+            <div class="bg-white border border-zinc-200 rounded-2xl overflow-hidden shadow-sm group">
+              <div class="h-48 overflow-hidden border-b border-zinc-200 bg-zinc-100">
+                <img src="/assets/img/services/omnichannel-dashboard.jpg" alt="Agents IA et Omnicanalité France" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              </div>
+              <div class="p-6 space-y-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#E7000B]">IA &amp; RAG Souverains</span>
+                <h3 class="text-lg font-extrabold text-zinc-950">Agents IA 24/7 &amp; pgvector</h3>
+                <p class="text-zinc-600 text-sm leading-relaxed">Automatisation WhatsApp Business API, CRM et bases vectorielles sécurisées sans fuite de données hors UE.</p>
+              </div>
+            </div>
+
+            <div class="bg-white border border-zinc-200 rounded-2xl overflow-hidden shadow-sm group">
+              <div class="h-48 overflow-hidden border-b border-zinc-200 bg-zinc-100">
+                <img src="/assets/img/projects/sin-huellas-inbox.jpg" alt="ERP CRM et Bases de Données PostgreSQL" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              </div>
+              <div class="p-6 space-y-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#E7000B]">ERP / CRM Sur Mesure</span>
+                <h3 class="text-lg font-extrabold text-zinc-950">Architecture PostgreSQL Haute Charge</h3>
+                <p class="text-zinc-600 text-sm leading-relaxed">Systèmes métier robustes, facturation SEPA/Stripe et requêtes SQL optimisées à la milliseconde.</p>
+              </div>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -161,6 +208,34 @@
             <span class="text-xs font-bold text-[#E7000B] uppercase tracking-wider">Étape 04 • Clé en main</span>
             <h3 class="text-lg font-bold text-white">Déploiement UE &amp; 100% IP</h3>
             <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Mise en production sur serveurs européens (OVHcloud, Scaleway, AWS Paris) et cession totale de la propriété intellectuelle.</p>
+          </div>
+        </div>
+
+        <!-- Visual Studio Showcase: Figma to Cloud EU -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-7 resend-card p-3 group">
+            <div class="resend-hairline-top"></div>
+            <div class="flex items-center justify-between px-2 pb-2.5 text-[11px] text-zinc-400">
+              <span>design-system.fig → cloud-eu</span>
+              <span class="text-[#E7000B] font-semibold">Prototype livré en 7 jours</span>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-white/[0.06] bg-zinc-950 h-64 sm:h-72">
+              <img src="/img/UI/figma.png" alt="Design UX/UI Figma et Développement Full-Stack CODEVS" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 resend-card p-3 group flex flex-col justify-between">
+            <div class="resend-hairline-top"></div>
+            <div class="flex items-center justify-between px-2 pb-2.5 text-[11px] text-zinc-400">
+              <span>engineering.squad // CET/CEST</span>
+              <span class="text-white font-semibold">RGPD &amp; EUR</span>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-white/[0.06] bg-zinc-950 h-48 sm:h-52">
+              <img src="/img/hero-trust.jpg" alt="Équipe Senior CODEVS dédiée à la France et l'UE" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="px-2 pt-3 pb-1 text-xs text-zinc-400">
+              Équipe senior dédiée sur l'heure de Paris avec suivi direct et facturation SEPA en Euros.
+            </div>
           </div>
         </div>
       </div>

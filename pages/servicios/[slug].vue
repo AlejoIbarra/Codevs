@@ -57,19 +57,42 @@
             </div>
           </div>
 
-          <!-- Image -->
+          <!-- SaaS Browser Product Frame (TurboStarter Edge Visual Style) -->
           <div class="lg:col-span-5">
-            <div class="resend-card p-3 shadow-2xl">
+            <div class="resend-card p-2.5 shadow-2xl group">
               <div class="resend-hairline-top"></div>
-              <div class="relative rounded-xl overflow-hidden bg-zinc-950 border border-white/[0.06]">
-                <img :src="service.image" :alt="service.title" class="w-full h-72 sm:h-80 object-cover" />
-                <div class="absolute top-3 right-3 w-10 h-10 rounded-lg bg-black/80 border border-white/[0.15] backdrop-blur-md flex items-center justify-center">
-                  <i :class="service.icon" class="text-lg text-[#E7000B]"></i>
+
+              <!-- macOS Browser Chrome -->
+              <div class="flex items-center justify-between px-3 py-2.5 border-b border-white/[0.08]">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#E7000B]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-800"></span>
                 </div>
+                <div class="px-3 py-0.5 rounded-md bg-black border border-white/[0.08] text-[10px] text-zinc-400 truncate max-w-[180px]">
+                  https://codevs.dev/{{ slug }}
+                </div>
+                <span class="text-[10px] font-bold text-[#E7000B]">100 FPS</span>
               </div>
-              <div class="flex items-center justify-between px-2 pt-3 pb-1 text-xs text-zinc-400">
-                <span class="text-zinc-200 font-medium">Arquitectura Lista para Producción</span>
-                <span class="text-[#E7000B] font-semibold">SLA &lt;24h</span>
+
+              <!-- Main Visual Preview -->
+              <div class="relative rounded-xl overflow-hidden bg-zinc-950 border border-white/[0.06] mt-2">
+                <img :src="service.image" :alt="service.title" class="w-full h-72 sm:h-80 object-cover transform transition-transform duration-700 group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+
+                <!-- Floating Telemetry Pill -->
+                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-black/85 backdrop-blur-md border border-white/[0.12]">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-[#E7000B] text-white flex items-center justify-center shrink-0">
+                      <i :class="service.icon" class="text-sm"></i>
+                    </div>
+                    <div>
+                      <div class="text-xs font-bold text-white leading-tight">Core Web Vitals 100/100</div>
+                      <div class="text-[10px] text-zinc-400">SSR Ultrarrápido • SEO #1</div>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-[#E7000B]/20 text-[#E7000B] text-[10px] font-bold border border-[#E7000B]/30">LIVE</span>
+                </div>
               </div>
             </div>
           </div>
@@ -91,6 +114,42 @@
           <p class="text-zinc-600 text-base sm:text-lg mt-3 leading-relaxed">
             Cada solución es diseñada a la medida por ingenieros senior y arquitectos de software para garantizar velocidad extrema, escalabilidad y retorno de inversión real.
           </p>
+        </div>
+
+        <!-- Visual Bento Showcase con Imágenes Reales de Producto -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-14">
+          <div class="bg-white border border-zinc-200 rounded-2xl overflow-hidden shadow-sm group">
+            <div class="h-48 overflow-hidden border-b border-zinc-200 bg-zinc-100">
+              <img src="/img/UI/pantalla-principal.png" alt="Plataformas Web y Dashboards Corporativos CODEVS" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-6 space-y-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#E7000B]">Diseño &amp; Conversión</span>
+              <h3 class="text-lg font-extrabold text-zinc-950">Interfaces SaaS &amp; Corporativas</h3>
+              <p class="text-zinc-600 text-sm leading-relaxed">Arquitecturas visuales diseñadas para transmitir autoridad de marca y multiplicar tus solicitudes de cotización.</p>
+            </div>
+          </div>
+
+          <div class="bg-white border border-zinc-200 rounded-2xl overflow-hidden shadow-sm group">
+            <div class="h-48 overflow-hidden border-b border-zinc-200 bg-zinc-100">
+              <img src="/assets/img/services/omnichannel-dashboard.jpg" alt="Integración Omnicanal WhatsApp y E-Commerce" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-6 space-y-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#E7000B]">Ventas &amp; Automatización</span>
+              <h3 class="text-lg font-extrabold text-zinc-950">E-Commerce, Pagos &amp; WhatsApp IA</h3>
+              <p class="text-zinc-600 text-sm leading-relaxed">Checkout sin fricción con Wompi, Stripe o MercadoPago conectado en tiempo real a tu CRM y agentes de IA 24/7.</p>
+            </div>
+          </div>
+
+          <div class="bg-white border border-zinc-200 rounded-2xl overflow-hidden shadow-sm group">
+            <div class="h-48 overflow-hidden border-b border-zinc-200 bg-zinc-100">
+              <img src="/assets/img/projects/sin-huellas-dossier.jpg" alt="Bases de Datos Cloud y Sistemas Empresariales" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-6 space-y-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#E7000B]">Velocidad &amp; Datos</span>
+              <h3 class="text-lg font-extrabold text-zinc-950">Bases de Datos &amp; SEO #1 Google</h3>
+              <p class="text-zinc-600 text-sm leading-relaxed">Consultas PostgreSQL sub-milisegundo, renderizado SSR instantáneo y datos estructurados Schema.org listos para Google.</p>
+            </div>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -149,22 +208,31 @@
           </div>
         </div>
 
-        <!-- Tipos de Soluciones / Casos de Uso -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
-          <div class="p-7 rounded-2xl bg-[#09090b] border border-white/[0.08] space-y-2.5">
-            <i class="bi bi-building-check text-2xl text-[#E7000B] block"></i>
-            <h3 class="text-lg font-bold text-white">Plataformas Corporativas &amp; B2B</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed">Sitios diseñados para proyectar autoridad empresarial, capturar leads calificados y posicionar tus servicios clave en Google.</p>
+        <!-- Visual Studio Showcase: De Figma a Producción -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4 items-stretch">
+          <div class="lg:col-span-7 resend-card p-3 group">
+            <div class="resend-hairline-top"></div>
+            <div class="flex items-center justify-between px-2 pb-2.5 text-[11px] text-zinc-400">
+              <span>design-system.fig → production</span>
+              <span class="text-[#E7000B] font-semibold">Prototipo en 7 Días</span>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-white/[0.06] bg-zinc-950 h-64 sm:h-72">
+              <img src="/img/UI/figma.png" alt="Diseño UX/UI en Figma y Sistemas de Diseño CODEVS" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
           </div>
-          <div class="p-7 rounded-2xl bg-[#09090b] border border-white/[0.08] space-y-2.5">
-            <i class="bi bi-bag-check text-2xl text-[#E7000B] block"></i>
-            <h3 class="text-lg font-bold text-white">E-Commerce &amp; Pasarelas de Pago</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed">Tiendas rápidas con checkout sin fricción, integración con Wompi, MercadoPago, PSE, Stripe y control de inventario en tiempo real.</p>
-          </div>
-          <div class="p-7 rounded-2xl bg-[#09090b] border border-white/[0.08] space-y-2.5">
-            <i class="bi bi-graph-up-arrow text-2xl text-[#E7000B] block"></i>
-            <h3 class="text-lg font-bold text-white">Sistemas a la Medida &amp; SaaS</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed">Portales de clientes, ERPs, CRMs y plataformas con automatización en WhatsApp API y bases de datos PostgreSQL de alto tráfico.</p>
+
+          <div class="lg:col-span-5 resend-card p-3 group flex flex-col justify-between">
+            <div class="resend-hairline-top"></div>
+            <div class="flex items-center justify-between px-2 pb-2.5 text-[11px] text-zinc-400">
+              <span>team.engineering // Senior Squad</span>
+              <span class="text-white font-semibold">100% IP</span>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-white/[0.06] bg-zinc-950 h-48 sm:h-52">
+              <img src="/img/hero-trust.jpg" alt="Equipo de Ingenieros Senior CODEVS" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="px-2 pt-3 pb-1 text-xs text-zinc-400">
+              Equipo senior dedicado con código limpio, pruebas y soporte directo por WhatsApp.
+            </div>
           </div>
         </div>
       </div>
