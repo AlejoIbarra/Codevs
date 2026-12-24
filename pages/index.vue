@@ -15,10 +15,7 @@
     <!-- 5. Portafolio de Proyectos y Casos de Éxito con Filtros (Fondo Negro) -->
     <PortfolioSection />
 
-    <!-- 6. Blog Técnico & SEO (Fondo Blanco Suave) -->
-    <BlogSection />
-
-    <!-- 7. Preguntas Frecuentes para Dominar Google e IA (Fondo Blanco Suave) -->
+    <!-- 6. Preguntas Frecuentes para Dominar Google e IA (Fondo Blanco Limpio) -->
     <FaqSection />
 
     <!-- 9. Teaser de Carreras & Trabaja con Nosotros (Solo visible en Colombia) -->
@@ -48,7 +45,6 @@ import MindMarketTimelineSection from '~/components/MindMarketTimelineSection.vu
 import ClientsSection from '~/components/ClientsSection.vue';
 import ServicesSection from '~/components/ServicesSection.vue';
 import PortfolioSection from '~/components/PortfolioSection.vue';
-import BlogSection from '~/components/BlogSection.vue';
 import FaqSection from '~/components/FaqSection.vue';
 import ContactSection from '~/components/ContactSection.vue';
 

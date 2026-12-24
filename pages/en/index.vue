@@ -618,10 +618,7 @@
       </div>
     </section>
 
-    <!-- 6. Blog & Technical Insights Section -->
-    <BlogSection />
-
-    <!-- 7. FAQ for US Partners (Clean White Contrast Accordion) -->
+    <!-- 6. FAQ for US Partners (Clean White Contrast Accordion) -->
     <section id="faq" class="relative bg-white text-zinc-950 py-20 lg:py-24 overflow-hidden border-t border-zinc-200">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
@@ -835,7 +832,6 @@
 <script setup>
 import { ref, reactive, computed, onMounted, onBeforeUnmount } from 'vue';
 import MindMarketTimelineSection from '~/components/MindMarketTimelineSection.vue';
-import BlogSection from '~/components/BlogSection.vue';
 
 const whatsappUSUrl = 'https://wa.me/573008051304?text=Hello%20CODEVS%2C%20I%20would%20like%20to%20quote%20a%20custom%20software%20or%20database%20engineering%20project.';
 
