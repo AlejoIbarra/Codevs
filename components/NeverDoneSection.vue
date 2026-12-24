@@ -2,12 +2,16 @@
   <section 
     id="never-done" 
     ref="sectionRef" 
-    class="relative bg-[#07070a] text-white min-h-screen overflow-hidden flex flex-col justify-between py-12 sm:py-16 border-t border-zinc-900 select-none"
+    class="relative bg-black text-white min-h-screen overflow-hidden flex flex-col justify-between py-14 sm:py-20 border-t border-white/[0.08] select-none"
   >
-    <!-- Encabezado Superior (Bilingüe Español / Inglés) -->
+    <!-- Encabezado Superior (Bilingüe Español / Inglés / Francés) -->
     <div class="container mx-auto px-6 sm:px-12 max-w-7xl relative z-20">
       <div class="max-w-3xl space-y-3">
-        <h2 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.08]">
+        <div class="resend-badge">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+          <span>CODEVS // Showcase</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.08]">
           {{ isFr
             ? 'Nous co-créons l\'avenir avec nos partenaires en France et en Europe, mesurons l\'impact réel et innovons sans relâche.'
             : isEn
@@ -18,17 +22,17 @@
       </div>
     </div>
 
-    <!-- Contenedor del Carrusel Horizontal Limpio y Organizado (Sin inclinaciones diagonales) -->
+    <!-- Contenedor del Carrusel Horizontal Limpio Estilo Resend -->
     <div class="relative w-full z-10 overflow-hidden my-auto py-6 sm:py-8">
       <div 
         ref="cardsTrack" 
-        class="flex gap-6 sm:gap-8 lg:gap-10 items-stretch will-change-transform pl-[6vw] sm:pl-[8vw] pr-[20vw]"
+        class="flex gap-6 sm:gap-8 items-stretch will-change-transform pl-[6vw] sm:pl-[8vw] pr-[20vw]"
       >
         <NuxtLink
           v-for="(card, index) in currentCards"
           :key="index"
           :to="card.link"
-          class="showcase-card group shrink-0 w-[300px] sm:w-[400px] lg:w-[460px] h-[440px] sm:h-[500px] rounded-[32px] overflow-hidden bg-zinc-950 border border-white/15 hover:border-red-500/60 shadow-[0_20px_50px_rgba(0,0,0,0.8)] relative flex flex-col justify-between p-7 sm:p-10 transition-transform duration-300 hover:-translate-y-1 block"
+          class="showcase-card group shrink-0 w-[300px] sm:w-[390px] lg:w-[440px] h-[420px] sm:h-[470px] rounded-2xl overflow-hidden bg-[#09090b] border border-white/[0.08] hover:border-white/[0.2] shadow-2xl relative flex flex-col justify-between p-7 sm:p-9 transition-colors duration-300 block"
         >
           <!-- Imagen de Fondo en Alta Definición -->
           <img

@@ -2,84 +2,90 @@
   <section
     id="contact"
     ref="contactSection"
-    class="contact-section bg-[#07070a] text-gray-200 py-28 lg:py-36 border-t border-zinc-900 relative overflow-hidden"
+    class="contact-section bg-black text-zinc-200 py-24 lg:py-32 border-t border-white/[0.08] relative overflow-hidden"
   >
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
       
       <!-- Encabezado de la Sección -->
-      <div class="max-w-3xl mb-16 contact-header">
-        <h2 class="text-4xl sm:text-6xl font-black text-white tracking-tight leading-[1.05]">
+      <div class="max-w-3xl mb-14 contact-header">
+        <div class="resend-badge mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+          <span>Contacto Directo</span>
+        </div>
+        <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.06]">
           Cotiza hoy tu <br />
           <span class="text-[#E7000B]">
             Software o Base de Datos.
           </span>
         </h2>
-        <p class="text-zinc-400 text-base sm:text-lg mt-5 leading-relaxed">
-          Cuéntanos qué deseas construir o mejorar. Un <strong class="text-white">Ingeniero de Software Senior y Arquitecto de Bases de Datos</strong> analizará tu requerimiento y te entregará una propuesta clara en menos de 24 horas.
+        <p class="text-zinc-400 text-base sm:text-lg mt-4 leading-relaxed">
+          Cuéntanos qué deseas construir o mejorar. Un <strong class="text-white font-semibold">Ingeniero de Software Senior y Arquitecto de Bases de Datos</strong> analizará tu requerimiento y te entregará una propuesta clara en menos de 24 horas.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start contact-content">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start contact-content">
         
-        <!-- Columna Izquierda: Tarjetas de Coordenadas de Estudio -->
-        <div class="lg:col-span-5 space-y-6">
+        <!-- Columna Izquierda: Tarjetas de Coordenadas -->
+        <div class="lg:col-span-5 space-y-5">
           
           <!-- Sede Principal -->
-          <div class="bg-[#0e0e13] border border-white/15 p-8 rounded-[28px] shadow-xl group hover:border-red-500/40 transition-colors">
+          <div class="resend-card p-7">
+            <div class="resend-hairline-top"></div>
             <div class="flex items-start gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-red-600/15 border border-red-500/30 flex items-center justify-center text-red-500 shrink-0">
-                <i class="bi bi-mortarboard-fill text-2xl"></i>
+              <div class="w-11 h-11 rounded-xl bg-[#E7000B]/15 border border-[#E7000B]/30 flex items-center justify-center text-[#E7000B] shrink-0">
+                <i class="bi bi-mortarboard-fill text-xl"></i>
               </div>
               <div class="space-y-1">
-                <span class="text-xs font-bold uppercase text-red-500 tracking-wider">Autoridad Técnica &amp; Consultoría Senior</span>
-                <h3 class="text-xl font-display font-bold text-white">Ingenieros Senior &amp; Arquitectos de BD</h3>
+                <span class="text-[11px] font-bold uppercase text-[#E7000B] tracking-wider">Autoridad Técnica &amp; Consultoría Senior</span>
+                <h3 class="text-lg font-display font-bold text-white">Ingenieros Senior &amp; Arquitectos de BD</h3>
                 <p class="text-zinc-400 text-sm">Desarrollo a medida, arquitectura SQL/NoSQL y mentoría técnica especializada.</p>
               </div>
             </div>
           </div>
           
           <!-- Canales Directos -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <a href="https://wa.me/573138066800?text=Hola%20CODEVS,%20quiero%20cotizar%20un%20proyecto%20de%20desarrollo%20de%20software%20/%20bases%20de%20datos." target="_blank" rel="noopener noreferrer" 
-               class="bg-[#0e0e13] border border-white/15 p-7 rounded-[28px] shadow-xl group hover:border-red-500/50 transition-colors block">
-              <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-white group-hover:bg-[#E7000B] group-hover:border-[#E7000B] transition-colors mb-4">
-                <i class="bi bi-whatsapp text-2xl"></i>
+               class="resend-card p-6 group block">
+              <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-white group-hover:bg-[#E7000B] group-hover:border-[#E7000B] transition-colors mb-4">
+                <i class="bi bi-whatsapp text-xl"></i>
               </div>
-              <span class="text-xs font-bold uppercase text-zinc-400 tracking-wider">WhatsApp Directo</span>
-              <div class="text-base font-display font-bold text-white mt-1 group-hover:text-red-400 transition-colors">+57 313 806 6800</div>
-              <p class="text-red-400 text-xs mt-1 font-semibold">Respuesta en &lt; 5 minutos</p>
+              <span class="text-[11px] font-semibold uppercase text-zinc-500 tracking-wider">WhatsApp Directo</span>
+              <div class="text-base font-display font-bold text-white mt-1 group-hover:text-[#E7000B] transition-colors">+57 313 806 6800</div>
+              <p class="text-[#E7000B] text-xs mt-1 font-medium">Respuesta en &lt; 5 minutos</p>
             </a>
 
             <a href="mailto:comercial@codevs.dev"
-               class="bg-[#0e0e13] border border-white/15 p-7 rounded-[28px] shadow-xl group hover:border-red-500/40 transition-colors block">
-              <div class="w-12 h-12 rounded-2xl bg-red-600/15 border border-red-500/30 flex items-center justify-center text-red-500 mb-4">
-                <i class="bi bi-envelope text-2xl"></i>
+               class="resend-card p-6 group block">
+              <div class="w-10 h-10 rounded-xl bg-[#E7000B]/15 border border-[#E7000B]/30 flex items-center justify-center text-[#E7000B] mb-4">
+                <i class="bi bi-envelope text-xl"></i>
               </div>
-              <span class="text-xs font-bold uppercase text-zinc-400 tracking-wider">Email Corporativo</span>
-              <div class="text-base font-display font-bold text-white mt-1 group-hover:text-red-400 transition-colors">comercial@codevs.dev</div>
+              <span class="text-[11px] font-semibold uppercase text-zinc-500 tracking-wider">Email Corporativo</span>
+              <div class="text-base font-display font-bold text-white mt-1 group-hover:text-[#E7000B] transition-colors">comercial@codevs.dev</div>
               <p class="text-zinc-500 text-xs mt-1">Cotizaciones formales y licitaciones</p>
             </a>
           </div>
 
           <!-- Garantías de Compra Segura -->
-          <div class="p-6 rounded-[28px] bg-[#0e0e13] border border-white/15 space-y-3">
+          <div class="resend-card p-6 space-y-3">
             <div class="flex items-center gap-3">
-              <span class="relative flex h-3 w-3 shrink-0">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-3 w-3 bg-red-600"></span>
+              <span class="relative flex h-2.5 w-2.5 shrink-0">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E7000B] opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#E7000B]"></span>
               </span>
               <span class="text-xs font-bold text-white uppercase tracking-wider">¿Por qué contratar a CODEVS hoy?</span>
             </div>
-            <ul class="space-y-2 text-xs text-zinc-300">
-              <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-red-500"></i> Prototipo interactivo y diseño de BD en los primeros 7 días.</li>
-              <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-red-500"></i> Pagos seguros por hitos entregados y garantía por contrato.</li>
-              <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-red-500"></i> 100% propiedad intelectual del código fuente para tu empresa.</li>
+            <ul class="space-y-2 text-xs text-zinc-400">
+              <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-[#E7000B]"></i> Prototipo interactivo y diseño de BD en los primeros 7 días.</li>
+              <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-[#E7000B]"></i> Pagos seguros por hitos entregados y garantía por contrato.</li>
+              <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-[#E7000B]"></i> 100% propiedad intelectual del código fuente para tu empresa.</li>
             </ul>
           </div>
         </div>
 
         <!-- Columna Derecha: Formulario Interactivo -->
-        <div class="lg:col-span-7 bg-[#0e0e13] border border-white/15 p-8 sm:p-10 rounded-[32px] shadow-2xl">
+        <div class="lg:col-span-7 resend-card p-7 sm:p-10 shadow-2xl">
+          <div class="resend-hairline-top"></div>
           
           <!-- Selector Rápido de Tipo de Proyecto -->
           <div class="mb-6 space-y-3">

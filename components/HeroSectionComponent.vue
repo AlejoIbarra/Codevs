@@ -1,171 +1,158 @@
 <template>
-  <section id="hero" class="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-[#07070a] text-white py-12 lg:py-16 px-4 sm:px-6 lg:px-8 border-b border-zinc-900 mesh-gradient-container">
+  <section id="hero" class="relative min-h-[88vh] flex flex-col justify-center overflow-hidden bg-black text-white pt-12 pb-16 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-8">
 
-    <!-- Fotografía Humana de Fondo en toda la Sección de Inicio -->
+    <!-- Fotografía Humana Muy Sutil Integrada al Fondo Negro Resend -->
     <div class="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
       <img
-        src="/img/working-4.jpg"
+        src="/img/working-3.jpg"
         alt="Equipo humano de ingeniería de software en CODEVS"
         decoding="async"
-        class="w-full h-full object-cover object-center opacity-25 filter contrast-110"
+        class="w-full h-full object-cover object-center opacity-[0.12] filter grayscale contrast-125"
       />
-      <div class="absolute inset-0 bg-[#07070a]/80"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/70 to-black"></div>
     </div>
 
     <div class="container mx-auto max-w-7xl relative z-10 w-full">
-      
-      <!-- Gran Contenedor Principal ("donde está todo") con Fotografía Humana de Colaboración en el Fondo -->
-      <div class="mesh-glass-card rounded-[32px] sm:rounded-[44px] p-6 sm:p-10 lg:p-14 relative overflow-hidden">
 
-        <!-- Imagen Humana en el Fondo del Contenedor Principal -->
-        <div class="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
-          <img
-            src="/img/working-3.jpg"
-            alt="Colaboración humana con clientes e ingenieros en CODEVS"
-            fetchpriority="high"
-            decoding="async"
-            class="w-full h-full object-cover object-center opacity-30 filter contrast-110"
-          />
-          <div class="absolute inset-0 bg-[#08080c]/80"></div>
-        </div>
+      <!-- Grid Principal Limpio y Aireado Estilo Resend -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
 
-        <!-- Disposición Reorganizada: Grid de Alta Conversión (Contenido Izquierda + Consola de Autoridad Derecha) -->
-        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center text-left my-2">
+        <!-- Columna Principal de Contenido (Izquierda - 7 columnas) -->
+        <div class="lg:col-span-7 space-y-6">
 
-          <!-- Columna Principal de Contenido (Izquierda - 7 columnas) -->
-          <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+          <!-- Badge Minimalista Estilo Resend -->
+          <div class="resend-badge">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B] animate-pulse"></span>
+            <span>CODEVS // Software &amp; Bases de Datos Cloud</span>
+          </div>
 
-            <!-- Titular Monumental con Saltos Armónicos y Énfasis Cromático -->
-            <h1 class="text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-extrabold text-white tracking-tight leading-[1.08]">
-              Desarrollo de <br />
-              <span class="text-[#E7000B]">Software a la Medida</span>
-              <span class="block text-lg sm:text-2xl lg:text-2xl font-light text-zinc-300 tracking-normal mt-2">
-                &amp; Arquitectura de Bases de Datos Cloud
+          <!-- Titular Monumental -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-extrabold text-white tracking-tight leading-[1.06]">
+            Desarrollo de <br />
+            <span class="text-[#E7000B]">Software a la Medida</span>
+            <span class="block text-xl sm:text-2xl lg:text-3xl font-normal text-zinc-400 tracking-tight mt-3">
+              &amp; Arquitectura de Bases de Datos Cloud
+            </span>
+          </h1>
+
+          <!-- Kinetic Rotating Title (2 líneas fijas: Cero Layout Shift) -->
+          <div class="py-1">
+            <div class="text-lg sm:text-2xl font-bold tracking-tight leading-snug">
+              <span class="block text-zinc-200">Creamos tecnología que multiplica las ventas de</span>
+              <span class="relative block text-[#E7000B] overflow-hidden h-[1.35em] text-left mt-0.5">
+                <Transition name="huge-slide" mode="out-in">
+                  <span
+                    :key="currentRotatingWord"
+                    class="inline-block font-extrabold underline decoration-[#E7000B]/40 decoration-2 underline-offset-8"
+                  >
+                    {{ currentRotatingWord }}
+                  </span>
+                </Transition>
               </span>
-            </h1>
-
-            <!-- Kinetic Rotating Title de Alto Impacto (Estructura de 2 líneas fijas: Cero Layout Shift) -->
-            <div class="py-1">
-              <div class="text-lg sm:text-2xl lg:text-[1.65rem] font-extrabold tracking-tight leading-snug">
-                <span class="block text-white/95">Creamos tecnología que multiplica las ventas de</span>
-                <span class="relative block text-[#E7000B] overflow-hidden h-[1.35em] text-left mt-0.5">
-                  <Transition name="huge-slide" mode="out-in">
-                    <span
-                      :key="currentRotatingWord"
-                      class="inline-block font-black bg-gradient-to-r from-red-500 via-rose-500 to-red-400 bg-clip-text text-transparent underline decoration-red-600/40 decoration-2 underline-offset-8"
-                    >
-                      {{ currentRotatingWord }}
-                    </span>
-                  </Transition>
-                </span>
-              </div>
-            </div>
-
-            <!-- Párrafo Descriptivo con Alta Autoridad Académica y de Negocio -->
-            <p class="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed max-w-xl">
-              Somos <strong class="text-white font-semibold">CODEVS</strong>. Tu proyecto es diseñado y programado por <strong class="text-white font-semibold">ingenieros senior y arquitectos especialistas en software y bases de datos</strong>. Creamos sistemas ERP/CRM, plataformas web y agentes de IA omnicanales 24/7 con código 100% propietario y alto rendimiento.
-            </p>
-
-            <!-- Botones de Acción de Alta Conversión con Física de Rebote (.mm-btn) -->
-            <div class="flex flex-wrap items-center gap-3.5 pt-1">
-              <a href="#contact" class="mm-btn">
-                <span class="mm-btn-icon -hover">
-                  <i class="bi bi-arrow-up-right text-xs"></i>
-                </span>
-                <span class="mm-btn-label">Cotizar Mi Software Ahora</span>
-                <span class="mm-btn-icon -default">
-                  <i class="bi bi-arrow-up-right text-xs"></i>
-                </span>
-              </a>
-
-              <a
-                href="https://wa.me/573138066800?text=Hola%20CODEVS%2C%20quiero%20cotizar%20un%20proyecto%20de%20desarrollo%20de%20software%20%2F%20bases%20de%20datos%20y%20recibir%20asesor%C3%ADa."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="mm-btn -white"
-              >
-                <span class="mm-btn-icon -hover">
-                  <i class="bi bi-whatsapp text-sm"></i>
-                </span>
-                <span class="mm-btn-label">Hablar con un Ingeniero (WhatsApp)</span>
-                <span class="mm-btn-icon -default">
-                  <i class="bi bi-whatsapp text-sm"></i>
-                </span>
-              </a>
-            </div>
-
-            <!-- Enlace Secundario a Casos de Éxito Reales -->
-            <div class="pt-1">
-              <a href="#clientes" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white transition-colors group">
-                <i class="bi bi-star-fill text-[#E7000B] text-xs"></i>
-                <span class="underline decoration-white/20 underline-offset-4 group-hover:decoration-white">Ver Casos de Éxito y Clientes que Confían en CODEVS</span>
-                <i class="bi bi-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
-              </a>
-            </div>
-
-          </div>
-
-          <!-- Columna Lateral: Imagen de Confianza y Equipo de Ingeniería (Derecha - 5 columnas) -->
-          <div class="lg:col-span-5">
-            <div class="relative group rounded-[28px] sm:rounded-[32px] p-2 bg-gradient-to-b from-white/15 to-white/5 border border-white/20 shadow-2xl backdrop-blur-xl transition-all duration-500 hover:border-[#E7000B]/50 hover:shadow-[0_20px_50px_rgba(231,0,11,0.2)]">
-              
-              <!-- Contenedor de la Imagen con Relación de Aspecto y Bordes Curvos -->
-              <div class="relative w-full aspect-[4/3] sm:aspect-[16/11] rounded-[22px] sm:rounded-[26px] overflow-hidden bg-black/60 shadow-inner">
-                <img
-                  src="/img/hero-trust.jpg"
-                  alt="Equipo de ingenieros senior y arquitectos de software en CODEVS"
-                  fetchpriority="high"
-                  loading="eager"
-                  decoding="async"
-                  class="w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-              </div>
-
             </div>
           </div>
 
-        </div>
-
-        <!-- Tecnologías Integradas en el Mismo Flujo -->
-        <div class="relative z-10 mt-10 pt-8 border-t border-white/15 max-w-5xl mx-auto">
-          <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-zinc-300 mb-6 text-center">
-            Dominio Experto en Agentes de Inteligencia Artificial, Lenguajes, Frameworks & Motores de Bases de Datos
+          <!-- Párrafo Descriptivo -->
+          <p class="text-sm sm:text-base text-zinc-400 font-normal leading-relaxed max-w-xl">
+            Somos <strong class="text-zinc-100 font-semibold">CODEVS</strong>. Tu proyecto es diseñado y programado por <strong class="text-zinc-100 font-semibold">ingenieros senior y arquitectos especialistas en software y bases de datos</strong>. Creamos sistemas ERP/CRM, plataformas web y agentes de IA omnicanales 24/7 con código 100% propietario y alto rendimiento.
           </p>
 
-          <Swiper
-            :modules="[Autoplay, Pagination]"
-            :loop="true"
-            :speed="600"
-            :autoplay="{ delay: 2800, disableOnInteraction: false }"
-            :slides-per-view="'auto'"
-            :pagination="{ el: '.tech-swiper-pagination', clickable: true, type: 'bullets' }"
-            :breakpoints="breakpoints"
-            class="init-swiper max-w-5xl mx-auto"
-          >
-            <SwiperSlide v-for="(logo, index) in logos" :key="index" class="flex justify-center items-center px-4">
-              <div class="h-16 w-32 flex items-center justify-center p-2 group/logo transition duration-300">
-                <img 
-                  :src="logo.src" 
-                  :alt="logo.alt"
-                  decoding="async"
-                  class="max-h-11 max-w-full object-contain filter brightness-0 invert opacity-85 group-hover/logo:opacity-100 group-hover/logo:filter-none transition-opacity duration-300" 
-                />
-              </div>
-            </SwiperSlide>
+          <!-- Botones Unificados Estilo Resend -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#contact" class="resend-btn-brand group">
+              <span>Cotizar Mi Software</span>
+              <i class="bi bi-arrow-right text-xs group-hover:translate-x-0.5 transition-transform"></i>
+            </a>
 
-            <div class="tech-swiper-pagination flex justify-center gap-1.5 mt-5"></div>
-          </Swiper>
+            <a
+              href="https://wa.me/573138066800?text=Hola%20CODEVS%2C%20quiero%20cotizar%20un%20proyecto%20de%20desarrollo%20de%20software%20%2F%20bases%20de%20datos%20y%20recibir%20asesor%C3%ADa."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="resend-btn-primary group"
+            >
+              <i class="bi bi-whatsapp text-sm text-[#E7000B]"></i>
+              <span>Hablar con un Ingeniero</span>
+            </a>
+
+            <a href="#clientes" class="resend-btn-ghost">
+              <span>Casos de Éxito</span>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Columna Lateral: Marco Estilo Resend con Imagen de Confianza (Derecha - 5 columnas) -->
+        <div class="lg:col-span-5">
+          <div class="resend-card p-3 shadow-2xl group">
+            <div class="resend-hairline-top"></div>
+
+            <!-- Barra Superior Discreta -->
+            <div class="flex items-center justify-between px-2 pb-2.5">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#E7000B]"></span>
+                <span class="w-2 h-2 rounded-full bg-zinc-700"></span>
+                <span class="w-2 h-2 rounded-full bg-zinc-800"></span>
+                <span class="text-[11px] text-zinc-500 ml-1.5">engineering.team // sla &lt;24h</span>
+              </div>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">100% IP</span>
+            </div>
+
+            <!-- Contenedor de la Imagen -->
+            <div class="relative w-full aspect-[4/3] sm:aspect-[16/11] rounded-xl overflow-hidden bg-zinc-950 border border-white/[0.06]">
+              <img
+                src="/img/hero-trust.jpg"
+                alt="Equipo de ingenieros senior y arquitectos de software en CODEVS"
+                fetchpriority="high"
+                loading="eager"
+                decoding="async"
+                class="w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+            </div>
+
+            <!-- Pie de Confianza -->
+            <div class="flex items-center justify-between px-2 pt-3 pb-1 text-xs text-zinc-400">
+              <span class="flex items-center gap-1.5 text-zinc-200 font-medium">
+                <i class="bi bi-check-circle-fill text-[#E7000B]"></i>
+                +45 Sistemas Desplegados
+              </span>
+              <span class="text-zinc-400 font-medium">5.0 ★ Senior Squad</span>
+            </div>
+          </div>
         </div>
 
       </div>
 
-    </div>
+      <!-- Tecnologías Integradas Estilo Resend Customer Logos -->
+      <div class="relative z-10 mt-16 pt-10 border-t border-white/[0.08]">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500 mb-6 text-center">
+          Dominio Experto en Agentes de Inteligencia Artificial, Lenguajes, Frameworks &amp; Bases de Datos
+        </p>
 
-    <!-- Indicador de Desplazamiento Minimalista -->
-    <div class="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex flex-col items-center z-10 pointer-events-none opacity-60">
-      <div class="w-4 h-7 border border-white/30 rounded-full flex justify-center p-1">
-        <div class="w-1 h-1.5 bg-red-500 rounded-full animate-bounce"></div>
+        <Swiper
+          :modules="[Autoplay, Pagination]"
+          :loop="true"
+          :speed="600"
+          :autoplay="{ delay: 2800, disableOnInteraction: false }"
+          :slides-per-view="'auto'"
+          :pagination="{ el: '.tech-swiper-pagination', clickable: true, type: 'bullets' }"
+          :breakpoints="breakpoints"
+          class="init-swiper max-w-5xl mx-auto"
+        >
+          <SwiperSlide v-for="(logo, index) in logos" :key="index" class="flex justify-center items-center px-4">
+            <div class="h-14 w-28 flex items-center justify-center p-2 group/logo transition duration-300">
+              <img 
+                :src="logo.src" 
+                :alt="logo.alt"
+                decoding="async"
+                class="max-h-9 max-w-full object-contain filter brightness-0 invert opacity-50 group-hover/logo:opacity-100 transition-opacity duration-300" 
+              />
+            </div>
+          </SwiperSlide>
+
+          <div class="tech-swiper-pagination flex justify-center gap-1.5 mt-4"></div>
+        </Swiper>
       </div>
+
     </div>
   </section>
 </template>

@@ -1,69 +1,71 @@
 <template>
-  <section id="portfolio" ref="portfolioSection" class="portfolio-section relative bg-[#FAFAFC] overflow-hidden py-24 lg:py-32 border-t border-zinc-200">
+  <section id="portfolio" ref="portfolioSection" class="portfolio-section relative bg-black text-white overflow-hidden py-24 lg:py-32 border-t border-white/[0.08]">
     
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
       
-      <!-- Section Header con Estilo Editorial Huge Inc -->
+      <!-- Section Header Estilo Resend -->
       <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-12 portfolio-header">
         <div class="max-w-2xl">
-          <h2 class="text-4xl sm:text-6xl font-black text-zinc-950 tracking-tight leading-[1.05]">
-            Proyectos <br />
-            <span class="text-red-600">
-              Destacados.
-            </span>
+          <div class="resend-badge mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+            <span>Portafolio de Ingeniería</span>
+          </div>
+          <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.06]">
+            Proyectos <span class="text-[#E7000B]">Destacados.</span>
           </h2>
-          <p class="text-zinc-600 text-base sm:text-lg mt-4 leading-relaxed">
+          <p class="text-zinc-400 text-base sm:text-lg mt-4 leading-relaxed">
             Explora nuestros desarrollos de software, arquitecturas cloud y plataformas a la medida concebidas para transformar operaciones y maximizar resultados.
           </p>
         </div>
 
         <!-- Metric counter pill -->
-        <div class="hidden sm:flex items-center gap-4 px-5 py-3 rounded-2xl bg-white border border-zinc-200/80 shadow-sm">
+        <div class="hidden sm:flex items-center gap-4 px-5 py-3 rounded-2xl bg-[#09090b] border border-white/[0.08]">
           <div>
-            <div class="text-2xl font-black text-zinc-950 leading-none">100%</div>
-            <div class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider mt-1">Código Propietario</div>
+            <div class="text-2xl font-extrabold text-white leading-none">100%</div>
+            <div class="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mt-1">Código Propietario</div>
           </div>
-          <div class="w-px h-8 bg-zinc-200"></div>
+          <div class="w-px h-8 bg-white/[0.08]"></div>
           <div>
-            <div class="text-2xl font-black text-red-600 leading-none">&lt; 1s</div>
-            <div class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider mt-1">Carga & 60 FPS</div>
+            <div class="text-2xl font-extrabold text-[#E7000B] leading-none">&lt; 1s</div>
+            <div class="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mt-1">Carga &amp; 60 FPS</div>
           </div>
         </div>
       </div>
 
-      <!-- Category Filter Tabs (frontend-identidad & ui-ux-pro-max) -->
-      <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-12 scrollbar-none">
+      <!-- Category Filter Tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-10 scrollbar-none">
         <button
           v-for="cat in categories"
           :key="cat.id"
           @click="activeCategory = cat.id"
-          class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 border"
+          class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 border"
           :class="[
             activeCategory === cat.id
-              ? 'bg-zinc-950 text-white border-zinc-950 shadow-md shadow-zinc-950/20'
-              : 'bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400 hover:text-zinc-950'
+              ? 'bg-white text-black border-white'
+              : 'bg-[#09090b] text-zinc-400 border-white/[0.08] hover:border-white/[0.2] hover:text-white'
           ]"
         >
           <span>{{ cat.label }}</span>
           <span
-            class="text-[10px] font-black px-1.5 py-0.5 rounded-full"
-            :class="activeCategory === cat.id ? 'bg-red-600 text-white' : 'bg-zinc-100 text-zinc-500'"
+            class="text-[10px] font-bold px-1.5 py-0.5 rounded-full"
+            :class="activeCategory === cat.id ? 'bg-[#E7000B] text-white' : 'bg-white/[0.06] text-zinc-400'"
           >
             {{ cat.count }}
           </span>
         </button>
       </div>
 
-      <!-- Projects Grid (Animated with transition-group) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 portfolio-grid">
+      <!-- Projects Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 portfolio-grid">
         <div
           v-for="item in filteredItems"
           :key="item.title"
-          class="portfolio-item group relative bg-white rounded-[28px] overflow-hidden border border-zinc-200/90 hover:border-zinc-950/80 hover:shadow-2xl transition-all duration-500 hover:-translate-y-1 flex flex-col justify-between"
+          class="portfolio-item resend-card group flex flex-col justify-between"
         >
+          <div class="resend-hairline-top"></div>
           <div>
-            <!-- Image Area con Acabado Nítido -->
-            <div class="relative h-64 sm:h-72 overflow-hidden border-b border-zinc-200 bg-zinc-100">
+            <!-- Image Area -->
+            <div class="relative h-60 sm:h-68 overflow-hidden border-b border-white/[0.08] bg-zinc-950">
               <img
                 :src="item.image"
                 :alt="item.title"
@@ -74,35 +76,35 @@
               
               <!-- Category Badge & Highlights -->
               <div class="absolute top-4 left-4 flex flex-wrap items-center gap-2">
-                <span class="bg-zinc-950 text-white text-xs font-bold tracking-wider px-3.5 py-1.5 rounded-full uppercase shadow-md">
+                <span class="bg-black/85 backdrop-blur-md border border-white/[0.12] text-white text-[11px] font-semibold tracking-wider px-3 py-1 rounded-full uppercase">
                   {{ item.category }}
                 </span>
-                <span v-if="item.isCaseStudy" class="bg-red-600 text-white text-[10px] font-black tracking-wider px-3 py-1.5 rounded-full uppercase shadow-lg shadow-red-950/40 flex items-center gap-1.5">
-                  <i class="bi bi-star-fill text-xs"></i>
+                <span v-if="item.isCaseStudy" class="bg-[#E7000B] text-white text-[10px] font-bold tracking-wider px-3 py-1 rounded-full uppercase flex items-center gap-1.5">
+                  <i class="bi bi-star-fill text-[10px]"></i>
                   <span>Caso de Éxito</span>
                 </span>
-                <span v-if="item.isStartup" class="bg-red-600 text-white text-[10px] font-black tracking-wider px-3 py-1.5 rounded-full uppercase shadow-lg shadow-red-950/40 flex items-center gap-1.5">
-                  <i class="bi bi-rocket-takeoff-fill text-xs"></i>
+                <span v-if="item.isStartup" class="bg-[#E7000B] text-white text-[10px] font-bold tracking-wider px-3 py-1 rounded-full uppercase flex items-center gap-1.5">
+                  <i class="bi bi-rocket-takeoff-fill text-[10px]"></i>
                   <span>Startup CODEVS</span>
                 </span>
               </div>
             </div>
 
             <!-- Content Area -->
-            <div class="p-8 space-y-3">
-              <h3 class="text-2xl font-black text-zinc-950 group-hover:text-red-600 transition-colors duration-300">
+            <div class="p-7 space-y-3">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white group-hover:text-[#E7000B] transition-colors duration-300">
                 {{ item.title }}
               </h3>
-              <p class="text-zinc-600 text-sm leading-relaxed text-justify">
+              <p class="text-zinc-400 text-sm leading-relaxed">
                 {{ item.description }}
               </p>
 
               <!-- Tech Tags Pill Cloud -->
-              <div class="flex flex-wrap items-center gap-2 pt-2">
+              <div class="flex flex-wrap items-center gap-1.5 pt-2">
                 <span
                   v-for="(tag, tIdx) in item.tags"
                   :key="tIdx"
-                  class="text-[11px] font-semibold text-zinc-600 px-2.5 py-1 rounded-lg bg-zinc-100 border border-zinc-200/80"
+                  class="text-[11px] font-medium text-zinc-400 px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08]"
                 >
                   {{ tag }}
                 </span>
@@ -111,12 +113,12 @@
           </div>
 
           <!-- Card Footer Links -->
-          <div class="p-8 pt-0">
-            <div class="pt-5 border-t border-zinc-200 flex flex-wrap justify-between items-center gap-4">
+          <div class="p-7 pt-0">
+            <div class="pt-5 border-t border-white/[0.08] flex flex-wrap justify-between items-center gap-4">
               <div class="flex items-center gap-4">
                 <NuxtLink
                   :to="item.detailsLink"
-                  class="inline-flex items-center gap-2 text-sm font-bold text-zinc-950 group-hover:text-red-600 transition-colors group/btn"
+                  class="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[#E7000B] transition-colors group/btn"
                 >
                   <span>Explorar Detalles</span>
                   <div class="w-7 h-7 rounded-full bg-zinc-100 border border-zinc-200 flex items-center justify-center group-hover/btn:bg-red-600 group-hover/btn:border-red-600 transition-all duration-300">

@@ -1,164 +1,152 @@
 <template>
-  <div class="fr-landing bg-[#07070a] text-white min-h-screen font-sans selection:bg-red-600 selection:text-white">
+  <div class="fr-landing bg-black text-white min-h-screen font-sans selection:bg-red-600 selection:text-white">
     
-    <!-- 1. HERO SECTION (France & Union Européenne) -->
+    <!-- 1. HERO SECTION (France & Union Européenne - Resend Unified) -->
     <section
       id="hero"
-      class="mesh-gradient-container relative min-h-[100dvh] w-full flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-8 overflow-x-clip bg-[#07070a]"
+      class="relative min-h-[88vh] flex flex-col justify-center overflow-hidden bg-black text-white pt-12 pb-16 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-8"
     >
-      <div class="relative z-10 w-full max-w-7xl mx-auto">
-        
-        <!-- Solid Flat Dark Frame -->
-        <div class="mesh-glass-card relative rounded-[32px] sm:rounded-[48px] px-6 sm:px-12 lg:px-16 py-8 sm:py-12 lg:py-14 overflow-hidden border border-white/15 bg-[#0e0e13]">
-          
-          <!-- Ambient Background Photo Layer -->
-          <div class="absolute inset-0 z-0 pointer-events-none opacity-25 overflow-hidden">
-            <img
-              src="/img/working-3.jpg"
-              alt="Équipe d'ingénierie logicielle CODEVS France et Union Européenne"
-              fetchpriority="high"
-              loading="eager"
-              decoding="async"
-              class="w-full h-full object-cover object-center filter grayscale contrast-125"
-            />
-            <div class="absolute inset-0 bg-gradient-to-r from-[#0e0e13] via-[#0e0e13]/90 to-[#0e0e13]/75"></div>
-          </div>
-
-          <!-- High-Conversion Split Grid -->
-          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center text-left my-2">
-
-            <!-- Primary Content Column (Left - 7 cols) -->
-            <div class="lg:col-span-7 space-y-5 sm:space-y-6">
-
-              <!-- Monumental Headline -->
-              <h1 class="text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-extrabold text-white tracking-tight leading-[1.08]">
-                Développement <br />
-                <span class="text-[#E7000B]">Logiciel Sur Mesure</span>
-                <span class="block text-lg sm:text-2xl lg:text-2xl font-light text-zinc-300 tracking-normal mt-2">
-                  France &amp; Union Européenne • Cloud, Bases de Données &amp; IA
-                </span>
-              </h1>
-
-              <!-- Kinetic Rotating Title (2-Line Fixed Height: Zero Layout Shift) -->
-              <div class="py-1">
-                <div class="text-lg sm:text-2xl lg:text-[1.65rem] font-extrabold tracking-tight leading-snug">
-                  <span class="block text-white/95">Nous créons la technologie qui accélère les</span>
-                  <span class="relative block text-[#E7000B] overflow-hidden h-[1.35em] text-left mt-0.5">
-                    <Transition name="huge-slide" mode="out-in">
-                      <span
-                        :key="currentRotatingWord"
-                        class="inline-block font-black bg-gradient-to-r from-red-500 via-rose-500 to-red-400 bg-clip-text text-transparent underline decoration-red-600/40 decoration-2 underline-offset-8"
-                      >
-                        {{ currentRotatingWord }}
-                      </span>
-                    </Transition>
-                  </span>
-                </div>
-              </div>
-
-              <!-- Value Narrative + France & EU Authority -->
-              <p class="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed max-w-xl">
-                Nous sommes <strong class="text-white font-semibold">CODEVS</strong> : votre partenaire d'ingénierie logicielle en <strong class="text-white font-semibold">France et dans toute l'Union Européenne</strong>. Dirigé par des <strong class="text-white font-semibold">architectes logiciels seniors et spécialistes en bases de données</strong>, nous concevons des plateformes SaaS, ERP/CRM, moteurs PostgreSQL et agents IA 24/7 conformes <strong class="text-white font-semibold">RGPD</strong> avec 100% de propriété intellectuelle.
-              </p>
-
-              <!-- Action Buttons -->
-              <div class="flex flex-wrap items-center gap-3.5 pt-1">
-                <a href="#contact" class="mm-btn">
-                  <span class="mm-btn-icon -hover">
-                    <i class="bi bi-arrow-up-right text-xs"></i>
-                  </span>
-                  <span class="mm-btn-label">Demander un Devis Gratuit</span>
-                  <span class="mm-btn-icon -default">
-                    <i class="bi bi-arrow-up-right text-xs"></i>
-                  </span>
-                </a>
-
-                <a
-                  :href="whatsappFRUrl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="mm-btn -white"
-                >
-                  <span class="mm-btn-icon -hover">
-                    <i class="bi bi-whatsapp text-xs"></i>
-                  </span>
-                  <span class="mm-btn-label">Parler à un Architecte (WhatsApp)</span>
-                  <span class="mm-btn-icon -default">
-                    <i class="bi bi-whatsapp text-xs"></i>
-                  </span>
-                </a>
-              </div>
-
-              <!-- Direct Proof Link -->
-              <div class="pt-1">
-                <a href="#clients" class="inline-flex items-center gap-2 text-xs text-zinc-400 hover:text-white transition-colors group">
-                  <i class="bi bi-star-fill text-[#E7000B]"></i>
-                  <span class="underline underline-offset-4 decoration-white/25 group-hover:decoration-red-500">Voir nos Études de Cas &amp; Couverture France / UE</span>
-                  <i class="bi bi-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                </a>
-              </div>
-            </div>
-
-            <!-- Right Column: Visual Authority Frame -->
-            <div class="lg:col-span-5">
-              <div class="relative group rounded-[28px] sm:rounded-[32px] p-2 bg-gradient-to-b from-white/15 to-white/5 border border-white/20 shadow-2xl backdrop-blur-xl transition-all duration-500 hover:border-[#E7000B]/50 hover:shadow-[0_20px_50px_rgba(231,0,11,0.2)]">
-                
-                <div class="relative w-full aspect-[4/3] sm:aspect-[16/11] rounded-[22px] sm:rounded-[26px] overflow-hidden bg-black/60 shadow-inner">
-                  <img
-                    src="/img/hero-trust.jpg"
-                    alt="Équipe d'ingénieurs seniors et architectes logiciels CODEVS pour la France et l'UE"
-                    fetchpriority="high"
-                    loading="eager"
-                    decoding="async"
-                    class="w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                </div>
-
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Integrated Tech Stack Carousel -->
-          <div class="relative z-10 mt-10 pt-8 border-t border-white/15 max-w-5xl mx-auto">
-            <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-zinc-300 mb-6 text-center">
-              Maîtrise Experte des Agents IA Autonomes, Langages, Frameworks &amp; Moteurs de Bases de Données
-            </p>
-
-            <Swiper
-              :modules="[Autoplay, Pagination]"
-              :loop="true"
-              :speed="600"
-              :autoplay="{ delay: 2800, disableOnInteraction: false }"
-              :slides-per-view="'auto'"
-              :pagination="{ el: '.tech-swiper-pagination-fr', clickable: true, type: 'bullets' }"
-              :breakpoints="breakpoints"
-              class="init-swiper max-w-5xl mx-auto"
-            >
-              <SwiperSlide v-for="(logo, index) in logos" :key="index" class="flex justify-center items-center px-4">
-                <div class="h-16 w-32 flex items-center justify-center p-2 group/logo transition duration-300">
-                  <img 
-                    :src="logo.src" 
-                    :alt="logo.alt"
-                    decoding="async"
-                    class="max-h-11 max-w-full object-contain filter brightness-0 invert opacity-85 group-hover/logo:opacity-100 group-hover/logo:filter-none transition-opacity duration-300" 
-                  />
-                </div>
-              </SwiperSlide>
-
-              <div class="tech-swiper-pagination-fr flex justify-center gap-1.5 mt-5"></div>
-            </Swiper>
-          </div>
-
-        </div>
-
+      <div class="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
+        <img
+          src="/img/working-3.jpg"
+          alt="Équipe d'ingénierie logicielle CODEVS France et Union Européenne"
+          decoding="async"
+          class="w-full h-full object-cover object-center opacity-[0.12] filter grayscale contrast-125"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/70 to-black"></div>
       </div>
 
-      <!-- Minimalist Scroll Down Indicator -->
-      <div class="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex flex-col items-center z-10 pointer-events-none opacity-60">
-        <div class="w-4 h-7 border border-white/30 rounded-full flex justify-center p-1">
-          <div class="w-1 h-1.5 bg-red-500 rounded-full animate-bounce"></div>
+      <div class="relative z-10 w-full max-w-7xl mx-auto">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+          <!-- Primary Content Column (Left - 7 cols) -->
+          <div class="lg:col-span-7 space-y-6">
+
+            <div class="resend-badge">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B] animate-pulse"></span>
+              <span>CODEVS // France &amp; Union Européenne</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-extrabold text-white tracking-tight leading-[1.06]">
+              Développement <br />
+              <span class="text-[#E7000B]">Logiciel Sur Mesure</span>
+              <span class="block text-xl sm:text-2xl lg:text-3xl font-normal text-zinc-400 tracking-tight mt-3">
+                France &amp; Union Européenne • Cloud, Bases de Données &amp; IA
+              </span>
+            </h1>
+
+            <div class="py-1">
+              <div class="text-lg sm:text-2xl font-bold tracking-tight leading-snug">
+                <span class="block text-zinc-200">Nous créons la technologie qui accélère les</span>
+                <span class="relative block text-[#E7000B] overflow-hidden h-[1.35em] text-left mt-0.5">
+                  <Transition name="huge-slide" mode="out-in">
+                    <span
+                      :key="currentRotatingWord"
+                      class="inline-block font-extrabold underline decoration-[#E7000B]/40 decoration-2 underline-offset-8"
+                    >
+                      {{ currentRotatingWord }}
+                    </span>
+                  </Transition>
+                </span>
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-base text-zinc-400 font-normal leading-relaxed max-w-xl">
+              Nous sommes <strong class="text-zinc-100 font-semibold">CODEVS</strong> : votre partenaire d'ingénierie logicielle en <strong class="text-zinc-100 font-semibold">France et dans toute l'Union Européenne</strong>. Dirigé par des <strong class="text-zinc-100 font-semibold">architectes logiciels seniors et spécialistes en bases de données</strong>, nous concevons des plateformes SaaS, ERP/CRM, moteurs PostgreSQL et agents IA 24/7 conformes <strong class="text-zinc-100 font-semibold">RGPD</strong>.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#contact" class="resend-btn-brand group">
+                <span>Demander un Devis</span>
+                <i class="bi bi-arrow-right text-xs group-hover:translate-x-0.5 transition-transform"></i>
+              </a>
+
+              <a
+                :href="whatsappFRUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="resend-btn-primary group"
+              >
+                <i class="bi bi-whatsapp text-sm text-[#E7000B]"></i>
+                <span>Parler à un Architecte</span>
+              </a>
+
+              <a href="#clients" class="resend-btn-ghost">
+                <span>Études de Cas</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Visual Authority Frame -->
+          <div class="lg:col-span-5">
+            <div class="resend-card p-3 shadow-2xl group">
+              <div class="resend-hairline-top"></div>
+
+              <div class="flex items-center justify-between px-2 pb-2.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-[#E7000B]"></span>
+                  <span class="w-2 h-2 rounded-full bg-zinc-700"></span>
+                  <span class="w-2 h-2 rounded-full bg-zinc-800"></span>
+                  <span class="text-[11px] text-zinc-500 ml-1.5">engineering.team // rgpd</span>
+                </div>
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">100% IP</span>
+              </div>
+
+              <div class="relative w-full aspect-[4/3] sm:aspect-[16/11] rounded-xl overflow-hidden bg-zinc-950 border border-white/[0.06]">
+                <img
+                  src="/img/hero-trust.jpg"
+                  alt="Équipe d'ingénieurs seniors et architectes logiciels CODEVS pour la France et l'UE"
+                  fetchpriority="high"
+                  loading="eager"
+                  decoding="async"
+                  class="w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              </div>
+
+              <div class="flex items-center justify-between px-2 pt-3 pb-1 text-xs text-zinc-400">
+                <span class="flex items-center gap-1.5 text-zinc-200 font-medium">
+                  <i class="bi bi-check-circle-fill text-[#E7000B]"></i>
+                  +45 Systèmes Déployés
+                </span>
+                <span class="text-zinc-400 font-medium">5.0 ★ France &amp; UE</span>
+              </div>
+            </div>
+          </div>
+
         </div>
+
+        <!-- Integrated Tech Stack Carousel -->
+        <div class="relative z-10 mt-16 pt-10 border-t border-white/[0.08]">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500 mb-6 text-center">
+            Maîtrise Experte des Agents IA Autonomes, Langages, Frameworks &amp; Bases de Données
+          </p>
+
+          <Swiper
+            :modules="[Autoplay, Pagination]"
+            :loop="true"
+            :speed="600"
+            :autoplay="{ delay: 2800, disableOnInteraction: false }"
+            :slides-per-view="'auto'"
+            :pagination="{ el: '.tech-swiper-pagination-fr', clickable: true, type: 'bullets' }"
+            :breakpoints="breakpoints"
+            class="init-swiper max-w-5xl mx-auto"
+          >
+            <SwiperSlide v-for="(logo, index) in logos" :key="index" class="flex justify-center items-center px-4">
+              <div class="h-14 w-28 flex items-center justify-center p-2 group/logo transition duration-300">
+                <img 
+                  :src="logo.src" 
+                  :alt="logo.alt"
+                  decoding="async"
+                  class="max-h-9 max-w-full object-contain filter brightness-0 invert opacity-50 group-hover/logo:opacity-100 transition-opacity duration-300" 
+                />
+              </div>
+            </SwiperSlide>
+
+            <div class="tech-swiper-pagination-fr flex justify-center gap-1.5 mt-4"></div>
+          </Swiper>
+        </div>
+
       </div>
     </section>
 
@@ -168,12 +156,13 @@
     <!-- 3. FRANCE & UNION EUROPÉENNE COVERAGE + FEATURED CLIENTS SECTION -->
     <section
       id="clients"
-      class="relative bg-[#07070a] text-white py-24 lg:py-36 overflow-hidden border-t border-white/10"
+      class="relative bg-black text-white py-24 lg:py-32 overflow-hidden border-t border-white/[0.08]"
     >
       <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
 
         <!-- France & EU Service Guarantee Banner -->
-        <div class="mb-20 p-8 sm:p-12 rounded-[32px] bg-[#0e0e14] border border-white/15 shadow-2xl">
+        <div class="resend-card mb-16 p-8 sm:p-12 shadow-2xl">
+          <div class="resend-hairline-top"></div>
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-7 space-y-4">
               <span class="text-xs font-black uppercase tracking-widest text-[#E7000B]">
@@ -427,82 +416,85 @@
       </div>
     </section>
 
-    <!-- 4. SOLUTIONS SECTION (Stacking Cards in French) -->
-    <section id="services" class="relative bg-white text-zinc-900 py-24 lg:py-36 border-t border-zinc-200">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <!-- 4. SOLUTIONS SECTION (Unified Resend Dark Bento Grid) -->
+    <section id="services" class="relative bg-black text-white py-24 lg:py-32 border-t border-white/[0.08]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-        <!-- Monumental Section Header -->
-        <div class="max-w-3xl mb-16 lg:mb-24">
-          <h2 class="text-5xl sm:text-7xl lg:text-8xl font-black text-zinc-950 tracking-tight leading-[0.98]">
-            Solutions.
+        <!-- Section Header -->
+        <div class="max-w-3xl mb-14 lg:mb-16">
+          <div class="resend-badge mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+            <span>Ingénierie &amp; Solutions</span>
+          </div>
+          <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.06]">
+            Solutions <span class="text-[#E7000B]">Sur Mesure.</span>
           </h2>
-          <p class="text-zinc-600 text-lg sm:text-2xl mt-5 font-normal leading-relaxed">
-            Développement logiciel sur mesure, architecture de bases de données haute concurrence et automatisation par IA pour la <strong class="text-zinc-950 font-bold">France et l'Union Européenne</strong>. Conçu par des <strong class="text-zinc-950 font-bold">architectes logiciels seniors</strong> pour maximiser votre ROI.
+          <p class="text-zinc-400 text-base sm:text-lg mt-4 font-normal leading-relaxed">
+            Développement logiciel sur mesure, architecture de bases de données haute concurrence et automatisation par IA pour la <strong class="text-white font-semibold">France et l'Union Européenne</strong>. Conçu par des <strong class="text-white font-semibold">architectes logiciels seniors</strong> pour maximiser votre ROI.
           </p>
         </div>
 
-        <!-- Stacking Cards List -->
-        <div class="space-y-8 relative pb-12">
+        <!-- Clean 2-Column Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 relative pb-8">
           <article
             v-for="(item, index) in solutions"
             :key="index"
-            class="sticky-stack-card group rounded-[32px] sm:rounded-[44px] bg-white border border-zinc-200/90 shadow-[0_20px_50px_rgba(0,0,0,0.08)] p-8 sm:p-12 lg:p-16 flex flex-col justify-between transition-all duration-300"
-            :style="{
-              top: `calc(5.5rem + ${index * 1.35}rem)`,
-              zIndex: index + 1
-            }"
+            class="resend-card group p-7 sm:p-9 flex flex-col justify-between"
           >
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-              
-              <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
-                <div class="flex items-center gap-4">
-                  <span class="text-4xl sm:text-5xl font-black text-zinc-200 group-hover:text-red-500/40 transition-colors select-none">
+            <div class="resend-hairline-top"></div>
+
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <div class="flex items-center gap-3">
+                  <span class="text-2xl font-extrabold text-[#E7000B] tracking-tight">
                     0{{ index + 1 }}
                   </span>
-                  <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-2xl border border-red-100">
+                  <div class="w-9 h-9 rounded-lg bg-[#E7000B]/15 border border-[#E7000B]/30 text-[#E7000B] flex items-center justify-center text-base">
                     <i :class="item.icon"></i>
                   </div>
                 </div>
-
-                <h3 class="text-3xl sm:text-4xl lg:text-5xl font-black text-zinc-950 tracking-tight leading-[1.05]">
-                  {{ item.title }}
-                </h3>
+                <NuxtLink
+                  :to="item.link"
+                  class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.08] hover:bg-[#E7000B] hover:border-[#E7000B] text-zinc-300 hover:text-white flex items-center justify-center transition-colors"
+                >
+                  <i class="bi bi-arrow-up-right text-xs"></i>
+                </NuxtLink>
               </div>
 
-              <div class="lg:col-span-7 flex flex-col justify-between space-y-8">
-                <p class="text-zinc-600 text-base sm:text-xl leading-relaxed font-normal">
-                  {{ item.description }}
-                </p>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug mb-3 group-hover:text-[#E7000B] transition-colors">
+                {{ item.title }}
+              </h3>
 
-                <div class="flex flex-wrap gap-2">
-                  <span
-                    v-for="(tag, tIdx) in item.tags"
-                    :key="tIdx"
-                    class="px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-semibold border border-zinc-200"
-                  >
-                    {{ tag }}
-                  </span>
-                </div>
+              <p class="text-zinc-400 text-sm sm:text-base leading-relaxed font-normal mb-5">
+                {{ item.description }}
+              </p>
 
-                <div class="pt-4 border-t border-zinc-100 flex flex-wrap items-center justify-between gap-4">
-                  <NuxtLink
-                    :to="item.link"
-                    class="inline-flex items-center gap-2 text-zinc-950 font-extrabold text-sm sm:text-base group/link hover:text-red-600 transition-colors"
-                  >
-                    <span>{{ item.cta }}</span>
-                    <i class="bi bi-arrow-right text-base group-hover/link:translate-x-1.5 transition-transform"></i>
-                  </NuxtLink>
-
-                  <a
-                    href="#contact"
-                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-red-600 hover:bg-zinc-950 text-white text-xs sm:text-sm font-bold transition-colors shadow-sm"
-                  >
-                    <span>Demander un devis</span>
-                    <i class="bi bi-arrow-up-right text-[10px]"></i>
-                  </a>
-                </div>
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span
+                  v-for="(tag, tIdx) in item.tags"
+                  :key="tIdx"
+                  class="px-2.5 py-0.5 rounded-md bg-white/[0.04] text-zinc-400 text-[11px] font-medium border border-white/[0.08]"
+                >
+                  {{ tag }}
+                </span>
               </div>
+            </div>
 
+            <div class="pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
+              <a
+                href="#contact"
+                class="resend-btn-brand !py-2 !px-4 !text-xs"
+              >
+                <span>Demander un devis</span>
+                <i class="bi bi-arrow-up-right text-[10px]"></i>
+              </a>
+              <NuxtLink
+                :to="item.link"
+                class="inline-flex items-center gap-1.5 text-zinc-400 font-semibold text-xs sm:text-sm group/link hover:text-white transition-colors"
+              >
+                <span>{{ item.cta }}</span>
+                <i class="bi bi-arrow-right text-xs group-hover/link:translate-x-1 transition-transform"></i>
+              </NuxtLink>
             </div>
           </article>
         </div>
@@ -513,51 +505,54 @@
     <!-- 5. NEVER DONE HORIZONTAL SHOWCASE (Auto-detects /fr) -->
     <NeverDoneSection />
 
-    <!-- 6. PORTFOLIO SECTION -->
-    <section id="portfolio" class="relative bg-[#FAFAFC] overflow-hidden py-24 lg:py-32 border-t border-zinc-200 text-zinc-900">
+    <!-- 6. PORTFOLIO SECTION (Unified Resend Dark Theme) -->
+    <section id="portfolio" class="relative bg-black overflow-hidden py-24 lg:py-32 border-t border-white/[0.08] text-white">
       <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
         
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-12">
           <div class="max-w-2xl">
-            <h2 class="text-4xl sm:text-6xl font-black text-zinc-950 tracking-tight leading-[1.05]">
-              Réalisations <br />
-              <span class="text-red-600">en Production.</span>
+            <div class="resend-badge mb-4">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+              <span>Portfolio</span>
+            </div>
+            <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.06]">
+              Réalisations <span class="text-[#E7000B]">en Production.</span>
             </h2>
-            <p class="text-zinc-600 text-base sm:text-lg mt-4 leading-relaxed">
+            <p class="text-zinc-400 text-base sm:text-lg mt-4 leading-relaxed">
               Découvrez nos architectures logicielles, plateformes SaaS et applications mobiles conçues pour générer un ROI mesurable et une scalabilité sans faille.
             </p>
           </div>
 
-          <div class="hidden sm:flex items-center gap-4 px-5 py-3 rounded-2xl bg-white border border-zinc-200/80 shadow-sm">
+          <div class="hidden sm:flex items-center gap-4 px-5 py-3 rounded-2xl bg-[#09090b] border border-white/[0.08]">
             <div>
-              <div class="text-2xl font-black text-zinc-950 leading-none">100%</div>
-              <div class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider mt-1">Cession IP</div>
+              <div class="text-2xl font-extrabold text-white leading-none">100%</div>
+              <div class="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mt-1">Cession IP</div>
             </div>
-            <div class="w-px h-8 bg-zinc-200"></div>
+            <div class="w-px h-8 bg-white/[0.08]"></div>
             <div>
-              <div class="text-2xl font-black text-red-600 leading-none">RGPD</div>
-              <div class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider mt-1">Conformité UE</div>
+              <div class="text-2xl font-extrabold text-[#E7000B] leading-none">RGPD</div>
+              <div class="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mt-1">Conformité UE</div>
             </div>
           </div>
         </div>
 
         <!-- Category Filters -->
-        <div class="flex items-center gap-2.5 overflow-x-auto pb-3 mb-10 no-scrollbar">
+        <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-10 no-scrollbar">
           <button
             v-for="cat in categories"
             :key="cat.key"
             @click="selectedCategory = cat.key"
-            class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 border"
+            class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 border"
             :class="[
               selectedCategory === cat.key
-                ? 'bg-zinc-950 text-white border-zinc-950 shadow-md'
-                : 'bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400 hover:text-zinc-950'
+                ? 'bg-white text-black border-white'
+                : 'bg-[#09090b] text-zinc-400 border-white/[0.08] hover:border-white/[0.2] hover:text-white'
             ]"
           >
             <span>{{ cat.label }}</span>
             <span
-              class="text-[11px] px-1.5 py-0.5 rounded-full font-extrabold"
-              :class="selectedCategory === cat.key ? 'bg-red-600 text-white' : 'bg-zinc-100 text-zinc-500'"
+              class="text-[10px] px-1.5 py-0.5 rounded-full font-bold"
+              :class="selectedCategory === cat.key ? 'bg-[#E7000B] text-white' : 'bg-white/[0.06] text-zinc-400'"
             >
               {{ getCategoryCount(cat.key) }}
             </span>
@@ -565,12 +560,12 @@
         </div>
 
         <!-- Portfolio Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <NuxtLink
             v-for="(item, index) in filteredItems"
             :key="item.slug"
             :to="`/proyectos/${item.slug}`"
-            class="group relative flex flex-col rounded-[28px] overflow-hidden bg-white border border-zinc-200/90 hover:border-red-500/40 shadow-sm hover:shadow-[0_24px_50px_rgba(0,0,0,0.08)] transition-all duration-500 hover:-translate-y-1.5"
+            class="resend-card group flex flex-col"
             :class="{ 'md:col-span-2 lg:col-span-2': index === 0 && selectedCategory === 'ALL' }"
           >
             <div
@@ -632,32 +627,36 @@
       </div>
     </section>
 
-    <!-- 7. FAQ SECTION (Tailored for France & EU CTOs & Founders) -->
-    <section id="faq" class="bg-white text-zinc-900 py-24 lg:py-32 border-t border-zinc-200">
+    <!-- 7. FAQ SECTION (Tailored for France & EU CTOs & Founders - Resend Unified) -->
+    <section id="faq" class="bg-black text-white py-24 lg:py-32 border-t border-white/[0.08]">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-14">
-          <h2 class="text-3xl sm:text-5xl font-black text-zinc-950 tracking-tight">
-            Questions Fréquentes <span class="text-red-600">(France &amp; UE)</span>
+          <div class="resend-badge mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+            <span>Questions Fréquentes</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            Questions Fréquentes <span class="text-[#E7000B]">(France &amp; UE)</span>
           </h2>
-          <p class="text-zinc-600 text-base sm:text-lg mt-4">
+          <p class="text-zinc-400 text-base sm:text-lg mt-4">
             Tout ce que les CTOs, DSI et fondateurs en France et dans l'Union Européenne doivent savoir avant de collaborer avec CODEVS.
           </p>
         </div>
 
-        <div class="space-y-4">
+        <div class="space-y-3">
           <div
             v-for="(item, i) in faqs"
             :key="i"
-            class="border border-zinc-200 rounded-2xl overflow-hidden bg-zinc-50 hover:border-red-500/40 transition-colors"
+            class="resend-card"
           >
             <button
               @click="activeFaq = activeFaq === i ? null : i"
-              class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-zinc-950 text-base sm:text-lg"
+              class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-white text-base sm:text-lg cursor-pointer"
             >
               <span>{{ item.question }}</span>
-              <i class="bi text-red-600 text-xl transition-transform" :class="activeFaq === i ? 'bi-dash-lg' : 'bi-plus-lg'"></i>
+              <i class="bi text-[#E7000B] text-xl transition-transform" :class="activeFaq === i ? 'bi-dash-lg' : 'bi-plus-lg'"></i>
             </button>
-            <div v-show="activeFaq === i" class="px-6 pb-6 text-zinc-600 text-sm sm:text-base leading-relaxed border-t border-zinc-200/60 pt-4">
+            <div v-show="activeFaq === i" class="px-6 pb-6 text-zinc-400 text-sm sm:text-base leading-relaxed border-t border-white/[0.06] pt-4">
               {{ item.answer }}
             </div>
           </div>
@@ -668,7 +667,7 @@
     <!-- 8. CONTACT & DISCOVERY FORM SECTION -->
     <section
       id="contact"
-      class="contact-section bg-[#07070a] text-gray-200 py-28 lg:py-36 border-t border-zinc-900 relative overflow-hidden"
+      class="contact-section bg-black text-zinc-200 py-24 lg:py-32 border-t border-white/[0.08] relative overflow-hidden"
     >
       <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
         

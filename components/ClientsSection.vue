@@ -1,28 +1,33 @@
 <template>
   <section
     id="clientes"
-    class="relative bg-[#07070a] text-white py-24 sm:py-32 overflow-hidden border-t border-zinc-900"
+    class="relative bg-black text-white py-24 sm:py-28 overflow-hidden border-t border-white/[0.08]"
   >
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 z-10">
 
       <!-- Section Header -->
-      <div class="max-w-3xl mb-16 sm:mb-20">
-        <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.05]">
+      <div class="max-w-3xl mb-14 sm:mb-16">
+        <div class="resend-badge mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+          <span>Casos de Éxito &amp; Aliados</span>
+        </div>
+        <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.06]">
           Nuestros Clientes <br />
           <span class="text-[#E7000B]">
             &amp; Socios Estratégicos.
           </span>
         </h2>
 
-        <p class="text-zinc-400 text-base sm:text-lg mt-5 leading-relaxed text-justify">
+        <p class="text-zinc-400 text-base sm:text-lg mt-5 leading-relaxed">
           Acompañamos a marcas, firmas legales, empresas e iniciativas de alto impacto a transformar radicalmente sus procesos internos mediante desarrollo de software a la medida, bases de datos de alto rendimiento e inteligencia artificial.
         </p>
       </div>
 
       <!-- Featured Case Study: Sin Huellas -->
       <div
-        class="relative rounded-[32px] sm:rounded-[40px] bg-[#0e0e13] border border-white/15 p-6 sm:p-10 lg:p-12 mb-16 overflow-hidden hover:border-red-500/40 transition-colors duration-300 shadow-2xl"
+        class="resend-card p-6 sm:p-10 lg:p-12 mb-14 shadow-2xl"
       >
+        <div class="resend-hairline-top"></div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           <!-- Left Column: Story & Metrics -->
@@ -59,38 +64,38 @@
 
             <!-- Metrics Grid -->
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
-              <div class="p-4 rounded-2xl bg-black/50 border border-white/10">
-                <div class="text-2xl sm:text-3xl font-black text-red-500">+70%</div>
+              <div class="p-4 rounded-xl bg-black border border-white/[0.08]">
+                <div class="text-2xl sm:text-3xl font-extrabold text-[#E7000B]">+70%</div>
                 <div class="text-xs font-bold text-zinc-300 uppercase tracking-wider mt-1">Tiempo Ahorrado</div>
-                <div class="text-[11px] text-zinc-400 mt-0.5">En gestión operativa diaria</div>
+                <div class="text-[11px] text-zinc-500 mt-0.5">En gestión operativa diaria</div>
               </div>
-              <div class="p-4 rounded-2xl bg-black/50 border border-white/10">
-                <div class="text-2xl sm:text-3xl font-black text-white">25+ hrs</div>
+              <div class="p-4 rounded-xl bg-black border border-white/[0.08]">
+                <div class="text-2xl sm:text-3xl font-extrabold text-white">25+ hrs</div>
                 <div class="text-xs font-bold text-zinc-300 uppercase tracking-wider mt-1">Ahorro Semanal</div>
-                <div class="text-[11px] text-zinc-400 mt-0.5">Por equipo de trabajo</div>
+                <div class="text-[11px] text-zinc-500 mt-0.5">Por equipo de trabajo</div>
               </div>
-              <div class="p-4 rounded-2xl bg-black/50 border border-white/10 col-span-2 sm:col-span-1">
-                <div class="text-2xl sm:text-3xl font-black text-white">24/7</div>
+              <div class="p-4 rounded-xl bg-black border border-white/[0.08] col-span-2 sm:col-span-1">
+                <div class="text-2xl sm:text-3xl font-extrabold text-white">24/7</div>
                 <div class="text-xs font-bold text-zinc-300 uppercase tracking-wider mt-1">Omnicanal IA</div>
-                <div class="text-[11px] text-zinc-400 mt-0.5">WhatsApp, web & CRM</div>
+                <div class="text-[11px] text-zinc-500 mt-0.5">WhatsApp, web &amp; CRM</div>
               </div>
             </div>
 
             <!-- CTAs -->
-            <div class="flex flex-wrap items-center gap-4 pt-2">
+            <div class="flex flex-wrap items-center gap-3 pt-2">
               <NuxtLink
                 to="/proyectos/sin-huellas"
-                class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-red-600 hover:bg-red-500 text-white font-bold text-sm shadow-lg shadow-red-600/30 hover:scale-105 transition-all duration-300"
+                class="resend-btn-brand group"
               >
                 <span>Ver Caso de Éxito Completo</span>
-                <i class="bi bi-arrow-right text-xs"></i>
+                <i class="bi bi-arrow-right text-xs group-hover:translate-x-0.5 transition-transform"></i>
               </NuxtLink>
               <a
                 href="#contact"
-                class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition-all duration-300"
+                class="resend-btn-ghost"
               >
                 <span>Cotizar un Sistema Similar</span>
-                <i class="bi bi-lightning-charge-fill text-red-400 text-xs"></i>
+                <i class="bi bi-lightning-charge-fill text-[#E7000B] text-xs"></i>
               </a>
             </div>
 

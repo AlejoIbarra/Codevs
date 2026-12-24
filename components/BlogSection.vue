@@ -1,17 +1,21 @@
 <template>
-  <section id="blog" ref="blogSection" class="blog-section relative bg-white text-zinc-900 overflow-hidden py-24 lg:py-32 border-t border-zinc-200">
+  <section id="blog" ref="blogSection" class="blog-section relative bg-black text-white overflow-hidden py-24 lg:py-32 border-t border-white/[0.08]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       
-      <!-- Section Header con Estilo Editorial Huge Inc -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 blog-header">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 blog-header">
         <div class="max-w-2xl">
-          <h2 class="text-4xl sm:text-6xl font-black text-zinc-950 tracking-tight leading-[1.05]">
-            {{ isEn ? 'Engineering &' : 'Blog de' }} <br />
-            <span class="text-red-600">
+          <div class="resend-badge mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+            <span>{{ isEn ? 'Engineering Journal' : 'Blog Técnico' }}</span>
+          </div>
+          <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.06]">
+            {{ isEn ? 'Engineering &' : 'Blog de' }}
+            <span class="text-[#E7000B]">
               {{ isEn ? 'Tech Insights.' : 'Tecnología & SEO.' }}
             </span>
           </h2>
-          <p class="text-zinc-600 text-base sm:text-lg mt-5 leading-relaxed">
+          <p class="text-zinc-400 text-base sm:text-lg mt-4 leading-relaxed">
             {{ isEn 
               ? 'Deep technical analysis on game engine architecture, vector databases, and extreme-scale edge computing.' 
               : 'Estrategias de desarrollo de software, arquitectura cloud y tecnologías de alto rendimiento para Colombia y el mundo.'
@@ -22,73 +26,72 @@
         <div>
           <NuxtLink
             to="/blog"
-            class="inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-zinc-950 hover:bg-red-600 text-white font-bold text-sm transition-all duration-300 shadow-md group hover:scale-105"
+            class="resend-btn-primary group"
           >
             <span>{{ isEn ? 'Explore All Articles' : 'Ver Todos los Artículos' }}</span>
-            <i class="bi bi-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+            <i class="bi bi-arrow-right text-xs group-hover:translate-x-0.5 transition-transform"></i>
           </NuxtLink>
         </div>
       </div>
 
-      <!-- Articles Grid (3 Columns) con Tarjetas Editoriales Limpias -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 blog-grid">
+      <!-- Articles Grid (3 Columns) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 blog-grid">
         <article
           v-for="(post, index) in featuredPosts"
           :key="index"
-          class="blog-item group bg-zinc-50/70 hover:bg-white rounded-[28px] overflow-hidden border border-zinc-200/90 hover:border-zinc-950/80 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
+          class="blog-item resend-card group flex flex-col justify-between"
         >
+          <div class="resend-hairline-top"></div>
           <div>
-            <!-- Image Frame con Zoom Cinemático -->
-            <div class="relative h-56 overflow-hidden border-b border-zinc-200 bg-zinc-100">
+            <!-- Image Frame -->
+            <div class="relative h-52 overflow-hidden border-b border-white/[0.08] bg-zinc-950">
               <img
                 :src="post.image"
                 :alt="post.title"
-                class="w-full h-full object-cover filter grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-108 transform transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                class="w-full h-full object-cover filter grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transform transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
               />
               
-              <!-- Category Badge -->
-              <span class="absolute top-4 left-4 bg-zinc-950 text-white text-xs font-bold tracking-wider px-3.5 py-1.5 rounded-full uppercase shadow-md">
+              <span class="absolute top-4 left-4 bg-black/85 backdrop-blur-md border border-white/[0.12] text-white text-[11px] font-semibold tracking-wider px-3 py-1 rounded-full uppercase">
                 {{ post.category }}
               </span>
 
-              <!-- Read Time Badge -->
-              <span class="absolute bottom-3 right-4 bg-white/90 border border-zinc-200 text-zinc-700 text-xs font-semibold px-3 py-1 rounded-full backdrop-blur-md flex items-center gap-1.5 shadow-sm">
-                <i class="bi bi-clock text-red-600 text-xs"></i>
+              <span class="absolute bottom-3 right-4 bg-black/85 border border-white/[0.12] text-zinc-300 text-[11px] font-medium px-2.5 py-1 rounded-full backdrop-blur-md flex items-center gap-1.5">
+                <i class="bi bi-clock text-[#E7000B] text-xs"></i>
                 {{ post.readTime }}
               </span>
             </div>
 
             <!-- Content -->
-            <div class="p-8 space-y-4">
-              <div class="flex items-center gap-3 text-xs text-zinc-500 font-semibold">
-                <span><i class="bi bi-calendar3 mr-1 text-red-600"></i>{{ post.date }}</span>
+            <div class="p-7 space-y-3.5">
+              <div class="flex items-center gap-3 text-xs text-zinc-500 font-medium">
+                <span><i class="bi bi-calendar3 mr-1 text-[#E7000B]"></i>{{ post.date }}</span>
                 <span>•</span>
-                <span><i class="bi bi-person mr-1 text-red-600"></i>{{ post.author }}</span>
+                <span><i class="bi bi-person mr-1 text-[#E7000B]"></i>{{ post.author }}</span>
               </div>
 
-              <h3 class="text-xl font-black text-zinc-950 group-hover:text-red-600 transition-colors duration-300 leading-snug">
+              <h3 class="text-lg sm:text-xl font-extrabold text-white group-hover:text-[#E7000B] transition-colors duration-300 leading-snug">
                 <NuxtLink :to="`/blog/${post.slug}`">
                   {{ post.title }}
                 </NuxtLink>
               </h3>
 
-              <p class="text-zinc-600 text-sm leading-relaxed line-clamp-3 text-justify">
+              <p class="text-zinc-400 text-sm leading-relaxed line-clamp-3">
                 {{ post.excerpt }}
               </p>
             </div>
           </div>
 
           <!-- Card Footer -->
-          <div class="p-8 pt-0">
-            <div class="pt-5 border-t border-zinc-200 flex items-center justify-between">
+          <div class="p-7 pt-0">
+            <div class="pt-4 border-t border-white/[0.08] flex items-center justify-between">
               <NuxtLink
                 :to="`/blog/${post.slug}`"
-                class="inline-flex items-center gap-2 text-sm font-bold text-zinc-950 hover:text-red-600 transition-colors group/link"
+                class="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[#E7000B] transition-colors group/link"
               >
                 <span>{{ isEn ? 'Read Technical Deep-Dive' : 'Leer Artículo' }}</span>
                 <i class="bi bi-arrow-right text-xs group-hover/link:translate-x-1 transition-transform"></i>
               </NuxtLink>
-              <span class="text-xs text-zinc-400 font-bold uppercase tracking-wider">CODEVS</span>
+              <span class="text-[11px] text-zinc-600 font-semibold uppercase tracking-wider">CODEVS</span>
             </div>
           </div>
         </article>

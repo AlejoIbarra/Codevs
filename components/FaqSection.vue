@@ -1,57 +1,58 @@
 <template>
-  <section id="faq" class="relative bg-[#FAFAFC] text-zinc-900 py-24 lg:py-32 overflow-hidden border-t border-zinc-200">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+  <section id="faq" class="relative bg-black text-white py-24 lg:py-32 overflow-hidden border-t border-white/[0.08]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       
-      <!-- Encabezado de la Sección FAQ con Estilo Huge Inc -->
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <h2 class="text-3xl sm:text-5xl font-black text-zinc-950 tracking-tight leading-[1.1]">
-          Preguntas Frecuentes sobre <br />
-          <span class="text-red-600">
-            Desarrollo de Software, Bases de Datos e IA
-          </span>
+      <!-- Encabezado de la Sección FAQ -->
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <div class="resend-badge mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+          <span>Preguntas Frecuentes</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.08]">
+          Dudas sobre <span class="text-[#E7000B]">Desarrollo de Software, Bases de Datos e IA</span>
         </h2>
-        <p class="text-zinc-600 text-base sm:text-lg mt-4 leading-relaxed">
+        <p class="text-zinc-400 text-base sm:text-lg mt-4 leading-relaxed">
           Resolvemos tus dudas sobre desarrollo de software a la medida, arquitectura de bases de datos, consultoría técnica y automatización en Colombia, Latinoamérica y Estados Unidos.
         </p>
       </div>
 
-      <!-- Acordeón Interactivo de Preguntas Limpio y Minimalista -->
-      <div class="space-y-4">
+      <!-- Acordeón Interactivo Estilo Resend -->
+      <div class="space-y-3">
         <div 
           v-for="(faq, index) in faqs" 
           :key="index"
-          class="bg-white rounded-[20px] sm:rounded-[24px] border border-zinc-200/90 overflow-hidden transition-all duration-300 hover:border-zinc-950/60 shadow-sm"
+          class="resend-card"
         >
           <button 
             @click="toggle(index)"
-            class="w-full p-6 sm:p-7 text-left flex items-center justify-between gap-4 focus:outline-none cursor-pointer"
+            class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 focus:outline-none cursor-pointer group"
             :aria-expanded="openIndex === index"
           >
-            <h3 class="text-base sm:text-lg font-black text-zinc-950 group-hover:text-red-600 transition-colors">
+            <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-[#E7000B] transition-colors">
               {{ faq.question }}
             </h3>
             <span 
-              class="w-9 h-9 rounded-full bg-zinc-100 border border-zinc-200 flex items-center justify-center shrink-0 text-zinc-800 transition-all duration-300"
-              :class="{ 'rotate-180 bg-zinc-950 text-white border-zinc-950': openIndex === index }"
+              class="w-8 h-8 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0 text-zinc-400 transition-all duration-200"
+              :class="{ 'rotate-180 bg-[#E7000B] text-white border-[#E7000B]': openIndex === index }"
             >
-              <i class="bi bi-chevron-down text-sm"></i>
+              <i class="bi bi-chevron-down text-xs"></i>
             </span>
           </button>
           
           <div 
             v-show="openIndex === index"
-            class="px-6 pb-6 sm:px-7 sm:pb-7 text-zinc-600 text-sm sm:text-base leading-relaxed border-t border-zinc-100 pt-4 text-justify"
+            class="px-5 pb-5 sm:px-6 sm:pb-6 text-zinc-400 text-sm sm:text-base leading-relaxed border-t border-white/[0.06] pt-4"
           >
             <p>{{ faq.answer }}</p>
           </div>
         </div>
       </div>
 
-      <!-- Banner de Contacto si no encuentran su duda -->
-      <div class="mt-14 text-center">
-        <p class="text-zinc-600 text-sm">
+      <!-- Banner de Contacto -->
+      <div class="mt-12 text-center">
+        <p class="text-zinc-400 text-sm">
           ¿Tienes una pregunta específica sobre tu proyecto? 
-          <a href="#contact" class="text-red-600 font-bold hover:underline decoration-red-600 ml-1">
+          <a href="#contact" class="text-[#E7000B] font-semibold hover:underline ml-1">
             Habla directamente con nuestro equipo de ingeniería →
           </a>
         </p>

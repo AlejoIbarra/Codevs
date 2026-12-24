@@ -1,6 +1,6 @@
 <template>
-  <header class="w-full bg-[#060608]/90 backdrop-blur-xl border-b border-white/10 shadow-2xl z-50 sticky top-0">
-    <div class="flex items-center justify-between max-w-7xl mx-auto px-4 py-3.5">
+  <header class="w-full bg-black/80 backdrop-blur-xl border-b border-white/[0.08] z-50 sticky top-0">
+    <div class="flex items-center justify-between max-w-7xl mx-auto px-4 sm:px-6 py-3">
       <HeaderTitle />
 
       <!-- Botón Hamburguesa Móvil -->
@@ -47,9 +47,9 @@
           >FR</NuxtLink>
         </div>
 
-        <a :href="ctaHref" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E7000B] hover:bg-red-700 text-white hover:text-white text-sm font-semibold transition-all duration-300 shadow-lg shadow-red-950/40">
+        <a :href="ctaHref" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 text-xs sm:text-sm font-semibold transition-colors">
           <span>{{ ctaLabel }}</span>
-          <i class="bi bi-arrow-up-right text-xs"></i>
+          <i class="bi bi-arrow-up-right text-[11px]"></i>
         </a>
       </div>
     </div>

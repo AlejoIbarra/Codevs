@@ -1,27 +1,32 @@
 <template>
-  <div ref="rootRef" class="mm-experience relative bg-[#07070a] text-white overflow-x-clip select-none">
+  <div ref="rootRef" class="mm-experience relative bg-black text-white overflow-x-clip select-none">
 
     <!-- =========================================================================
-         1. INTRO & THE THREAD TIMELINE (MindMarket Signature Winding Ribbon in Pure White, Black & Crimson Red)
+         1. INTRO & THE THREAD TIMELINE + ROCKET SCROLL (Unified Resend Dark Mode)
          ========================================================================= -->
     <section
       id="about"
       ref="timelineSectionRef"
-      class="relative bg-white text-[#0A0A0E] rounded-t-[40px] sm:rounded-t-[60px] pt-16 sm:pt-28 pb-24 sm:pb-36 overflow-hidden shadow-[0_-25px_70px_rgba(0,0,0,0.65)]"
+      class="relative bg-black text-white border-t border-white/[0.08] pt-20 sm:pt-28 pb-24 sm:pb-32 overflow-hidden"
     >
-      <!-- Subtle Editorial Grid Texture -->
-      <div class="absolute inset-0 opacity-[0.04] pointer-events-none"
-        style="background-image: radial-gradient(#0A0A0E 1.25px, transparent 1.25px); background-size: 28px 28px;">
+      <!-- Subtle Editorial Dot Matrix -->
+      <div class="absolute inset-0 opacity-[0.06] pointer-events-none"
+        style="background-image: radial-gradient(rgba(255,255,255,0.45) 1px, transparent 1px); background-size: 28px 28px;">
       </div>
 
-      <!-- 1.1 Intro Block (Left Narrative + Right Interactive Tech Scene) -->
+      <!-- 1.1 Intro Block -->
       <div class="container mx-auto px-5 sm:px-10 lg:px-16 max-w-7xl relative z-20">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           
-          <!-- Left Column: Human + Engineering + Academic Authority Narrative -->
+          <!-- Left Column -->
           <div class="lg:col-span-6 space-y-6">
 
-            <h2 class="text-3xl sm:text-5xl lg:text-[3.15rem] font-extrabold text-[#0A0A0E] tracking-tight leading-[1.1] text-balance">
+            <div class="resend-badge">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+              <span>{{ isFr ? 'Ingénierie & Bases de Données' : isEn ? 'Engineering & Databases' : 'Ingeniería & Bases de Datos' }}</span>
+            </div>
+
+            <h2 class="text-3xl sm:text-5xl lg:text-[2.85rem] font-extrabold text-white tracking-tight leading-[1.1] text-balance">
               {{ isFr
                 ? 'CODEVS conçoit des logiciels sur mesure, des bases de données haute performance et des agents IA pour la France et l\'Union Européenne.'
                 : isEn
@@ -30,7 +35,7 @@
               }}
             </h2>
 
-            <p class="text-base sm:text-xl text-zinc-600 font-medium leading-relaxed max-w-xl">
+            <p class="text-base sm:text-lg text-zinc-400 font-normal leading-relaxed max-w-xl">
               {{ isFr
                 ? 'Pourquoi confier votre croissance à des modèles génériques quand votre plateforme peut être conçue par des architectes logiciels seniors et des experts en bases de données ? Code propre, moteurs PostgreSQL/SQL ultra-rapides, conformité RGPD et agents IA 24/7 prêts à multiplier votre chiffre d\'affaires.'
                 : isEn
@@ -39,33 +44,26 @@
               }}
             </p>
 
-            <!-- High-Conversion Buying Triggers Strip (Red, White & Black) -->
+            <!-- Unified Resend Feature Strip -->
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1">
-              <div class="px-3.5 py-2.5 rounded-xl bg-white text-[#0A0A0E] border-0 shadow-md">
-                <div class="text-xs font-black uppercase text-[#E7000B]">{{ isFr ? 'Prototype en 7 Jours' : isEn ? '7-Day Prototype' : 'Prototipo en 7 Días' }}</div>
-                <div class="text-[11px] font-bold text-[#0A0A0E] mt-0.5">{{ isFr ? 'Validez avant d\'investir' : isEn ? 'See before you scale' : 'Valida antes de invertir' }}</div>
+              <div class="px-3.5 py-2.5 rounded-xl bg-[#09090b] border border-white/[0.08]">
+                <div class="text-xs font-bold uppercase text-[#E7000B]">{{ isFr ? 'Prototype en 7 Jours' : isEn ? '7-Day Prototype' : 'Prototipo en 7 Días' }}</div>
+                <div class="text-[11px] text-zinc-400 mt-0.5">{{ isFr ? 'Validez avant d\'investir' : isEn ? 'See before you scale' : 'Valida antes de invertir' }}</div>
               </div>
-              <div class="px-3.5 py-2.5 rounded-xl bg-[#0A0A0E] text-white border-0 shadow-md">
-                <div class="text-xs font-black uppercase text-white">{{ isFr ? 'Experts BDD & SQL' : isEn ? 'DB & Code Masters' : 'Expertos en BD & SQL' }}</div>
-                <div class="text-[11px] font-bold text-zinc-300 mt-0.5">{{ isFr ? 'Zéro latence ni pannes' : isEn ? 'Zero slow queries' : 'Cero caídas o lentitud' }}</div>
+              <div class="px-3.5 py-2.5 rounded-xl bg-[#09090b] border border-white/[0.08]">
+                <div class="text-xs font-bold uppercase text-white">{{ isFr ? 'Experts BDD & SQL' : isEn ? 'DB & Code Masters' : 'Expertos en BD & SQL' }}</div>
+                <div class="text-[11px] text-zinc-400 mt-0.5">{{ isFr ? 'Zéro latence ni pannes' : isEn ? 'Zero slow queries' : 'Cero caídas o lentitud' }}</div>
               </div>
-              <div class="col-span-2 sm:col-span-1 px-3.5 py-2.5 rounded-xl bg-white text-[#0A0A0E] border-0 shadow-md">
-                <div class="text-xs font-black uppercase text-[#E7000B]">{{ isFr ? '100% IP & RGPD' : isEn ? '100% IP Guaranteed' : 'Garantía por Contrato' }}</div>
-                <div class="text-[11px] font-bold text-[#0A0A0E] mt-0.5">{{ isFr ? 'Paiement par jalons' : isEn ? 'Milestone payments' : 'Pagos por avances reales' }}</div>
+              <div class="col-span-2 sm:col-span-1 px-3.5 py-2.5 rounded-xl bg-[#09090b] border border-white/[0.08]">
+                <div class="text-xs font-bold uppercase text-[#E7000B]">{{ isFr ? '100% IP & RGPD' : isEn ? '100% IP Guaranteed' : 'Garantía por Contrato' }}</div>
+                <div class="text-[11px] text-zinc-400 mt-0.5">{{ isFr ? 'Paiement par jalons' : isEn ? 'Milestone payments' : 'Pagos por avances reales' }}</div>
               </div>
             </div>
 
-            <div class="pt-2 flex flex-wrap items-center gap-3.5">
-              <a href="#contact" class="mm-btn">
-                <span class="mm-btn-icon -hover">
-                  <i class="bi bi-arrow-up-right text-sm"></i>
-                </span>
-                <span class="mm-btn-label">
-                  {{ isFr ? 'Demander un Devis Logiciel' : isEn ? 'Quote My Software Now' : 'Cotizar Mi Software Ahora' }}
-                </span>
-                <span class="mm-btn-icon -default">
-                  <i class="bi bi-arrow-up-right text-sm"></i>
-                </span>
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <a href="#contact" class="resend-btn-brand group">
+                <span>{{ isFr ? 'Demander un Devis Logiciel' : isEn ? 'Quote My Software Now' : 'Cotizar Mi Software Ahora' }}</span>
+                <i class="bi bi-arrow-right text-xs group-hover:translate-x-0.5 transition-transform"></i>
               </a>
 
               <a
@@ -76,27 +74,21 @@
                   : 'https://wa.me/573138066800?text=Hola%20CODEVS,%20quiero%20cotizar%20un%20proyecto%20de%20desarrollo%20de%20software%20/%20bases%20de%20datos%20con%20su%20equipo%20de%20ingenieros.'"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="mm-btn -dark"
+                class="resend-btn-ghost"
               >
-                <span class="mm-btn-icon -hover">
-                  <i class="bi bi-whatsapp text-sm"></i>
-                </span>
-                <span class="mm-btn-label">
-                  {{ isFr ? 'Parler à un Architecte (WhatsApp)' : isEn ? 'WhatsApp Senior Engineer' : 'Hablar por WhatsApp' }}
-                </span>
-                <span class="mm-btn-icon -default">
-                  <i class="bi bi-whatsapp text-sm"></i>
-                </span>
+                <i class="bi bi-whatsapp text-sm text-[#E7000B]"></i>
+                <span>{{ isFr ? 'Parler à un Architecte' : isEn ? 'WhatsApp Senior Engineer' : 'Hablar por WhatsApp' }}</span>
               </a>
             </div>
           </div>
 
-          <!-- Right Column: Playful Interactive Vector Hub (Zero-Blur High-Speed Solid Card in Black, White & Red) -->
+          <!-- Right Column: Resend-Style Interactive Architecture Hub -->
           <div class="lg:col-span-6 relative">
             <div
               ref="introVisualRef"
-              class="relative mx-auto max-w-lg lg:max-w-none rounded-[36px] bg-[#0A0A0E] p-6 sm:p-8 shadow-[0_28px_70px_rgba(10,10,14,0.28)] border-0 overflow-hidden group"
+              class="resend-card mx-auto max-w-lg lg:max-w-none p-6 sm:p-8 shadow-2xl group"
             >
+              <div class="resend-hairline-top"></div>
               <!-- Top Window Bar -->
               <div class="relative z-10 flex items-center justify-between pb-4 border-b border-white/10">
                 <div class="flex items-center gap-2">
@@ -180,20 +172,21 @@
               preserveAspectRatio="xMidYMid slice"
               class="w-full h-full"
             >
-              <!-- Base Track Guide (Soft Neutral Path so user sees the aerodynamic road ahead) -->
+              <!-- Base Track Guide (Subtle Dark Hairline Track on Pure Black) -->
               <path
                 fill="none"
-                stroke="#F0F0F5"
+                stroke="rgba(255,255,255,0.06)"
                 stroke-linecap="round"
                 stroke-width="440"
                 d="M1085 250c-868 126.5-961 907-29.5 1453S1397 3353 733 3318s-606-718-53.6-808c552.3-90 1689.3 743.4 475.6 1689-985 767.5-234 1313-234 1702.5"
               />
 
-              <!-- Single Unified Animated Ribbon (Solid #E7000B Stroke with Dynamic Scroll Reveal - Zero GPU Lag) -->
+              <!-- Single Unified Animated Ribbon (Solid #E7000B Stroke with Dynamic Scroll Reveal) -->
               <path
                 ref="mainPathRef"
                 fill="none"
                 stroke="#E7000B"
+                stroke-opacity="0.85"
                 stroke-linecap="round"
                 stroke-width="440"
                 class="mm-ribbon-active"
@@ -203,47 +196,43 @@
             </svg>
           </div>
 
-          <!-- FLOATING PARALLAX VECTOR BADGES ALONG THE THREAD (Locked inside max-w-7xl) -->
-          <!-- Sticker 1: Speed Clock / Sub-second SLA -->
+          <!-- FLOATING PARALLAX BADGES ALONG THE THREAD (Unified Resend Dark Surface) -->
           <div
             data-mm-parallax="-35"
-            class="hidden md:flex absolute top-[5%] left-0 sm:left-2 lg:left-4 z-20 w-28 h-28 rounded-3xl bg-white border-0 shadow-2xl rotate-[-8deg] flex-col items-center justify-center text-[#0A0A0E] p-3"
+            class="hidden md:flex absolute top-[5%] left-0 sm:left-2 lg:left-4 z-20 w-28 h-28 rounded-2xl bg-[#09090b] border border-white/[0.1] shadow-2xl flex-col items-center justify-center text-white p-3"
           >
-            <i class="bi bi-lightning-charge-fill text-3xl text-[#E7000B]"></i>
-            <span class="text-xs font-black uppercase tracking-tight mt-1">&lt; 1s Load</span>
+            <i class="bi bi-lightning-charge-fill text-2xl text-[#E7000B]"></i>
+            <span class="text-xs font-bold uppercase tracking-tight mt-1.5">&lt; 1s Load</span>
           </div>
 
-          <!-- Sticker 2: Senior Architects & Database Specialists -->
           <div
             data-mm-parallax="45"
-            class="hidden md:flex absolute top-[26%] right-0 sm:right-2 lg:right-4 z-20 px-5 py-3 rounded-full bg-[#0A0A0E] border-0 shadow-2xl rotate-[6deg] items-center gap-2.5 text-white font-black text-sm"
+            class="hidden md:flex absolute top-[26%] right-0 sm:right-2 lg:right-4 z-20 px-4 py-2.5 rounded-full bg-[#09090b] border border-white/[0.1] shadow-2xl items-center gap-2 text-white font-semibold text-xs"
           >
             <i class="bi bi-mortarboard-fill text-[#E7000B]"></i>
             <span>{{ isFr ? 'Architectes Logiciels & BDD' : isEn ? 'Senior Software & DB Architects' : 'Arquitectos de Software y BD' }}</span>
           </div>
 
-          <!-- Sticker 3: AI LegalTech Badge -->
           <div
             data-mm-parallax="-40"
-            class="hidden md:flex absolute top-[51%] left-0 sm:left-2 lg:left-4 z-20 px-5 py-3 rounded-2xl bg-[#E7000B] border-0 shadow-2xl rotate-[-5deg] items-center gap-2.5 text-white font-black text-sm"
+            class="hidden md:flex absolute top-[51%] left-0 sm:left-2 lg:left-4 z-20 px-4 py-2.5 rounded-full bg-[#E7000B] border border-white/10 shadow-2xl items-center gap-2 text-white font-semibold text-xs"
           >
-            <i class="bi bi-whatsapp text-lg"></i>
+            <i class="bi bi-whatsapp text-sm"></i>
             <span>{{ isFr ? 'Agents IA 24/7' : isEn ? '24/7 AI Agents' : 'Agentes IA 24/7' }}</span>
           </div>
 
-          <!-- Sticker 4: 100% IP Shield -->
           <div
             data-mm-parallax="35"
-            class="hidden md:flex absolute top-[76%] right-0 sm:right-2 lg:right-4 z-20 w-32 h-32 rounded-full bg-[#0A0A0E] border-0 shadow-2xl rotate-[10deg] flex-col items-center justify-center text-white text-center p-3"
+            class="hidden md:flex absolute top-[76%] right-0 sm:right-2 lg:right-4 z-20 w-28 h-28 rounded-2xl bg-[#09090b] border border-white/[0.1] shadow-2xl flex-col items-center justify-center text-white text-center p-3"
           >
             <i class="bi bi-shield-lock-fill text-2xl text-[#E7000B]"></i>
-            <span class="text-[11px] font-black uppercase leading-tight mt-1">100% IP<br/>Ownership</span>
+            <span class="text-[11px] font-bold uppercase leading-tight mt-1.5">100% IP<br/>Ownership</span>
           </div>
 
           <!-- ===================================================================
-               THE 4 ANIMATED POP-IN STORY TILES (MindMarket .c-tile-animated in Red, White & Black)
+               THE 4 ANIMATED POP-IN STORY TILES (Unified Resend Dark Cards)
                =================================================================== -->
-          <div class="relative z-10 flex flex-col gap-20 md:gap-36 lg:gap-40 pt-8 sm:pt-16 pb-12">
+          <div class="relative z-10 flex flex-col gap-20 md:gap-32 lg:gap-36 pt-8 sm:pt-16 pb-12">
             
             <div
               v-for="(tile, idx) in timelineTiles"
@@ -253,27 +242,29 @@
               :class="idx % 2 === 0 ? 'md:justify-end' : 'md:justify-start'"
             >
               <div
-                class="mm-tile group relative w-full md:w-[58%] lg:w-[50%] bg-white text-[#0A0A0E] rounded-[24px] sm:rounded-[32px] p-7 sm:p-11 lg:p-12 border-0 shadow-[0_20px_50px_rgba(10,10,14,0.08)] flex flex-col gap-6 transition-transform duration-500"
+                class="mm-tile resend-card group w-full md:w-[58%] lg:w-[50%] p-7 sm:p-10 shadow-2xl flex flex-col gap-5"
                 :style="{ '--tile-accent': tile.accentColor }"
               >
+                <div class="resend-hairline-top"></div>
+
                 <!-- Top Pill Tag + Number -->
                 <div class="flex items-center justify-between gap-3">
                   <span
-                    class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider border-0 shadow-sm"
-                    :style="{ backgroundColor: tile.accentColor, color: tile.badgeTextColor }"
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border border-white/[0.08] bg-white/[0.04] text-zinc-200"
                   >
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
                     <span>{{ tile.badge }}</span>
                   </span>
-                  <span class="text-xs font-black text-zinc-400 tracking-wider">0{{ idx + 1 }} / 04</span>
+                  <span class="text-xs font-semibold text-zinc-500 tracking-wider">0{{ idx + 1 }} / 04</span>
                 </div>
 
-                <!-- Monumental Tile Title (Clean Outfit Tracking) -->
-                <h3 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-[#0A0A0E] tracking-tight leading-[1.12]">
+                <!-- Tile Title -->
+                <h3 class="text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold text-white tracking-tight leading-[1.12]">
                   {{ tile.title }}
                 </h3>
 
                 <!-- Tile Description -->
-                <p class="text-base sm:text-lg text-zinc-600 font-medium leading-relaxed text-balance">
+                <p class="text-sm sm:text-base text-zinc-400 font-normal leading-relaxed text-balance">
                   {{ tile.description }}
                 </p>
 
@@ -282,30 +273,22 @@
                   <span
                     v-for="(chip, cIdx) in tile.chips"
                     :key="cIdx"
-                    class="text-xs font-bold px-3 py-1 rounded-lg bg-zinc-100 text-[#0A0A0E] border border-zinc-200"
+                    class="text-xs font-medium px-3 py-1 rounded-lg bg-white/[0.04] text-zinc-300 border border-white/[0.08]"
                   >
                     {{ chip }}
                   </span>
                 </div>
 
-                <!-- MindMarket Bounce Button CTA -->
+                <!-- Unified Resend CTA -->
                 <div class="pt-2">
                   <component
                     :is="tile.isInternal ? NuxtLinkComponent : 'a'"
                     :to="tile.isInternal ? tile.ctaLink : undefined"
                     :href="!tile.isInternal ? tile.ctaLink : undefined"
-                    class="mm-btn"
-                    :class="tile.btnVariant"
+                    class="resend-btn-primary group/btn"
                   >
-                    <span class="mm-btn-icon -hover">
-                      <i class="bi bi-arrow-right text-sm"></i>
-                    </span>
-                    <span class="mm-btn-label">
-                      {{ tile.ctaLabel }}
-                    </span>
-                    <span class="mm-btn-icon -default">
-                      <i class="bi bi-arrow-right text-sm"></i>
-                    </span>
+                    <span>{{ tile.ctaLabel }}</span>
+                    <i class="bi bi-arrow-right text-xs group-hover/btn:translate-x-0.5 transition-transform"></i>
                   </component>
                 </div>
               </div>
@@ -326,31 +309,36 @@
     </section>
 
     <!-- =========================================================================
-         2. STICKY NUMBERS STACK (MindMarket .c-numbers-stack in Off-White, Black & Crimson Red)
+         2. METRICS STACK (Unified Resend Dark Bento Grid)
          ========================================================================= -->
     <section
       id="metrics-stack"
-      class="relative bg-[#F7F7FA] text-[#0A0A0E] py-20 sm:py-32 px-4 sm:px-8 lg:px-14 border-t border-zinc-200"
+      class="relative bg-black text-white py-20 sm:py-28 px-4 sm:px-8 lg:px-14 border-t border-white/[0.08]"
     >
       <div class="container mx-auto max-w-7xl">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
-          <!-- Left Column: Sticky Title with Continuous Animated Wavy Underline -->
-          <div class="lg:col-span-6 lg:sticky lg:top-28 space-y-6">
+          <!-- Left Column: Sticky Title -->
+          <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
 
-            <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#0A0A0E] tracking-tight leading-[1.08]">
+            <div class="resend-badge">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+              <span>{{ isFr ? 'Impact Mesurable' : isEn ? 'Proven Impact' : 'Impacto Medible' }}</span>
+            </div>
+
+            <h2 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.08]">
               <template v-if="isFr">
-                Quelques chiffres derrière l'<strong class="mm-wave-word font-black text-[#E7000B]">impact</strong> que nous livrons.
+                Quelques chiffres derrière l'<strong class="text-[#E7000B]">impact</strong> que nous livrons.
               </template>
               <template v-else-if="isEn">
-                A few numbers behind the <strong class="mm-wave-word font-black text-[#E7000B]">impact</strong> we deliver.
+                A few numbers behind the <strong class="text-[#E7000B]">impact</strong> we deliver.
               </template>
               <template v-else>
-                Algunas cifras detrás del <strong class="mm-wave-word font-black text-[#E7000B]">impact</strong> que entregamos.
+                Algunas cifras detrás del <strong class="text-[#E7000B]">impacto</strong> que entregamos.
               </template>
             </h2>
 
-            <p class="text-base sm:text-xl text-zinc-600 font-medium leading-relaxed max-w-lg pt-2">
+            <p class="text-base text-zinc-400 font-normal leading-relaxed max-w-lg">
               {{ isFr
                 ? 'Ces chiffres dépassent le simple bilan technique. Ils traduisent des milliers d\'heures opérationnelles économisées, des requêtes SQL optimisées à la milliseconde et un ROI mesurable pour nos clients en France, en Europe et aux Amériques.'
                 : isEn
@@ -359,74 +347,52 @@
               }}
             </p>
 
-            <!-- Mini Trust Proof (Red, White & Black) -->
-            <div class="pt-4 flex items-center gap-4">
+            <!-- Mini Trust Proof -->
+            <div class="pt-2 flex items-center gap-3.5">
               <div class="flex -space-x-2">
-                <span class="w-10 h-10 rounded-full bg-[#E7000B] text-white font-black text-xs flex items-center justify-center border-2 border-[#F7F7FA]">SH</span>
-                <span class="w-10 h-10 rounded-full bg-[#0A0A0E] text-white font-black text-xs flex items-center justify-center border-2 border-[#F7F7FA]">MG</span>
-                <span class="w-10 h-10 rounded-full bg-zinc-800 text-white font-black text-xs flex items-center justify-center border-2 border-[#F7F7FA]">AF</span>
+                <span class="w-9 h-9 rounded-full bg-[#E7000B] text-white font-bold text-xs flex items-center justify-center border-2 border-black">SH</span>
+                <span class="w-9 h-9 rounded-full bg-zinc-900 text-white font-bold text-xs flex items-center justify-center border-2 border-black">MG</span>
+                <span class="w-9 h-9 rounded-full bg-zinc-800 text-white font-bold text-xs flex items-center justify-center border-2 border-black">AF</span>
               </div>
-              <div class="text-xs sm:text-sm font-bold text-[#0A0A0E]">
+              <div class="text-xs sm:text-sm font-medium text-zinc-300">
                 {{ isFr ? 'Approuvé par Sin Huellas, Moments Gallery & +45 partenaires' : isEn ? 'Trusted by Sin Huellas, Moments Gallery & 45+ partners' : 'Respaldado por Sin Huellas, Moments Gallery y +45 aliados' }}
               </div>
             </div>
 
             <div class="pt-2">
-              <a href="#contact" class="mm-btn">
-                <span class="mm-btn-icon -hover">
-                  <i class="bi bi-arrow-up-right text-sm"></i>
-                </span>
-                <span class="mm-btn-label">
-                  {{ isFr ? 'Demander un Audit d\'Architecture Gratuit' : isEn ? 'Request Free Architecture Audit' : 'Solicitar Diagnóstico Gratuito' }}
-                </span>
-                <span class="mm-btn-icon -default">
-                  <i class="bi bi-arrow-up-right text-sm"></i>
-                </span>
+              <a href="#contact" class="resend-btn-brand group">
+                <span>{{ isFr ? 'Demander un Audit d\'Architecture' : isEn ? 'Request Architecture Audit' : 'Solicitar Diagnóstico Gratuito' }}</span>
+                <i class="bi bi-arrow-right text-xs group-hover:translate-x-0.5 transition-transform"></i>
               </a>
             </div>
           </div>
 
-          <!-- Right Column: Vertical Stacking Cards (Zero-Lag Native Sticky Stack in Red, White & Black) -->
-          <div class="lg:col-span-6 flex flex-col gap-10 sm:gap-14 pb-8">
+          <!-- Right Column: Clean 2x2 Bento Grid (Replaces heavy sticky cards) -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div
               v-for="(stat, sIdx) in numberCards"
               :key="sIdx"
               ref="statCardRefs"
-              class="mm-stat-sticky sticky"
-              :style="{ top: `calc(6.5rem + ${sIdx * 1.5}rem)`, zIndex: sIdx + 1 }"
+              class="resend-card p-6 sm:p-8 flex flex-col justify-between min-h-[240px]"
             >
-              <div
-                class="mm-stat-card rounded-[36px] sm:rounded-[44px] min-h-[340px] sm:min-h-[410px] p-8 sm:p-12 border-0 shadow-[0_25px_60px_rgba(0,0,0,0.08)] flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
-                :style="{ backgroundColor: stat.bg, color: stat.textColor }"
-              >
-                <!-- Top Right Circular Icon Badge -->
-                <div class="flex items-center justify-between">
-                  <span class="text-xs uppercase tracking-widest font-extrabold opacity-80">
-                    {{ stat.tag }}
-                  </span>
-                  <div
-                    class="w-14 h-14 rounded-full flex items-center justify-center text-xl shadow-md border-0"
-                    :style="{ backgroundColor: stat.iconBg, color: stat.iconColor }"
-                  >
-                    <i :class="stat.icon"></i>
-                  </div>
-                </div>
+              <div class="resend-hairline-top"></div>
 
-                <!-- Monumental Stat Number -->
-                <div class="my-auto py-4">
-                  <div
-                    class="text-6xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight leading-none"
-                    :style="{ color: stat.numberColor || stat.textColor }"
-                  >
-                    {{ stat.number }}
-                  </div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-[11px] uppercase tracking-wider font-semibold text-zinc-400">
+                  {{ stat.tag }}
+                </span>
+                <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-[#E7000B]">
+                  <i :class="stat.icon"></i>
                 </div>
-
-                <!-- Stat Description -->
-                <p class="text-base sm:text-xl font-medium leading-relaxed opacity-90">
-                  {{ stat.description }}
-                </p>
               </div>
+
+              <div class="text-5xl sm:text-6xl font-extrabold tracking-tight text-white mb-3">
+                {{ stat.number }}
+              </div>
+
+              <p class="text-sm text-zinc-400 font-normal leading-relaxed">
+                {{ stat.description }}
+              </p>
             </div>
           </div>
 
@@ -435,25 +401,19 @@
     </section>
 
     <!-- =========================================================================
-         3. DELUXE CALLOUT BANNER + 3-STEP FAST-TRACK BUYING PROCESS (Red, White & Black)
+         3. UNIFIED CALLOUT + 3-STEP BUYING ROADMAP (Resend Dark Bento)
          ========================================================================= -->
-    <section class="relative bg-[#07070a] px-3 sm:px-6 pt-4 pb-12">
-      <div class="relative rounded-[36px] sm:rounded-[52px] bg-gradient-to-br from-[#B50009] via-[#6B0005] to-[#1E0002] text-white py-20 sm:py-28 px-6 sm:px-12 overflow-hidden border border-white/15 shadow-[0_30px_90px_rgba(181,0,9,0.3)]">
-        <!-- Ambient Depth Highlights (Silky Sheen on Top + Subtle Shadow in Corner) -->
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(255,255,255,0.1),_transparent_65%)] pointer-events-none"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,_rgba(0,0,0,0.5),_transparent_75%)] pointer-events-none"></div>
+    <section class="relative bg-black px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-t border-white/[0.08]">
+      <div class="container mx-auto max-w-6xl">
+        <div class="resend-card p-8 sm:p-14 lg:p-16 text-center space-y-8">
+          <div class="resend-hairline-top"></div>
 
-        <!-- Decorative Rings -->
-        <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full border-[36px] border-white/10 pointer-events-none"></div>
-        <div class="absolute -bottom-40 -right-24 w-[450px] h-[450px] rounded-full border-[44px] border-black/25 pointer-events-none"></div>
-
-        <div class="container mx-auto max-w-5xl relative z-10 text-center space-y-8">
-          <h2 class="text-5xl sm:text-7xl lg:text-[5.5rem] font-extrabold text-white tracking-tight leading-[1.02]">
-            {{ isFr ? 'Prêts quand' : isEn ? 'Ready when' : '¡Listos cuando' }}<br />
-            <span class="text-[#0A0A0E] bg-white px-5 py-1 rounded-3xl inline-block mt-2 shadow-lg">{{ isFr ? 'vous l\'êtes !' : isEn ? 'you are!' : 'tú lo estés!' }}</span>
+          <h2 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-[1.06]">
+            {{ isFr ? 'Prêts quand' : isEn ? 'Ready when' : '¡Listos cuando' }}
+            <span class="text-[#E7000B]">{{ isFr ? 'vous l\'êtes.' : isEn ? 'you are.' : 'tú lo estés!' }}</span>
           </h2>
 
-          <p class="text-lg sm:text-2xl text-white/95 font-medium max-w-3xl mx-auto leading-relaxed text-balance">
+          <p class="text-base sm:text-lg text-zinc-400 font-normal max-w-2xl mx-auto leading-relaxed">
             {{ isFr
               ? 'Que vous ayez besoin d\'un logiciel sur mesure, d\'optimisation de bases de données haute charge, d\'agents IA 24/7 ou d\'une escouade dédiée pour la France et l\'UE, nous passons de l\'idée à la production en un temps record.'
               : isEn
@@ -462,16 +422,16 @@
             }}
           </p>
 
-          <!-- 3-Step Fast-Track Buying Roadmap (Black & White Cards on Crimson Red) -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left max-w-4xl mx-auto pt-2">
-            <div class="p-6 rounded-2xl bg-[#0A0A0E] border-0 shadow-2xl">
-              <div class="text-xs font-black text-[#E7000B] uppercase tracking-wider">
+          <!-- 3-Step Roadmap -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left pt-2">
+            <div class="p-6 rounded-xl bg-black border border-white/[0.08]">
+              <div class="text-[11px] font-bold text-[#E7000B] uppercase tracking-wider">
                 {{ isFr ? 'ÉTAPE 01 • AUJOURD\'HUI (GRATUIT)' : isEn ? 'STEP 01 • TODAY (FREE)' : 'PASO 01 • HOY (GRATIS)' }}
               </div>
-              <div class="text-lg font-extrabold text-white mt-1">
+              <div class="text-base font-bold text-white mt-1.5">
                 {{ isFr ? 'Diagnostic Technique en 15 Min' : isEn ? '15-Min Technical Diagnosis' : 'Diagnóstico Técnico en 15 Min' }}
               </div>
-              <p class="text-xs sm:text-sm text-zinc-300 mt-1.5 leading-relaxed">
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">
                 {{ isFr
                   ? 'Échangez directement avec un Architecte Senior & Lead BDD. Nous cadrons périmètre, délais et budget exact.'
                   : isEn
@@ -481,14 +441,14 @@
               </p>
             </div>
 
-            <div class="p-6 rounded-2xl bg-white text-[#0A0A0E] border-0 shadow-2xl">
-              <div class="text-xs font-black text-[#E7000B] uppercase tracking-wider">
+            <div class="p-6 rounded-xl bg-black border border-white/[0.08]">
+              <div class="text-[11px] font-bold text-[#E7000B] uppercase tracking-wider">
                 {{ isFr ? 'ÉTAPE 02 • EN 7 JOURS' : isEn ? 'STEP 02 • IN 7 DAYS' : 'PASO 02 • EN 7 DÍAS' }}
               </div>
-              <div class="text-lg font-extrabold text-[#0A0A0E] mt-1">
+              <div class="text-base font-bold text-white mt-1.5">
                 {{ isFr ? 'Prototype Interactif & Modèle BDD' : isEn ? 'Interactive Prototype & DB Model' : 'Prototipo Interactivo y Modelo BD' }}
               </div>
-              <p class="text-xs sm:text-sm text-zinc-600 mt-1.5 leading-relaxed">
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">
                 {{ isFr
                   ? 'Vous testez les écrans réels et validez l\'architecture de base de données avant le développement complet.'
                   : isEn
@@ -498,14 +458,14 @@
               </p>
             </div>
 
-            <div class="p-6 rounded-2xl bg-[#0A0A0E] border-0 shadow-2xl">
-              <div class="text-xs font-black text-[#E7000B] uppercase tracking-wider">
+            <div class="p-6 rounded-xl bg-black border border-white/[0.08]">
+              <div class="text-[11px] font-bold text-[#E7000B] uppercase tracking-wider">
                 {{ isFr ? 'ÉTAPE 03 • CLÉ EN MAIN' : isEn ? 'STEP 03 • TURN-KEY DELIVERY' : 'PASO 03 • ENTREGA LLAVE EN MANO' }}
               </div>
-              <div class="text-lg font-extrabold text-white mt-1">
+              <div class="text-base font-bold text-white mt-1.5">
                 {{ isFr ? '100% Propriété IP + Garantie' : isEn ? '100% IP + Milestone Guarantee' : 'Código 100% Tuyo + Garantía' }}
               </div>
-              <p class="text-xs sm:text-sm text-zinc-300 mt-1.5 leading-relaxed">
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">
                 {{ isFr
                   ? 'Livraisons hebdomadaires vérifiables, déploiement cloud UE conforme RGPD, formation et cession totale du code.'
                   : isEn
@@ -516,19 +476,11 @@
             </div>
           </div>
 
-          <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
-            <a href="#contact" class="mm-btn -white">
-              <span class="mm-btn-icon -hover">
-                <i class="bi bi-arrow-up-right text-sm"></i>
-              </span>
-              <span class="mm-btn-label">
-                {{ isFr ? 'Obtenir mon Devis Sur Mesure' : isEn ? 'Get My Custom Quote Now' : 'Cotizar Mi Proyecto Ahora' }}
-              </span>
-              <span class="mm-btn-icon -default">
-                <i class="bi bi-arrow-up-right text-sm"></i>
-              </span>
+          <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+            <a href="#contact" class="resend-btn-brand group">
+              <span>{{ isFr ? 'Obtenir mon Devis Sur Mesure' : isEn ? 'Get My Custom Quote Now' : 'Cotizar Mi Proyecto Ahora' }}</span>
+              <i class="bi bi-arrow-right text-xs group-hover:translate-x-0.5 transition-transform"></i>
             </a>
-
             <a
               :href="isFr
                 ? 'https://wa.me/573138066800?text=Bonjour%20CODEVS%20!%20Je%20souhaite%20planifier%20mon%20diagnostic%20technique%20gratuit%20de%2015%20minutes.'
@@ -537,32 +489,25 @@
                 : 'https://wa.me/573138066800?text=Hola%20CODEVS,%20quiero%20agendar%20mi%20diagn%C3%B3stico%20t%C3%A9cnico%20gratuito%20de%2015%20minutos.'"
               target="_blank"
               rel="noopener noreferrer"
-              class="mm-btn -dark"
+              class="resend-btn-primary"
             >
-              <span class="mm-btn-icon -hover">
-                <i class="bi bi-whatsapp text-sm"></i>
-              </span>
-              <span class="mm-btn-label">
-                {{ isFr ? 'Échanger sur WhatsApp (< 5 min)' : isEn ? 'Chat on WhatsApp (< 5 min)' : 'Cotizar por WhatsApp (< 5 min)' }}
-              </span>
-              <span class="mm-btn-icon -default">
-                <i class="bi bi-whatsapp text-sm"></i>
-              </span>
+              <i class="bi bi-whatsapp text-sm text-[#E7000B]"></i>
+              <span>{{ isFr ? 'Échanger sur WhatsApp (< 5 min)' : isEn ? 'Chat on WhatsApp (< 5 min)' : 'Cotizar por WhatsApp (< 5 min)' }}</span>
             </a>
           </div>
 
-          <!-- 3 Bottom Pillars (Red, White & Black) -->
-          <div class="pt-10 mt-8 border-t border-white/25 grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm sm:text-base font-bold text-white">
+          <!-- 3 Bottom Pillars -->
+          <div class="pt-8 mt-4 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm font-medium text-zinc-300">
             <div class="flex items-center justify-center gap-2">
-              <i class="bi bi-check-circle-fill text-white"></i>
+              <i class="bi bi-check-circle-fill text-[#E7000B]"></i>
               <span>{{ isFr ? 'Architectes Seniors & Experts BDD' : isEn ? 'Senior Engineers & DB Architects' : 'Ingenieros Senior y Arquitectos de BD' }}</span>
             </div>
             <div class="flex items-center justify-center gap-2">
-              <i class="bi bi-check-circle-fill text-white"></i>
+              <i class="bi bi-check-circle-fill text-[#E7000B]"></i>
               <span>{{ isFr ? 'Paiements sécurisés par jalons' : isEn ? 'Milestone-based payments' : 'Pagos seguros por avances entregados' }}</span>
             </div>
             <div class="flex items-center justify-center gap-2">
-              <i class="bi bi-check-circle-fill text-white"></i>
+              <i class="bi bi-check-circle-fill text-[#E7000B]"></i>
               <span>{{ isFr ? '100% code propriétaire & RGPD' : isEn ? '100% proprietary IP ownership' : '100% código propietario sin plantillas' }}</span>
             </div>
           </div>

@@ -25,17 +25,17 @@
     <FaqSection />
 
     <!-- 9. Teaser de Carreras & Trabaja con Nosotros (Solo visible en Colombia) -->
-    <section v-if="isColombia" class="py-16 bg-[#0a0a0f] border-t border-white/10 text-white relative overflow-hidden">
+    <section v-if="isColombia" class="py-16 bg-black border-t border-white/[0.08] text-white relative overflow-hidden">
       <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="space-y-2">
-          <h3 class="text-2xl sm:text-3xl font-black text-white">¿Eres Ingeniero Senior o Arquitecto de Software?</h3>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white">¿Eres Ingeniero Senior o Arquitecto de Software?</h3>
           <p class="text-zinc-400 text-sm max-w-2xl">
             Construye sistemas empresariales cloud de alta concurrencia y agentes de IA con el equipo de CODEVS. Trabajo 100% remoto, sin burocracia y con compensación competitiva.
           </p>
         </div>
-        <NuxtLink to="/carreras" class="shrink-0 px-6 py-3.5 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-extrabold text-sm flex items-center gap-2 transition-all shadow-xl group">
+        <NuxtLink to="/carreras" class="resend-btn-primary shrink-0 group">
           <span>Ver Vacantes &amp; Postularme</span>
-          <i class="bi bi-arrow-right group-hover:translate-x-1 transition-transform"></i>
+          <i class="bi bi-arrow-right text-xs group-hover:translate-x-0.5 transition-transform"></i>
         </NuxtLink>
       </div>
     </section>

@@ -1,150 +1,142 @@
 <template>
   <div class="selection:bg-red-600 selection:text-white">
 
-    <!-- 1. Hero Section (Humanized Background Photo, Kinetic Rotating Title, Conversion Triggers) -->
-    <section id="hero" class="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-[#07070a] text-white py-12 lg:py-16 px-4 sm:px-6 lg:px-8 border-b border-zinc-900 mesh-gradient-container">
+    <!-- 1. Hero Section (Unified Resend + CODEVS Design) -->
+    <section id="hero" class="relative min-h-[88vh] flex flex-col justify-center overflow-hidden bg-black text-white pt-12 pb-16 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-8">
 
-      <!-- Humanizing Team Background Photo across Hero Section -->
+      <!-- Subtle Human Background Photo Integrated into Pure Black -->
       <div class="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
         <img
-          src="/img/working-4.jpg"
-          alt="CODEVS human software engineering team"
+          src="/img/working-3.jpg"
+          alt="Direct human collaboration with CODEVS engineers"
           decoding="async"
-          class="w-full h-full object-cover object-center opacity-25 filter contrast-110"
+          class="w-full h-full object-cover object-center opacity-[0.12] filter grayscale contrast-125"
         />
-        <div class="absolute inset-0 bg-[#07070a]/80"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/70 to-black"></div>
       </div>
 
       <div class="container mx-auto max-w-7xl relative z-10 w-full">
-        
-        <div class="mesh-glass-card rounded-[32px] sm:rounded-[44px] p-6 sm:p-10 lg:p-14 relative overflow-hidden">
 
-          <!-- Humanizing Collaboration Photo in the Background of the Main Hero Card -->
-          <div class="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
-            <img
-              src="/img/working-3.jpg"
-              alt="Direct human collaboration with CODEVS engineers"
-              fetchpriority="high"
-              decoding="async"
-              class="w-full h-full object-cover object-center opacity-30 filter contrast-110"
-            />
-            <div class="absolute inset-0 bg-[#08080c]/80"></div>
-          </div>
-          
-          <!-- Reorganized High-Conversion Split Layout: Left Content + Right Tech Console -->
-          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center text-left my-2">
+        <!-- Clean Open Grid (Resend Style) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
 
-            <!-- Primary Content Column (Left - 7 cols) -->
-            <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+          <!-- Primary Content Column (Left - 7 cols) -->
+          <div class="lg:col-span-7 space-y-6">
 
-              <!-- Monumental Headline -->
-              <h1 class="text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-extrabold text-white tracking-tight leading-[1.08]">
-                Nearshore Software <br />
-                <span class="text-[#E7000B]">&amp; Database Engineering</span>
-                <span class="block text-lg sm:text-2xl lg:text-2xl font-light text-zinc-300 tracking-normal mt-2">
-                  Custom Platforms, AI Agents &amp; High-Concurrency Databases
+            <!-- Minimalist Badge -->
+            <div class="resend-badge">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B] animate-pulse"></span>
+              <span>CODEVS // Nearshore Software &amp; Cloud Databases</span>
+            </div>
+
+            <!-- Monumental Headline -->
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-extrabold text-white tracking-tight leading-[1.06]">
+              Nearshore Software <br />
+              <span class="text-[#E7000B]">&amp; Database Engineering</span>
+              <span class="block text-xl sm:text-2xl lg:text-3xl font-normal text-zinc-400 tracking-tight mt-3">
+                Custom Platforms, AI Agents &amp; High-Concurrency Databases
+              </span>
+            </h1>
+
+            <!-- Kinetic Rotating Title -->
+            <div class="py-1">
+              <div class="text-lg sm:text-2xl font-bold tracking-tight leading-snug">
+                <span class="block text-zinc-200">We build custom technology that scales</span>
+                <span class="relative block text-[#E7000B] overflow-hidden h-[1.35em] text-left mt-0.5">
+                  <Transition name="huge-slide" mode="out-in">
+                    <span
+                      :key="currentRotatingWord"
+                      class="inline-block font-extrabold underline decoration-[#E7000B]/40 decoration-2 underline-offset-8"
+                    >
+                      {{ currentRotatingWord }}
+                    </span>
+                  </Transition>
                 </span>
-              </h1>
-
-              <!-- Kinetic Rotating Title (High-Impact 2-Line Structure: Zero Layout Shift) -->
-              <div class="py-1">
-                <div class="text-lg sm:text-2xl lg:text-[1.65rem] font-extrabold tracking-tight leading-snug">
-                  <span class="block text-white/95">We build custom technology that scales</span>
-                  <span class="relative block text-[#E7000B] overflow-hidden h-[1.35em] text-left mt-0.5">
-                    <Transition name="huge-slide" mode="out-in">
-                      <span
-                        :key="currentRotatingWord"
-                        class="inline-block font-black bg-gradient-to-r from-red-500 via-rose-500 to-red-400 bg-clip-text text-transparent underline decoration-red-600/40 decoration-2 underline-offset-8"
-                      >
-                        {{ currentRotatingWord }}
-                      </span>
-                    </Transition>
-                  </span>
-                </div>
               </div>
-
-              <!-- Value Narrative + Engineering Authority -->
-              <p class="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed max-w-xl">
-                We are <strong class="text-white font-semibold">CODEVS</strong>: the elite partner in custom software development, relational/NoSQL database architecture, and 24/7 AI automation. Engineered by <strong class="text-white font-semibold">senior software architects and cloud database specialists</strong> with enterprise-grade engineering standards.
-              </p>
-
-              <!-- MindMarket Bounce Action Buttons (.mm-btn) — Red, White & Black -->
-              <div class="flex flex-wrap items-center gap-3.5 pt-1">
-                <a href="#contact" class="mm-btn">
-                  <span class="mm-btn-icon -hover">
-                    <i class="bi bi-arrow-up-right text-xs"></i>
-                  </span>
-                  <span class="mm-btn-label">Quote My Software Now</span>
-                  <span class="mm-btn-icon -default">
-                    <i class="bi bi-arrow-up-right text-xs"></i>
-                  </span>
-                </a>
-
-                <a
-                  href="https://wa.me/573138066800?text=Hello%20CODEVS!%20I%20want%20to%20quote%20a%20custom%20software%20/%20database%20project%20with%20your%20senior%20engineering%20team."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="mm-btn -white"
-                >
-                  <span class="mm-btn-icon -hover">
-                    <i class="bi bi-whatsapp text-sm"></i>
-                  </span>
-                  <span class="mm-btn-label">Talk to an Engineer (WhatsApp)</span>
-                  <span class="mm-btn-icon -default">
-                    <i class="bi bi-whatsapp text-sm"></i>
-                  </span>
-                </a>
-              </div>
-
-              <!-- Secondary Link to Case Studies -->
-              <div class="pt-1">
-                <a href="#clients" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white transition-colors group">
-                  <i class="bi bi-star-fill text-[#E7000B] text-xs"></i>
-                  <span class="underline decoration-white/20 underline-offset-4 group-hover:decoration-white">Explore Proven Case Studies &amp; Client Success Stories</span>
-                  <i class="bi bi-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
-                </a>
-              </div>
-
             </div>
 
-            <!-- Lateral Column: Trust & Senior Engineering Team Showcase (Right - 5 cols) -->
-            <div class="lg:col-span-5">
-              <div class="relative group rounded-[28px] sm:rounded-[32px] p-2 bg-gradient-to-b from-white/15 to-white/5 border border-white/20 shadow-2xl backdrop-blur-xl transition-all duration-500 hover:border-[#E7000B]/50 hover:shadow-[0_20px_50px_rgba(231,0,11,0.2)]">
-                
-                <!-- Image Container with Aspect Ratio and Sleek Curves -->
-                <div class="relative w-full aspect-[4/3] sm:aspect-[16/11] rounded-[22px] sm:rounded-[26px] overflow-hidden bg-black/60 shadow-inner">
-                  <img
-                    src="/img/hero-trust.jpg"
-                    alt="CODEVS senior software engineering team and database architects"
-                    fetchpriority="high"
-                    loading="eager"
-                    decoding="async"
-                    class="w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                </div>
+            <!-- Value Narrative -->
+            <p class="text-sm sm:text-base text-zinc-400 font-normal leading-relaxed max-w-xl">
+              We are <strong class="text-zinc-100 font-semibold">CODEVS</strong>: the elite partner in custom software development, relational/NoSQL database architecture, and 24/7 AI automation. Engineered by <strong class="text-zinc-100 font-semibold">senior software architects and cloud database specialists</strong> with enterprise-grade engineering standards.
+            </p>
 
-              </div>
+            <!-- Unified Resend Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#contact" class="resend-btn-brand group">
+                <span>Quote My Software</span>
+                <i class="bi bi-arrow-right text-xs group-hover:translate-x-0.5 transition-transform"></i>
+              </a>
+
+              <a
+                href="https://wa.me/573138066800?text=Hello%20CODEVS!%20I%20want%20to%20quote%20a%20custom%20software%20/%20database%20project%20with%20your%20senior%20engineering%20team."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="resend-btn-primary group"
+              >
+                <i class="bi bi-whatsapp text-sm text-[#E7000B]"></i>
+                <span>Talk to an Engineer</span>
+              </a>
+
+              <a href="#clients" class="resend-btn-ghost">
+                <span>Case Studies</span>
+              </a>
             </div>
 
           </div>
 
-          <!-- Integrated Technology Logos Row (White Monochrome) -->
-          <div class="relative z-10 mt-10 pt-7 border-t border-white/15 flex flex-col items-center">
-            <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-zinc-300 mb-5 text-center">
-              Expertise in Autonomous AI Agents, Languages, Frameworks &amp; Enterprise Database Engines
-            </span>
+          <!-- Lateral Column: Resend-Style Trust Frame (Right - 5 cols) -->
+          <div class="lg:col-span-5">
+            <div class="resend-card p-3 shadow-2xl group">
+              <div class="resend-hairline-top"></div>
 
-            <div class="w-full overflow-hidden relative">
-              <div class="flex flex-wrap items-center justify-center gap-8 sm:gap-12 lg:gap-16">
-                <div v-for="(tech, idx) in techLogos" :key="idx"
-                  class="flex items-center justify-center opacity-75 hover:opacity-100 transition-opacity duration-200">
-                  <img :src="tech.icon" :alt="tech.name" width="110" height="36" loading="eager" decoding="async"
-                    class="h-7 sm:h-9 w-auto object-contain brightness-0 invert" />
+              <div class="flex items-center justify-between px-2 pb-2.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-[#E7000B]"></span>
+                  <span class="w-2 h-2 rounded-full bg-zinc-700"></span>
+                  <span class="w-2 h-2 rounded-full bg-zinc-800"></span>
+                  <span class="text-[11px] text-zinc-500 ml-1.5">engineering.team // sla &lt;24h</span>
                 </div>
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">100% IP</span>
+              </div>
+
+              <div class="relative w-full aspect-[4/3] sm:aspect-[16/11] rounded-xl overflow-hidden bg-zinc-950 border border-white/[0.06]">
+                <img
+                  src="/img/hero-trust.jpg"
+                  alt="CODEVS senior software engineering team and database architects"
+                  fetchpriority="high"
+                  loading="eager"
+                  decoding="async"
+                  class="w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              </div>
+
+              <div class="flex items-center justify-between px-2 pt-3 pb-1 text-xs text-zinc-400">
+                <span class="flex items-center gap-1.5 text-zinc-200 font-medium">
+                  <i class="bi bi-check-circle-fill text-[#E7000B]"></i>
+                  +45 Systems Deployed
+                </span>
+                <span class="text-zinc-400 font-medium">5.0 ★ Senior Squad</span>
               </div>
             </div>
           </div>
 
+        </div>
+
+        <!-- Integrated Technology Logos Row (Resend Customer Logos Style) -->
+        <div class="relative z-10 mt-16 pt-10 border-t border-white/[0.08] flex flex-col items-center">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500 mb-6 text-center">
+            Expertise in Autonomous AI Agents, Languages, Frameworks &amp; Enterprise Database Engines
+          </span>
+
+          <div class="w-full overflow-hidden relative">
+            <div class="flex flex-wrap items-center justify-center gap-8 sm:gap-12 lg:gap-16">
+              <div v-for="(tech, idx) in techLogos" :key="idx"
+                class="flex items-center justify-center opacity-50 hover:opacity-100 transition-opacity duration-200">
+                <img :src="tech.icon" :alt="tech.name" width="110" height="36" loading="eager" decoding="async"
+                  class="h-7 sm:h-8 w-auto object-contain brightness-0 invert" />
+              </div>
+            </div>
+          </div>
         </div>
 
       </div>
@@ -156,7 +148,7 @@
     <!-- 1.5 Clients & Enterprise Case Studies (Sin Huellas Nuevas Oportunidades Priority #1) -->
     <section
       id="clients"
-      class="relative bg-[#07070a] text-white py-24 sm:py-32 overflow-hidden border-t border-zinc-900"
+      class="relative bg-black text-white py-24 sm:py-28 overflow-hidden border-t border-white/[0.08]"
     >
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 z-10">
 
@@ -386,105 +378,107 @@
     <!-- 3. Never Done Section (Horizontal Co-Creation Showcase) -->
     <NeverDoneSection />
 
-    <!-- 4. Solutions Section (Stacking Cards 01 to 09 with Clean White Theme) -->
-    <section id="services" class="relative bg-white text-zinc-900 py-24 lg:py-36 border-t border-zinc-200">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <!-- 4. Solutions Section (Unified Resend Dark Bento Grid) -->
+    <section id="services" class="relative bg-black text-white py-24 lg:py-32 border-t border-white/[0.08]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-        <!-- Monumental Section Header -->
-        <div class="max-w-3xl mb-16 lg:mb-24">
-          <h2 class="text-5xl sm:text-7xl lg:text-8xl font-black text-zinc-950 tracking-tight leading-[0.98]">
-            Solutions.
+        <!-- Section Header -->
+        <div class="max-w-3xl mb-14 lg:mb-16">
+          <div class="resend-badge mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+            <span>Engineering Capabilities</span>
+          </div>
+          <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.06]">
+            Custom <span class="text-[#E7000B]">Solutions.</span>
           </h2>
-          <p class="text-zinc-600 text-lg sm:text-2xl mt-5 font-normal leading-relaxed">
-            Custom software development, high-concurrency database architectures, and AI automations. Engineered by <strong class="text-zinc-950 font-bold">senior software architects and cloud database specialists</strong> to multiply your ROI.
+          <p class="text-zinc-400 text-base sm:text-lg mt-4 font-normal leading-relaxed">
+            Custom software development, high-concurrency database architectures, and AI automations. Engineered by <strong class="text-white font-semibold">senior software architects and cloud database specialists</strong> to multiply your ROI.
           </p>
         </div>
 
-        <!-- Stacking Cards List -->
-        <div class="space-y-8 relative pb-12">
+        <!-- Clean 2-Column Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 relative pb-8">
           <article
             v-for="(item, index) in solutions"
             :key="index"
-            class="sticky-stack-card group rounded-[32px] sm:rounded-[44px] bg-white border border-zinc-200/90 shadow-[0_20px_50px_rgba(0,0,0,0.08)] p-8 sm:p-12 lg:p-16 flex flex-col justify-between transition-all duration-300"
-            :style="{
-              top: `calc(5.5rem + ${index * 1.35}rem)`,
-              zIndex: index + 1
-            }"
+            class="resend-card group p-7 sm:p-9 flex flex-col justify-between"
           >
-            <!-- Top Row -->
-            <div class="flex items-start justify-between gap-6 mb-8">
-              <span class="text-4xl sm:text-6xl lg:text-7xl font-black text-red-600 tracking-tighter">
-                {{ item.number }}
-              </span>
-              <div class="flex items-center gap-3">
-                <span class="text-xs font-bold uppercase tracking-wider text-zinc-600 px-4 py-1.5 rounded-full bg-zinc-100 border border-zinc-200">
-                  {{ item.tag }}
-                </span>
+            <div class="resend-hairline-top"></div>
+
+            <div>
+              <!-- Top Row -->
+              <div class="flex items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3">
+                  <span class="text-2xl sm:text-3xl font-extrabold text-[#E7000B] tracking-tight">
+                    {{ item.number }}
+                  </span>
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08]">
+                    {{ item.tag }}
+                  </span>
+                </div>
                 <a
                   href="#contact"
-                  class="w-12 h-12 rounded-full bg-zinc-950 hover:bg-red-600 text-white flex items-center justify-center transition-all duration-300 shadow-md group-hover:scale-105"
+                  class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.08] hover:bg-[#E7000B] hover:border-[#E7000B] text-zinc-300 hover:text-white flex items-center justify-center transition-colors"
                   aria-label="Inquire about solution"
                 >
-                  <i class="bi bi-arrow-up-right text-base group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                  <i class="bi bi-arrow-up-right text-xs"></i>
                 </a>
               </div>
-            </div>
 
-            <!-- Central Content -->
-            <div class="space-y-4 my-6">
-              <h3 class="text-3xl sm:text-5xl lg:text-6xl font-black text-zinc-950 tracking-tight leading-[1.05] group-hover:text-red-600 transition-colors">
-                {{ item.title }}
-              </h3>
-              <p class="text-zinc-600 text-lg sm:text-2xl font-medium leading-relaxed max-w-2xl">
-                {{ item.subtitle }}
-              </p>
+              <!-- Central Content -->
+              <div class="space-y-2.5 mb-6">
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug group-hover:text-[#E7000B] transition-colors">
+                  {{ item.title }}
+                </h3>
+                <p class="text-zinc-300 text-sm sm:text-base font-medium leading-relaxed">
+                  {{ item.subtitle }}
+                </p>
+                <p class="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
+                  {{ item.description }}
+                </p>
+              </div>
             </div>
 
             <!-- Bottom Row -->
-            <div class="pt-6 border-t border-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <p class="text-xs sm:text-sm text-zinc-500 font-normal max-w-2xl text-justify">
-                {{ item.description }}
-              </p>
-              <div class="flex items-center gap-4 shrink-0">
-                <a
-                  href="#contact"
-                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-red-600 hover:bg-zinc-950 text-white text-xs sm:text-sm font-bold transition-colors shadow-sm"
-                >
-                  <span>Get a Quote</span>
-                  <i class="bi bi-lightning-charge-fill text-xs"></i>
-                </a>
-                <a
-                  href="#contact"
-                  class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-zinc-950 hover:text-red-600 transition-colors"
-                >
-                  <span>Request Scope</span>
-                  <i class="bi bi-arrow-right text-xs"></i>
-                </a>
-              </div>
+            <div class="pt-5 border-t border-white/[0.08] flex items-center justify-between gap-4">
+              <a
+                href="#contact"
+                class="resend-btn-brand !py-2 !px-4 !text-xs"
+              >
+                <span>Get a Quote</span>
+                <i class="bi bi-lightning-charge-fill text-[11px]"></i>
+              </a>
+              <a
+                href="#contact"
+                class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white transition-colors"
+              >
+                <span>Request Scope</span>
+                <i class="bi bi-arrow-right text-xs"></i>
+              </a>
             </div>
           </article>
         </div>
 
         <!-- Metrics Bar -->
-        <div class="mt-24 pt-14 border-t border-zinc-200 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div class="mt-16 pt-12 border-t border-white/[0.08] grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           <div class="space-y-1">
-            <div class="text-4xl sm:text-5xl font-black text-zinc-950 tracking-tight">+45</div>
-            <div class="text-xs font-bold uppercase tracking-wider text-zinc-800 mt-2">Delivered Projects</div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">+45</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-zinc-300 mt-1.5">Delivered Projects</div>
             <div class="text-xs text-zinc-500">Platforms, SaaS, and apps</div>
           </div>
           <div class="space-y-1">
-            <div class="text-4xl sm:text-5xl font-black text-red-600 tracking-tight">100%</div>
-            <div class="text-xs font-bold uppercase tracking-wider text-zinc-800 mt-2">Custom Code</div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-[#E7000B] tracking-tight">100%</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-zinc-300 mt-1.5">Custom Code</div>
             <div class="text-xs text-zinc-500">Zero bloated templates</div>
           </div>
           <div class="space-y-1">
-            <div class="text-4xl sm:text-5xl font-black text-zinc-950 tracking-tight">#1 Core Web Vitals</div>
-            <div class="text-xs font-bold uppercase tracking-wider text-zinc-800 mt-2">Sub-second Speed</div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">#1 Core Web Vitals</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-zinc-300 mt-1.5">Sub-second Speed</div>
             <div class="text-xs text-zinc-500">100/100 Lighthouse score</div>
           </div>
           <div class="space-y-1">
-            <div class="text-4xl sm:text-5xl font-black text-zinc-950 tracking-tight">60 FPS</div>
-            <div class="text-xs font-bold uppercase tracking-wider text-zinc-800 mt-2">Fluid Execution</div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">60 FPS</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-zinc-300 mt-1.5">Fluid Execution</div>
             <div class="text-xs text-zinc-500">Zero jank micro-interactions</div>
           </div>
         </div>
@@ -492,67 +486,71 @@
       </div>
     </section>
 
-    <!-- 5. Featured Portfolio Section (Editorial Grid with Clean Off-White Background) -->
-    <section id="portfolio" class="relative bg-[#FAFAFC] overflow-hidden py-24 lg:py-32 border-t border-zinc-200">
+    <!-- 5. Featured Portfolio Section (Unified Resend Dark Theme) -->
+    <section id="portfolio" class="relative bg-black text-white overflow-hidden py-24 lg:py-32 border-t border-white/[0.08]">
       <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
         
         <!-- Section Header with Metrics Counter Pill -->
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-12">
           <div class="max-w-2xl">
-            <h2 class="text-4xl sm:text-6xl font-black text-zinc-950 tracking-tight leading-[1.05]">
-              Featured <br />
-              <span class="text-red-600">Case Studies.</span>
+            <div class="resend-badge mb-4">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+              <span>Case Studies</span>
+            </div>
+            <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.06]">
+              Featured <span class="text-[#E7000B]">Case Studies.</span>
             </h2>
-            <p class="text-zinc-600 text-base sm:text-lg mt-4 leading-relaxed">
+            <p class="text-zinc-400 text-base sm:text-lg mt-4 leading-relaxed">
               Explore recent software architectures, interactive platforms, and mobile apps built to deliver tangible business ROI and high-throughput velocity.
             </p>
           </div>
 
           <!-- Metric counter pill -->
-          <div class="hidden sm:flex items-center gap-4 px-5 py-3 rounded-2xl bg-white border border-zinc-200/80 shadow-sm">
+          <div class="hidden sm:flex items-center gap-4 px-5 py-3 rounded-2xl bg-[#09090b] border border-white/[0.08]">
             <div>
-              <div class="text-2xl font-black text-zinc-950 leading-none">100%</div>
-              <div class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider mt-1">IP Ownership</div>
+              <div class="text-2xl font-extrabold text-white leading-none">100%</div>
+              <div class="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mt-1">IP Ownership</div>
             </div>
-            <div class="w-px h-8 bg-zinc-200"></div>
+            <div class="w-px h-8 bg-white/[0.08]"></div>
             <div>
-              <div class="text-2xl font-black text-red-600 leading-none">&lt; 1s</div>
-              <div class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider mt-1">Sub-second Speed</div>
+              <div class="text-2xl font-extrabold text-[#E7000B] leading-none">&lt; 1s</div>
+              <div class="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mt-1">Sub-second Speed</div>
             </div>
           </div>
         </div>
 
-        <!-- Category Filter Tabs (frontend-identidad & ui-ux-pro-max) -->
-        <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-12 scrollbar-none">
+        <!-- Category Filter Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-10 scrollbar-none">
           <button
             v-for="cat in portfolioCategories"
             :key="cat.id"
             @click="activePortfolioCategory = cat.id"
-            class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 border"
+            class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 border"
             :class="[
               activePortfolioCategory === cat.id
-                ? 'bg-zinc-950 text-white border-zinc-950 shadow-md shadow-zinc-950/20'
-                : 'bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400 hover:text-zinc-950'
+                ? 'bg-white text-black border-white'
+                : 'bg-[#09090b] text-zinc-400 border-white/[0.08] hover:border-white/[0.2] hover:text-white'
             ]"
           >
             <span>{{ cat.label }}</span>
             <span
-              class="text-[10px] font-black px-1.5 py-0.5 rounded-full"
-              :class="activePortfolioCategory === cat.id ? 'bg-red-600 text-white' : 'bg-zinc-100 text-zinc-500'"
+              class="text-[10px] font-bold px-1.5 py-0.5 rounded-full"
+              :class="activePortfolioCategory === cat.id ? 'bg-[#E7000B] text-white' : 'bg-white/[0.06] text-zinc-400'"
             >
               {{ cat.count }}
             </span>
           </button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           <div
             v-for="(item, i) in filteredPortfolioItems"
             :key="i"
-            class="group relative bg-white rounded-[28px] overflow-hidden border border-zinc-200/90 hover:border-zinc-950/80 hover:shadow-2xl transition-all duration-500 hover:-translate-y-1 flex flex-col justify-between"
+            class="resend-card group flex flex-col justify-between"
           >
+            <div class="resend-hairline-top"></div>
             <div>
-              <div class="relative h-64 sm:h-72 overflow-hidden border-b border-zinc-200 bg-zinc-100">
+              <div class="relative h-60 sm:h-68 overflow-hidden border-b border-white/[0.08] bg-zinc-950">
                 <img
                   :src="item.image"
                   :alt="item.title"
@@ -560,25 +558,25 @@
                   decoding="async"
                   class="w-full h-full object-cover filter grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transform transition-transform duration-500 ease-out"
                 />
-                <span class="absolute top-4 left-4 bg-zinc-950 text-white text-xs font-bold tracking-wider px-3.5 py-1.5 rounded-full uppercase shadow-md">
+                <span class="absolute top-4 left-4 bg-black/85 backdrop-blur-md border border-white/[0.12] text-white text-[11px] font-semibold tracking-wider px-3 py-1 rounded-full uppercase">
                   {{ item.category }}
                 </span>
-                <span v-if="item.isCaseStudy" class="absolute top-4 right-4 bg-red-600 text-white text-[10px] font-black tracking-wider px-3 py-1.5 rounded-full uppercase shadow-lg shadow-red-950/40 flex items-center gap-1.5">
-                  <i class="bi bi-star-fill text-xs"></i>
+                <span v-if="item.isCaseStudy" class="absolute top-4 right-4 bg-[#E7000B] text-white text-[10px] font-bold tracking-wider px-3 py-1 rounded-full uppercase flex items-center gap-1.5">
+                  <i class="bi bi-star-fill text-[10px]"></i>
                   <span>Case Study</span>
                 </span>
               </div>
 
-              <div class="p-8 space-y-3">
-                <h3 class="text-2xl font-black text-zinc-950 group-hover:text-red-600 transition-colors duration-300">
+              <div class="p-7 space-y-3">
+                <h3 class="text-xl sm:text-2xl font-extrabold text-white group-hover:text-[#E7000B] transition-colors duration-300">
                   {{ item.title }}
                 </h3>
-                <p class="text-zinc-600 text-sm leading-relaxed text-justify">
+                <p class="text-zinc-400 text-sm leading-relaxed">
                   {{ item.description }}
                 </p>
 
                 <!-- Tech Tags Pill Cloud -->
-                <div class="flex flex-wrap items-center gap-2 pt-2">
+                <div class="flex flex-wrap items-center gap-1.5 pt-2">
                   <span
                     v-for="(tag, tIdx) in item.tags"
                     :key="tIdx"
@@ -628,45 +626,48 @@
     <!-- 6. Blog & Technical Insights Section -->
     <BlogSection />
 
-    <!-- 7. FAQ for US Partners (Accordion Style) -->
-    <section id="faq" class="relative bg-[#FAFAFC] text-zinc-900 py-24 lg:py-32 overflow-hidden border-t border-zinc-200">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <!-- 7. FAQ for US Partners (Resend Unified Accordion) -->
+    <section id="faq" class="relative bg-black text-white py-24 lg:py-32 overflow-hidden border-t border-white/[0.08]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        <div class="text-center max-w-3xl mx-auto mb-16">
-          <h2 class="text-3xl sm:text-5xl font-black text-zinc-950 tracking-tight leading-[1.1]">
-            Frequently Asked Questions on <br />
-            <span class="text-red-600">Software, Databases &amp; Nearshore Squads</span>
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <div class="resend-badge mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+            <span>Frequently Asked Questions</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.08]">
+            Questions on <span class="text-[#E7000B]">Software, Databases &amp; Nearshore Squads</span>
           </h2>
-          <p class="text-zinc-600 text-base sm:text-lg mt-4 leading-relaxed">
+          <p class="text-zinc-400 text-base sm:text-lg mt-4 leading-relaxed">
             Everything you need to know about working with CODEVS’s senior software architects and database engineering leads.
           </p>
         </div>
 
-        <div class="space-y-4">
+        <div class="space-y-3">
           <div 
             v-for="(faq, index) in usFaqs" 
             :key="index"
-            class="bg-white rounded-[20px] sm:rounded-[24px] border border-zinc-200/90 overflow-hidden transition-all duration-300 hover:border-zinc-950/60 shadow-sm"
+            class="resend-card"
           >
             <button 
               @click="toggleFaq(index)"
-              class="w-full p-6 sm:p-7 text-left flex items-center justify-between gap-4 focus:outline-none cursor-pointer"
+              class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 focus:outline-none cursor-pointer group"
               :aria-expanded="openFaqIndex === index"
             >
-              <h3 class="text-base sm:text-lg font-black text-zinc-950 group-hover:text-red-600 transition-colors">
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-[#E7000B] transition-colors">
                 {{ faq.question }}
               </h3>
               <span 
-                class="w-9 h-9 rounded-full bg-zinc-100 border border-zinc-200 flex items-center justify-center shrink-0 text-zinc-800 transition-all duration-300"
-                :class="{ 'rotate-180 bg-zinc-950 text-white border-zinc-950': openFaqIndex === index }"
+                class="w-8 h-8 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0 text-zinc-400 transition-all duration-200"
+                :class="{ 'rotate-180 bg-[#E7000B] text-white border-[#E7000B]': openFaqIndex === index }"
               >
-                <i class="bi bi-chevron-down text-sm"></i>
+                <i class="bi bi-chevron-down text-xs"></i>
               </span>
             </button>
             
             <div 
               v-show="openFaqIndex === index"
-              class="px-6 pb-6 sm:px-7 sm:pb-7 text-zinc-600 text-sm sm:text-base leading-relaxed border-t border-zinc-100 pt-4 text-justify"
+              class="px-5 pb-5 sm:px-6 sm:pb-6 text-zinc-400 text-sm sm:text-base leading-relaxed border-t border-white/[0.06] pt-4"
             >
               <p>{{ faq.answer }}</p>
             </div>
@@ -676,10 +677,10 @@
       </div>
     </section>
 
-    <!-- 8. Contact & Discovery Form Section (Flat Solid Dark Card) -->
+    <!-- 8. Contact & Discovery Form Section -->
     <section
       id="contact"
-      class="contact-section bg-[#07070a] text-gray-200 py-28 lg:py-36 border-t border-zinc-900 relative overflow-hidden"
+      class="contact-section bg-black text-zinc-200 py-24 lg:py-32 border-t border-white/[0.08] relative overflow-hidden"
     >
       <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
         
