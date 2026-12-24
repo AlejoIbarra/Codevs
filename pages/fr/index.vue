@@ -659,142 +659,139 @@
       </div>
     </section>
 
-    <!-- 8. CONTACT & DISCOVERY FORM SECTION -->
+    <!-- 8. CONTACT & DISCOVERY FORM SECTION (Simplified & Clean) -->
     <section
       id="contact"
-      class="contact-section bg-black text-zinc-200 py-24 lg:py-32 border-t border-white/[0.08] relative overflow-hidden"
+      class="contact-section bg-black text-zinc-200 py-20 lg:py-28 border-t border-white/[0.08] relative overflow-hidden"
     >
-      <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl relative z-10">
         
-        <div class="max-w-3xl mb-16">
-          <h2 class="text-4xl sm:text-6xl font-black text-white tracking-tight leading-[1.05]">
-            Chiffrez Votre Projet <br />
-            <span class="text-[#E7000B]">
-              Logiciel ou IA Aujourd'hui.
-            </span>
-          </h2>
-          <p class="text-zinc-400 text-base sm:text-lg mt-5 leading-relaxed">
-            Présentez-nous votre feuille de route technique, vos enjeux de bases de données ou vos besoins en France et dans l'Union Européenne. Un <strong class="text-white">Architecte Logiciel Senior &amp; Lead Bases de Données</strong> vous répondra sous 24 heures avec une proposition claire.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           
-          <!-- Left Column: Coordinates & Direct EU Communication -->
-          <div class="lg:col-span-5 space-y-6">
-            
-            <div class="bg-[#0e0e13] border border-white/15 p-8 rounded-[28px] shadow-xl">
-              <div class="flex items-start gap-4">
-                <div class="w-12 h-12 rounded-2xl bg-red-600/15 border border-red-500/30 flex items-center justify-center text-red-500 shrink-0">
-                  <i class="bi bi-globe-europe-africa text-2xl"></i>
-                </div>
-                <div class="space-y-1">
-                  <span class="text-xs font-bold uppercase text-red-500 tracking-wider">France &amp; Union Européenne</span>
-                  <h3 class="text-xl font-bold text-white">Architectes Seniors &amp; Conformité RGPD</h3>
-                  <p class="text-zinc-400 text-sm">Synchronisation quotidienne heure de Paris (CET/CEST), hébergement souverain UE et contrats en Euros.</p>
-                </div>
+          <!-- Left Column: Simple & Direct (5 cols) -->
+          <div class="lg:col-span-5 space-y-8">
+            <div class="space-y-4">
+              <div class="resend-badge">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+                <span>Contact Direct</span>
               </div>
+              <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.08]">
+                Chiffrez Votre <span class="text-[#E7000B]">Projet Aujourd'hui.</span>
+              </h2>
+              <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                Décrivez-nous votre besoin. Un <strong class="text-white font-semibold">Architecte Logiciel Senior</strong> vous répondra sous 24 heures avec une proposition claire.
+              </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="space-y-3 pt-2 border-t border-white/[0.08]">
               <a :href="whatsappFRUrl" target="_blank" rel="noopener noreferrer" 
-                 class="bg-[#0e0e13] border border-white/15 p-7 rounded-[28px] shadow-xl group hover:border-red-500/40 transition-colors block">
-                <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-white group-hover:bg-[#E7000B] group-hover:border-[#E7000B] transition-colors mb-4">
-                  <i class="bi bi-whatsapp text-2xl"></i>
+                 class="flex items-center justify-between p-4 rounded-xl bg-[#09090b] border border-white/[0.08] hover:border-[#E7000B]/50 transition-colors group">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-9 h-9 rounded-lg bg-[#E7000B]/15 text-[#E7000B] flex items-center justify-center shrink-0">
+                    <i class="bi bi-whatsapp text-base"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-white group-hover:text-[#E7000B] transition-colors">+57 313 806 6800</div>
+                    <div class="text-xs text-zinc-500">WhatsApp Direct • Réponse &lt; 5 min</div>
+                  </div>
                 </div>
-                <span class="text-xs font-bold uppercase text-zinc-400 tracking-wider">WhatsApp Direct</span>
-                <div class="text-base font-bold text-white mt-1 group-hover:text-red-400 transition-colors">+57 313 806 6800</div>
-                <p class="text-red-400 text-xs mt-1 font-semibold">Réponse en &lt; 5 minutes</p>
+                <i class="bi bi-arrow-up-right text-xs text-zinc-500 group-hover:text-white"></i>
               </a>
 
               <a href="mailto:comercial@codevs.dev" 
-                 class="bg-[#0e0e13] border border-white/15 p-7 rounded-[28px] shadow-xl group hover:border-red-500/40 transition-colors block">
-                <div class="w-12 h-12 rounded-2xl bg-red-600/15 border border-red-500/30 flex items-center justify-center text-red-500 mb-4">
-                  <i class="bi bi-envelope-at text-2xl"></i>
+                 class="flex items-center justify-between p-4 rounded-xl bg-[#09090b] border border-white/[0.08] hover:border-white/[0.2] transition-colors group">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-9 h-9 rounded-lg bg-white/[0.04] text-zinc-300 flex items-center justify-center shrink-0">
+                    <i class="bi bi-envelope text-base"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-white">comercial@codevs.dev</div>
+                    <div class="text-xs text-zinc-500">Appels d'offres &amp; Devis (NDA)</div>
+                  </div>
                 </div>
-                <span class="text-xs font-bold uppercase text-zinc-400 tracking-wider">Email Direct</span>
-                <div class="text-base font-bold text-white mt-1 group-hover:text-red-400 transition-colors">comercial@codevs.dev</div>
-                <p class="text-zinc-500 text-xs mt-1">Appels d'offres &amp; Devis (NDA)</p>
+                <i class="bi bi-arrow-up-right text-xs text-zinc-500 group-hover:text-white"></i>
               </a>
             </div>
 
-            <div class="p-6 rounded-2xl bg-[#0e0e13] border border-white/15 text-xs text-zinc-300 space-y-2">
-              <div class="flex items-center gap-2 font-bold text-red-500">
-                <i class="bi bi-shield-check text-base"></i>
-                <span>Pourquoi choisir CODEVS en France &amp; UE ?</span>
-              </div>
-              <ul class="space-y-1.5 text-zinc-300">
-                <li>✓ Prototype interactif &amp; modèle de base de données livrés en 7 jours.</li>
-                <li>✓ Paiements sécurisés par jalons (EUR / SEPA) &amp; SLA contractuel.</li>
-                <li>✓ 100% de Propriété Intellectuelle (IP) cédée sous NDA mutuel &amp; RGPD.</li>
-              </ul>
-            </div>
-
+            <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-400">
+              <li class="flex items-center gap-2.5"><i class="bi bi-check-circle-fill text-[#E7000B]"></i> Prototype interactif &amp; modèle BDD en 7 jours.</li>
+              <li class="flex items-center gap-2.5"><i class="bi bi-check-circle-fill text-[#E7000B]"></i> Paiements sécurisés par jalons (EUR / SEPA).</li>
+              <li class="flex items-center gap-2.5"><i class="bi bi-check-circle-fill text-[#E7000B]"></i> 100% Propriété Intellectuelle sous NDA &amp; RGPD.</li>
+            </ul>
           </div>
 
-          <!-- Right Column: Interactive Proposal Form -->
-          <div class="lg:col-span-7">
-            <div class="bg-[#0e0e13] border border-white/15 p-8 sm:p-12 rounded-[32px] shadow-2xl">
-              
-              <form @submit.prevent="submitContact" class="space-y-6">
-                
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div class="space-y-2">
-                    <label class="text-xs font-bold uppercase tracking-wider text-zinc-300">Nom Complet *</label>
-                    <input v-model="form.name" type="text" required placeholder="Claire Moreau"
-                      class="w-full px-4 py-3.5 rounded-2xl bg-black/60 border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30 transition-all text-sm" />
-                  </div>
+          <!-- Right Column: Clean Form (7 cols) -->
+          <div class="lg:col-span-7 resend-card p-6 sm:p-9 shadow-2xl">
+            <div class="resend-hairline-top"></div>
 
-                  <div class="space-y-2">
-                    <label class="text-xs font-bold uppercase tracking-wider text-zinc-300">Email Professionnel *</label>
-                    <input v-model="form.email" type="email" required placeholder="claire@entreprise.fr"
-                      class="w-full px-4 py-3.5 rounded-2xl bg-black/60 border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30 transition-all text-sm" />
-                  </div>
+            <form @submit.prevent="submitContact" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Nom Complet *</label>
+                  <input v-model="form.name" type="text" required placeholder="Claire Moreau"
+                    class="w-full px-3.5 py-3 rounded-xl bg-black border border-white/[0.1] text-white placeholder-zinc-600 focus:outline-none focus:border-[#E7000B] transition-colors text-sm" />
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div class="space-y-2">
-                    <label class="text-xs font-bold uppercase tracking-wider text-zinc-300">Entreprise / Organisation</label>
-                    <input v-model="form.company" type="text" placeholder="Société SAS — Paris / UE"
-                      class="w-full px-4 py-3.5 rounded-2xl bg-black/60 border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30 transition-all text-sm" />
-                  </div>
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Email Professionnel *</label>
+                  <input v-model="form.email" type="email" required placeholder="claire@entreprise.fr"
+                    class="w-full px-3.5 py-3 rounded-xl bg-black border border-white/[0.1] text-white placeholder-zinc-600 focus:outline-none focus:border-[#E7000B] transition-colors text-sm" />
+                </div>
+              </div>
 
-                  <div class="space-y-2">
-                    <label class="text-xs font-bold uppercase tracking-wider text-zinc-300">Budget Estimé (EUR)</label>
-                    <select v-model="form.budget"
-                      class="w-full px-4 py-3.5 rounded-2xl bg-black/60 border border-white/15 text-white focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30 transition-all text-sm">
-                      <option value="">Sélectionner une tranche</option>
-                      <option value="5 000 € – 15 000 €">5 000 € – 15 000 € (MVP / Audit / IA)</option>
-                      <option value="15 000 € – 35 000 €">15 000 € – 35 000 € (Plateforme Sur Mesure)</option>
-                      <option value="35 000 € – 80 000 €">35 000 € – 80 000 € (ERP / SaaS Complet)</option>
-                      <option value="+80 000 €">+80 000 € (Escouade Dédiée / Transformation)</option>
-                    </select>
-                  </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Entreprise</label>
+                  <input v-model="form.company" type="text" placeholder="Société SAS — Paris"
+                    class="w-full px-3.5 py-3 rounded-xl bg-black border border-white/[0.1] text-white placeholder-zinc-600 focus:outline-none focus:border-[#E7000B] transition-colors text-sm" />
                 </div>
 
-                <div class="space-y-2">
-                  <label class="text-xs font-bold uppercase tracking-wider text-zinc-300">Détails du Projet &amp; Objectifs *</label>
-                  <textarea v-model="form.message" rows="4" required placeholder="Décrivez votre besoin logiciel, vos enjeux de bases de données, votre projet d'agent IA ou votre pays dans l'UE..."
-                    class="w-full px-4 py-3.5 rounded-2xl bg-black/60 border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30 transition-all text-sm resize-none"></textarea>
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Budget Estimé (EUR)</label>
+                  <select v-model="form.budget"
+                    class="w-full px-3.5 py-3 rounded-xl bg-black border border-white/[0.1] text-white focus:outline-none focus:border-[#E7000B] transition-colors text-sm cursor-pointer">
+                    <option value="">Sélectionner une tranche</option>
+                    <option value="5 000 € – 15 000 €">5 000 € – 15 000 €</option>
+                    <option value="15 000 € – 35 000 €">15 000 € – 35 000 €</option>
+                    <option value="35 000 € – 80 000 €">35 000 € – 80 000 €</option>
+                    <option value="+80 000 €">+80 000 €</option>
+                  </select>
                 </div>
+              </div>
 
-                <div v-if="submitError" class="p-3 rounded-xl bg-red-950/30 border border-red-500/40 text-red-400 text-sm">
-                  {{ submitError }}
-                </div>
+              <div>
+                <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Détails du Projet *</label>
+                <textarea v-model="form.message" rows="3" required placeholder="Décrivez votre besoin logiciel, base de données ou agent IA..."
+                  class="w-full px-3.5 py-3 rounded-xl bg-black border border-white/[0.1] text-white placeholder-zinc-600 focus:outline-none focus:border-[#E7000B] transition-colors text-sm resize-none"></textarea>
+              </div>
 
-                <div v-if="submitted" class="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-emerald-400 text-sm font-semibold">
-                  ✓ Demande reçue avec succès ! Un Architecte Senior vous contactera sous 24 heures ouvrées.
-                </div>
+              <div v-if="submitError" class="p-3 rounded-lg bg-red-950/30 border border-red-500/40 text-red-400 text-xs">
+                {{ submitError }}
+              </div>
 
+              <div v-if="submitted" class="p-3 rounded-xl bg-white/[0.06] border border-white/[0.15] text-white text-xs font-medium">
+                ✓ Demande reçue ! Un Architecte Senior vous contactera sous 24 heures ouvrées.
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
                 <button type="submit" :disabled="submitting"
-                  class="w-full py-4 px-8 rounded-2xl bg-[#E7000B] hover:bg-red-700 disabled:opacity-50 text-white font-extrabold text-sm sm:text-base transition-all duration-300 shadow-xl shadow-red-950/40 flex items-center justify-center gap-2 cursor-pointer">
+                  class="resend-btn-brand !py-3 !px-6 w-full sm:w-auto cursor-pointer disabled:opacity-50">
                   <span v-if="submitting">Envoi en cours...</span>
-                  <span v-else>Recevoir mon Diagnostic &amp; Devis Gratuit</span>
-                  <i v-if="!submitting" class="bi bi-arrow-right"></i>
+                  <span v-else>Recevoir mon Devis</span>
+                  <i v-if="!submitting" class="bi bi-arrow-right text-xs"></i>
                 </button>
-              </form>
 
-            </div>
+                <a
+                  :href="whatsappFRUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="resend-btn-ghost !py-3 !px-5 w-full sm:w-auto"
+                >
+                  <i class="bi bi-whatsapp text-sm text-[#E7000B]"></i>
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </form>
           </div>
 
         </div>

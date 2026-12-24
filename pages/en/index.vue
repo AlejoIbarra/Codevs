@@ -669,156 +669,143 @@
       </div>
     </section>
 
-    <!-- 8. Contact & Discovery Form Section -->
+    <!-- 8. Contact & Discovery Form Section (Simplified & Clean) -->
     <section
       id="contact"
-      class="contact-section bg-black text-zinc-200 py-24 lg:py-32 border-t border-white/[0.08] relative overflow-hidden"
+      class="contact-section bg-black text-zinc-200 py-20 lg:py-28 border-t border-white/[0.08] relative overflow-hidden"
     >
-      <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl relative z-10">
         
-        <div class="max-w-3xl mb-16">
-          <h2 class="text-4xl sm:text-6xl font-black text-white tracking-tight leading-[1.05]">
-            Quote Your Custom <br />
-            <span class="text-[#E7000B]">
-              Software or Database Today.
-            </span>
-          </h2>
-          <p class="text-zinc-400 text-base sm:text-lg mt-5 leading-relaxed">
-            Tell us about your technical roadmap, database bottleneck, or hiring needs. A <strong class="text-white">Senior Software Architect &amp; Cloud Database Lead</strong> will reply with a clear proposal within 24 hours.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           
-          <!-- Left Column: Coordinates & Direct US Communication -->
-          <div class="lg:col-span-5 space-y-6">
-            
-            <div class="bg-[#0e0e13] border border-white/15 p-8 rounded-[28px] shadow-xl">
-              <div class="flex items-start gap-4">
-                <div class="w-12 h-12 rounded-2xl bg-red-600/15 border border-red-500/30 flex items-center justify-center text-red-500 shrink-0">
-                  <i class="bi bi-mortarboard-fill text-2xl"></i>
-                </div>
-                <div class="space-y-1">
-                  <span class="text-xs font-bold uppercase text-red-500 tracking-wider">Engineering &amp; Senior Authority</span>
-                  <h3 class="text-xl font-bold text-white">Senior Devs &amp; Cloud DB Architects</h3>
-                  <p class="text-zinc-400 text-sm">Real-time EST/CST alignment, SQL/NoSQL mastery, and corporate mentorship.</p>
-                </div>
+          <!-- Left Column: Simple, Direct & Trustworthy (5 cols) -->
+          <div class="lg:col-span-5 space-y-8">
+            <div class="space-y-4">
+              <div class="resend-badge">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+                <span>Direct Contact</span>
               </div>
+              <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.08]">
+                Quote Your <span class="text-[#E7000B]">Software or Database.</span>
+              </h2>
+              <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                Tell us what you need to build or scale. A <strong class="text-white font-semibold">Senior Architect</strong> will reply with a clear proposal within 24 hours.
+              </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Compact Direct Channels -->
+            <div class="space-y-3 pt-2 border-t border-white/[0.08]">
               <a :href="whatsappUSUrl" target="_blank" rel="noopener noreferrer" 
-                 class="bg-[#0e0e13] border border-white/15 p-7 rounded-[28px] shadow-xl group hover:border-red-500/40 transition-colors block">
-                <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-white group-hover:bg-[#E7000B] group-hover:border-[#E7000B] transition-colors mb-4">
-                  <i class="bi bi-whatsapp text-2xl"></i>
+                 class="flex items-center justify-between p-4 rounded-xl bg-[#09090b] border border-white/[0.08] hover:border-[#E7000B]/50 transition-colors group">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-9 h-9 rounded-lg bg-[#E7000B]/15 text-[#E7000B] flex items-center justify-center shrink-0">
+                    <i class="bi bi-whatsapp text-base"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-white group-hover:text-[#E7000B] transition-colors">+57 313 806 6800</div>
+                    <div class="text-xs text-zinc-500">Direct WhatsApp • Reply &lt; 5 min</div>
+                  </div>
                 </div>
-                <span class="text-xs font-bold uppercase text-zinc-400 tracking-wider">Direct WhatsApp</span>
-                <div class="text-base font-bold text-white mt-1 group-hover:text-red-400 transition-colors">+57 313 806 6800</div>
-                <p class="text-red-400 text-xs mt-1 font-semibold">Reply in &lt; 5 minutes</p>
+                <i class="bi bi-arrow-up-right text-xs text-zinc-500 group-hover:text-white"></i>
               </a>
 
               <a href="mailto:comercial@codevs.dev" 
-                 class="bg-[#0e0e13] border border-white/15 p-7 rounded-[28px] shadow-xl group hover:border-red-500/40 transition-colors block">
-                <div class="w-12 h-12 rounded-2xl bg-red-600/15 border border-red-500/30 flex items-center justify-center text-red-500 mb-4">
-                  <i class="bi bi-envelope-at text-2xl"></i>
+                 class="flex items-center justify-between p-4 rounded-xl bg-[#09090b] border border-white/[0.08] hover:border-white/[0.2] transition-colors group">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-9 h-9 rounded-lg bg-white/[0.04] text-zinc-300 flex items-center justify-center shrink-0">
+                    <i class="bi bi-envelope text-base"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-white">comercial@codevs.dev</div>
+                    <div class="text-xs text-zinc-500">Confidential RFPs &amp; Quotes</div>
+                  </div>
                 </div>
-                <span class="text-xs font-bold uppercase text-zinc-400 tracking-wider">Direct Email</span>
-                <div class="text-base font-bold text-white mt-1 group-hover:text-red-400 transition-colors">comercial@codevs.dev</div>
-                <p class="text-zinc-500 text-xs mt-1">Confidential RFPs &amp; Quotes</p>
+                <i class="bi bi-arrow-up-right text-xs text-zinc-500 group-hover:text-white"></i>
               </a>
             </div>
 
-            <div class="p-6 rounded-2xl bg-[#0e0e13] border border-white/15 text-xs text-zinc-300 space-y-2">
-              <div class="flex items-center gap-2 font-bold text-red-500">
-                <i class="bi bi-shield-check text-base"></i>
-                <span>Why Hire CODEVS Today?</span>
-              </div>
-              <ul class="space-y-1.5 text-zinc-300">
-                <li>✓ Interactive prototype &amp; DB model delivered in the first 7 days.</li>
-                <li>✓ Safe milestone-based payments &amp; contract-backed SLA.</li>
-                <li>✓ 100% Intellectual Property (IP) ownership under Mutual NDAs.</li>
-              </ul>
-            </div>
-
+            <!-- 3 Clean Guarantees -->
+            <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-400">
+              <li class="flex items-center gap-2.5"><i class="bi bi-check-circle-fill text-[#E7000B]"></i> Interactive prototype &amp; DB model in 7 days.</li>
+              <li class="flex items-center gap-2.5"><i class="bi bi-check-circle-fill text-[#E7000B]"></i> Safe milestone payments &amp; contract-backed SLA.</li>
+              <li class="flex items-center gap-2.5"><i class="bi bi-check-circle-fill text-[#E7000B]"></i> 100% Intellectual Property under Mutual NDA.</li>
+            </ul>
           </div>
 
-          <!-- Right Column: Interactive Proposal Form -->
-          <div class="lg:col-span-7">
-            <div class="bg-[#0e0e13] border border-white/15 p-8 sm:p-12 rounded-[32px] shadow-2xl">
-              
-              <form @submit.prevent="submitContact" class="space-y-6">
-                
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div class="space-y-2">
-                    <label class="text-xs font-bold uppercase tracking-wider text-zinc-300">Your Full Name *</label>
-                    <input v-model="form.name" type="text" required placeholder="Sarah Connor"
-                      class="w-full px-4 py-3.5 rounded-2xl bg-black/60 border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30 transition-all text-sm" />
-                  </div>
+          <!-- Right Column: Clean Proposal Form (7 cols) -->
+          <div class="lg:col-span-7 resend-card p-6 sm:p-9 shadow-2xl">
+            <div class="resend-hairline-top"></div>
 
-                  <div class="space-y-2">
-                    <label class="text-xs font-bold uppercase tracking-wider text-zinc-300">Work Email *</label>
-                    <input v-model="form.email" type="email" required placeholder="sarah@company.com"
-                      class="w-full px-4 py-3.5 rounded-2xl bg-black/60 border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30 transition-all text-sm" />
-                  </div>
+            <form @submit.prevent="submitContact" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Full Name *</label>
+                  <input v-model="form.name" type="text" required placeholder="Sarah Connor"
+                    class="w-full px-3.5 py-3 rounded-xl bg-black border border-white/[0.1] text-white placeholder-zinc-600 focus:outline-none focus:border-[#E7000B] transition-colors text-sm" />
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div class="space-y-2">
-                    <label class="text-xs font-bold uppercase tracking-wider text-zinc-300">Company / Organization</label>
-                    <input v-model="form.company" type="text" placeholder="Acme Technologies"
-                      class="w-full px-4 py-3.5 rounded-2xl bg-black/60 border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30 transition-all text-sm" />
-                  </div>
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Work Email *</label>
+                  <input v-model="form.email" type="email" required placeholder="sarah@company.com"
+                    class="w-full px-3.5 py-3 rounded-xl bg-black border border-white/[0.1] text-white placeholder-zinc-600 focus:outline-none focus:border-[#E7000B] transition-colors text-sm" />
+                </div>
+              </div>
 
-                  <div class="space-y-2">
-                    <label class="text-xs font-bold uppercase tracking-wider text-zinc-300">Estimated Budget (USD) *</label>
-                    <select v-model="form.budget" required
-                      class="w-full px-4 py-3.5 rounded-2xl bg-[#141419] border border-white/15 text-white focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30 transition-all text-sm cursor-pointer">
-                      <option value="" disabled selected>Select budget range</option>
-                      <option value="$2k - $5k">$2,000 - $5,000 (DB Audit / Fast Web / Mentorship)</option>
-                      <option value="$5k - $15k">$5,000 - $15,000 (Sprint / Custom MVP)</option>
-                      <option value="$15k - $30k">$15,000 - $30,000 (Full Platform / ERP)</option>
-                      <option value="$30k+">$30,000+ (Enterprise Solution / Squad)</option>
-                    </select>
-                  </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Company</label>
+                  <input v-model="form.company" type="text" placeholder="Acme Technologies"
+                    class="w-full px-3.5 py-3 rounded-xl bg-black border border-white/[0.1] text-white placeholder-zinc-600 focus:outline-none focus:border-[#E7000B] transition-colors text-sm" />
                 </div>
 
-                <div class="space-y-2">
-                  <label class="text-xs font-bold uppercase tracking-wider text-zinc-300">Project Overview &amp; Objectives *</label>
-                  <textarea v-model="form.message" rows="4" required placeholder="Tell us about your custom software, database optimization, AI workflow, or training goals..."
-                    class="w-full px-4 py-3.5 rounded-2xl bg-black/60 border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30 transition-all text-sm resize-none"></textarea>
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Budget (USD) *</label>
+                  <select v-model="form.budget" required
+                    class="w-full px-3.5 py-3 rounded-xl bg-black border border-white/[0.1] text-white focus:outline-none focus:border-[#E7000B] transition-colors text-sm cursor-pointer">
+                    <option value="" disabled selected>Select budget range</option>
+                    <option value="$2k - $5k">$2,000 - $5,000 (DB Audit / MVP)</option>
+                    <option value="$5k - $15k">$5,000 - $15,000 (Custom App)</option>
+                    <option value="$15k - $30k">$15,000 - $30,000 (Platform / ERP)</option>
+                    <option value="$30k+">$30,000+ (Enterprise / Squad)</option>
+                  </select>
                 </div>
+              </div>
 
-                <div v-if="submitting" class="text-sm text-zinc-400 flex items-center gap-2">
-                  <i class="bi bi-arrow-repeat animate-spin text-red-500"></i>
-                  <span>Sending your request internally to our engineering team...</span>
-                </div>
-                <div v-if="submitError" class="p-3 rounded-xl bg-red-950/30 border border-red-500/40 text-red-400 text-sm">
-                  {{ submitError }}
-                </div>
-                <div v-if="submitted" class="p-4 rounded-2xl bg-white/10 border border-white/30 text-white text-sm text-center font-semibold">
-                  ✓ Thank you! Your inquiry has been sent directly to our Lead Solutions Architect. We'll be in touch within 24 hours.
-                </div>
+              <div>
+                <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Project Overview *</label>
+                <textarea v-model="form.message" rows="3" required placeholder="Tell us about your software, database or AI automation goals..."
+                  class="w-full px-3.5 py-3 rounded-xl bg-black border border-white/[0.1] text-white placeholder-zinc-600 focus:outline-none focus:border-[#E7000B] transition-colors text-sm resize-none"></textarea>
+              </div>
 
-                <div class="flex flex-wrap items-center gap-3">
-                  <button type="submit" :disabled="submitting"
-                    class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#E7000B] hover:bg-red-700 disabled:opacity-50 text-white font-bold text-sm uppercase tracking-wider transition-all duration-300 shadow-xl shadow-red-950/50 flex items-center justify-center gap-2 cursor-pointer">
-                    <span>Request Proposal &amp; 7-Day Prototype</span>
-                    <i class="bi bi-arrow-up-right text-xs"></i>
-                  </button>
+              <div v-if="submitting" class="text-xs text-zinc-400 flex items-center gap-2">
+                <i class="bi bi-arrow-repeat animate-spin text-[#E7000B]"></i>
+                <span>Sending your request to our engineering team...</span>
+              </div>
+              <div v-if="submitError" class="p-3 rounded-lg bg-red-950/30 border border-red-500/40 text-red-400 text-xs">
+                {{ submitError }}
+              </div>
+              <div v-if="submitted" class="p-3 rounded-xl bg-white/[0.06] border border-white/[0.15] text-white text-xs font-medium">
+                ✓ Thank you! Our Lead Architect will contact you within 24 hours.
+              </div>
 
-                  <a
-                    :href="whatsappUSUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white hover:bg-zinc-200 text-zinc-950 font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-md"
-                  >
-                    <i class="bi bi-whatsapp text-[#E7000B]"></i>
-                    <span>Chat on WhatsApp Now</span>
-                  </a>
-                </div>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button type="submit" :disabled="submitting"
+                  class="resend-btn-brand !py-3 !px-6 w-full sm:w-auto cursor-pointer disabled:opacity-50">
+                  <span>Request Quote</span>
+                  <i class="bi bi-arrow-right text-xs"></i>
+                </button>
 
-              </form>
-            </div>
+                <a
+                  :href="whatsappUSUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="resend-btn-ghost !py-3 !px-5 w-full sm:w-auto"
+                >
+                  <i class="bi bi-whatsapp text-sm text-[#E7000B]"></i>
+                  <span>Chat on WhatsApp</span>
+                </a>
+              </div>
+            </form>
           </div>
 
         </div>

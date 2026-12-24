@@ -2,95 +2,74 @@
   <section
     id="contact"
     ref="contactSection"
-    class="contact-section bg-black text-zinc-200 py-24 lg:py-32 border-t border-white/[0.08] relative overflow-hidden"
+    class="contact-section bg-black text-zinc-200 py-20 lg:py-28 border-t border-white/[0.08] relative overflow-hidden"
   >
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl relative z-10">
       
-      <!-- Encabezado de la Sección -->
-      <div class="max-w-3xl mb-14 contact-header">
-        <div class="resend-badge mb-4">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
-          <span>Contacto Directo</span>
-        </div>
-        <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.06]">
-          Cotiza hoy tu <br />
-          <span class="text-[#E7000B]">
-            Software o Base de Datos.
-          </span>
-        </h2>
-        <p class="text-zinc-400 text-base sm:text-lg mt-4 leading-relaxed">
-          Cuéntanos qué deseas construir o mejorar. Un <strong class="text-white font-semibold">Ingeniero de Software Senior y Arquitecto de Bases de Datos</strong> analizará tu requerimiento y te entregará una propuesta clara en menos de 24 horas.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start contact-content">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start contact-content">
         
-        <!-- Columna Izquierda: Tarjetas de Coordenadas -->
-        <div class="lg:col-span-5 space-y-5">
-          
-          <!-- Sede Principal -->
-          <div class="resend-card p-7">
-            <div class="resend-hairline-top"></div>
-            <div class="flex items-start gap-4">
-              <div class="w-11 h-11 rounded-xl bg-[#E7000B]/15 border border-[#E7000B]/30 flex items-center justify-center text-[#E7000B] shrink-0">
-                <i class="bi bi-mortarboard-fill text-xl"></i>
-              </div>
-              <div class="space-y-1">
-                <span class="text-[11px] font-bold uppercase text-[#E7000B] tracking-wider">Autoridad Técnica &amp; Consultoría Senior</span>
-                <h3 class="text-lg font-display font-bold text-white">Ingenieros Senior &amp; Arquitectos de BD</h3>
-                <p class="text-zinc-400 text-sm">Desarrollo a medida, arquitectura SQL/NoSQL y mentoría técnica especializada.</p>
-              </div>
+        <!-- Columna Izquierda: Simple, Directa y Confiable (5 cols) -->
+        <div class="lg:col-span-5 space-y-8 contact-header">
+          <div class="space-y-4">
+            <div class="resend-badge">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
+              <span>Contacto Directo</span>
             </div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.08]">
+              Cotiza hoy tu <span class="text-[#E7000B]">Software o Base de Datos.</span>
+            </h2>
+            <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+              Cuéntanos qué deseas construir o mejorar. Un <strong class="text-white font-semibold">Ingeniero Senior</strong> analizará tu requerimiento y te responderá en menos de 24 horas.
+            </p>
           </div>
-          
-          <!-- Canales Directos -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+          <!-- Canales Directos Compactos -->
+          <div class="space-y-3 pt-2 border-t border-white/[0.08]">
             <a href="https://wa.me/573138066800?text=Hola%20CODEVS,%20quiero%20cotizar%20un%20proyecto%20de%20desarrollo%20de%20software%20/%20bases%20de%20datos." target="_blank" rel="noopener noreferrer" 
-               class="resend-card p-6 group block">
-              <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-white group-hover:bg-[#E7000B] group-hover:border-[#E7000B] transition-colors mb-4">
-                <i class="bi bi-whatsapp text-xl"></i>
+               class="flex items-center justify-between p-4 rounded-xl bg-[#09090b] border border-white/[0.08] hover:border-[#E7000B]/50 transition-colors group">
+              <div class="flex items-center gap-3.5">
+                <div class="w-9 h-9 rounded-lg bg-[#E7000B]/15 text-[#E7000B] flex items-center justify-center shrink-0">
+                  <i class="bi bi-whatsapp text-base"></i>
+                </div>
+                <div>
+                  <div class="text-sm font-bold text-white group-hover:text-[#E7000B] transition-colors">+57 313 806 6800</div>
+                  <div class="text-xs text-zinc-500">WhatsApp Directo • Respuesta &lt; 5 min</div>
+                </div>
               </div>
-              <span class="text-[11px] font-semibold uppercase text-zinc-500 tracking-wider">WhatsApp Directo</span>
-              <div class="text-base font-display font-bold text-white mt-1 group-hover:text-[#E7000B] transition-colors">+57 313 806 6800</div>
-              <p class="text-[#E7000B] text-xs mt-1 font-medium">Respuesta en &lt; 5 minutos</p>
+              <i class="bi bi-arrow-up-right text-xs text-zinc-500 group-hover:text-white"></i>
             </a>
 
             <a href="mailto:comercial@codevs.dev"
-               class="resend-card p-6 group block">
-              <div class="w-10 h-10 rounded-xl bg-[#E7000B]/15 border border-[#E7000B]/30 flex items-center justify-center text-[#E7000B] mb-4">
-                <i class="bi bi-envelope text-xl"></i>
+               class="flex items-center justify-between p-4 rounded-xl bg-[#09090b] border border-white/[0.08] hover:border-white/[0.2] transition-colors group">
+              <div class="flex items-center gap-3.5">
+                <div class="w-9 h-9 rounded-lg bg-white/[0.04] text-zinc-300 flex items-center justify-center shrink-0">
+                  <i class="bi bi-envelope text-base"></i>
+                </div>
+                <div>
+                  <div class="text-sm font-bold text-white">comercial@codevs.dev</div>
+                  <div class="text-xs text-zinc-500">Cotizaciones formales y licitaciones</div>
+                </div>
               </div>
-              <span class="text-[11px] font-semibold uppercase text-zinc-500 tracking-wider">Email Corporativo</span>
-              <div class="text-base font-display font-bold text-white mt-1 group-hover:text-[#E7000B] transition-colors">comercial@codevs.dev</div>
-              <p class="text-zinc-500 text-xs mt-1">Cotizaciones formales y licitaciones</p>
+              <i class="bi bi-arrow-up-right text-xs text-zinc-500 group-hover:text-white"></i>
             </a>
           </div>
 
-          <!-- Garantías de Compra Segura -->
-          <div class="resend-card p-6 space-y-3">
-            <div class="flex items-center gap-3">
-              <span class="relative flex h-2.5 w-2.5 shrink-0">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E7000B] opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#E7000B]"></span>
-              </span>
-              <span class="text-xs font-bold text-white uppercase tracking-wider">¿Por qué contratar a CODEVS hoy?</span>
-            </div>
-            <ul class="space-y-2 text-xs text-zinc-400">
-              <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-[#E7000B]"></i> Prototipo interactivo y diseño de BD en los primeros 7 días.</li>
-              <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-[#E7000B]"></i> Pagos seguros por hitos entregados y garantía por contrato.</li>
-              <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-[#E7000B]"></i> 100% propiedad intelectual del código fuente para tu empresa.</li>
-            </ul>
-          </div>
+          <!-- 3 Garantías Limpias -->
+          <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-400">
+            <li class="flex items-center gap-2.5"><i class="bi bi-check-circle-fill text-[#E7000B]"></i> Prototipo y diseño de BD en los primeros 7 días.</li>
+            <li class="flex items-center gap-2.5"><i class="bi bi-check-circle-fill text-[#E7000B]"></i> Pagos por hitos entregados y garantía por contrato.</li>
+            <li class="flex items-center gap-2.5"><i class="bi bi-check-circle-fill text-[#E7000B]"></i> 100% propiedad intelectual del código fuente.</li>
+          </ul>
         </div>
 
-        <!-- Columna Derecha: Formulario Interactivo -->
-        <div class="lg:col-span-7 resend-card p-7 sm:p-10 shadow-2xl">
+        <!-- Columna Derecha: Formulario Ultra-Sencillo (7 cols) -->
+        <div class="lg:col-span-7 resend-card p-6 sm:p-9 shadow-2xl">
           <div class="resend-hairline-top"></div>
           
-          <!-- Selector Rápido de Tipo de Proyecto -->
-          <div class="mb-6 space-y-3">
-            <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider">
-              1. Selecciona qué necesitas (clic rápido):
+          <!-- Selector Rápido -->
+          <div class="mb-6 space-y-2.5">
+            <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider">
+              ¿Qué necesitas?
             </label>
             <div class="flex flex-wrap gap-2">
               <button 
@@ -99,10 +78,10 @@
                 :key="type"
                 @click="selectProjectType(type)"
                 :class="[
-                  'px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-200 border cursor-pointer',
+                  'px-3 py-1.5 rounded-full text-xs font-semibold transition-colors border cursor-pointer',
                   selectedType === type 
-                    ? 'bg-red-600 text-white border-red-500 shadow-md shadow-red-950/40' 
-                    : 'bg-black/60 text-zinc-300 border-zinc-800 hover:border-zinc-600'
+                    ? 'bg-white text-black border-white' 
+                    : 'bg-black text-zinc-400 border-white/[0.08] hover:border-white/[0.2] hover:text-white'
                 ]"
               >
                 {{ type }}
@@ -110,57 +89,51 @@
             </div>
           </div>
 
-          <form ref="form" @submit.prevent="sendEmail" class="space-y-5">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <form ref="form" @submit.prevent="sendEmail" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Nombre Completo *</label>
-                <input type="text" name="name" v-model="nameField" placeholder="Ej. Juan Pérez" required
-                  class="w-full px-4 py-3.5 bg-black/60 border border-zinc-800 text-white placeholder-zinc-600 rounded-xl focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30 text-sm transition-all" />
+                <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Nombre Completo *</label>
+                <input type="text" name="name" v-model="nameField" placeholder="Juan Pérez" required
+                  class="w-full px-3.5 py-3 bg-black border border-white/[0.1] text-white placeholder-zinc-600 rounded-xl focus:outline-none focus:border-[#E7000B] text-sm transition-colors" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Correo o WhatsApp *</label>
-                <input type="text" name="email" v-model="emailField" placeholder="Ej. gerencia@empresa.com o +57 300..." required
-                  class="w-full px-4 py-3.5 bg-black/60 border border-zinc-800 text-white placeholder-zinc-600 rounded-xl focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30 text-sm transition-all" />
+                <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Correo o WhatsApp *</label>
+                <input type="text" name="email" v-model="emailField" placeholder="gerencia@empresa.com" required
+                  class="w-full px-3.5 py-3 bg-black border border-white/[0.1] text-white placeholder-zinc-600 rounded-xl focus:outline-none focus:border-[#E7000B] text-sm transition-colors" />
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Asunto o Tipo de Proyecto *</label>
-              <input type="text" name="subject" v-model="subjectField" placeholder="Ej. Desarrollo de Software a la Medida / Base de Datos" required
-                class="w-full px-4 py-3.5 bg-black/60 border border-zinc-800 text-white placeholder-zinc-600 rounded-xl focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30 text-sm transition-all" />
+              <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Cuéntanos brevemente tu proyecto *</label>
+              <textarea name="message" v-model="messageField" rows="3" placeholder="¿Qué sistema quieres crear, automatizar o escalar?" required
+                class="w-full px-3.5 py-3 bg-black border border-white/[0.1] text-white placeholder-zinc-600 rounded-xl focus:outline-none focus:border-[#E7000B] text-sm transition-colors resize-none"></textarea>
             </div>
 
-            <div>
-              <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Cuéntanos brevemente tu necesidad *</label>
-              <textarea name="message" v-model="messageField" rows="4" placeholder="¿Qué proceso deseas automatizar, qué sistema quieres crear o qué base de datos/entrenamiento necesitas?" required
-                class="w-full px-4 py-3.5 bg-black/60 border border-zinc-800 text-white placeholder-zinc-600 rounded-xl focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30 text-sm transition-all"></textarea>
-            </div>
-
-            <div class="pt-2">
-              <div v-if="loading" class="text-sm text-zinc-400 mb-3 flex items-center gap-2">
-                <i class="bi bi-arrow-repeat animate-spin text-red-500"></i>
-                <span>Enviando solicitud internamente a nuestro equipo...</span>
+            <div class="pt-2 space-y-3">
+              <div v-if="loading" class="text-xs text-zinc-400 flex items-center gap-2">
+                <i class="bi bi-arrow-repeat animate-spin text-[#E7000B]"></i>
+                <span>Enviando solicitud a nuestro equipo...</span>
               </div>
-              <div v-if="error" class="text-sm text-red-500 mb-3 p-3 rounded-lg bg-red-950/30 border border-red-500/40">{{ error }}</div>
-              <div v-if="success" class="text-sm text-white mb-3 p-3.5 rounded-xl bg-white/10 border border-white/30 font-semibold">
-                ✓ ¡Solicitud enviada con éxito! Hemos recibido la notificación en nuestro correo y un Ingeniero Senior te contactará muy pronto.
+              <div v-if="error" class="text-xs text-red-400 p-3 rounded-lg bg-red-950/30 border border-red-500/40">{{ error }}</div>
+              <div v-if="success" class="text-xs text-white p-3 rounded-xl bg-white/[0.06] border border-white/[0.15] font-medium">
+                ✓ ¡Solicitud enviada! Un Ingeniero Senior te contactará en menos de 24 horas.
               </div>
 
               <div class="flex flex-wrap items-center gap-3">
                 <button type="submit" :disabled="loading"
-                  class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#E7000B] hover:bg-[#d0000a] text-white font-bold uppercase tracking-wider px-8 py-4 rounded-xl transition duration-300 shadow-xl shadow-red-950/40 hover:-translate-y-0.5 disabled:opacity-50 text-sm cursor-pointer">
-                  <span>Solicitar Cotización y Prototipo</span>
-                  <i class="bi bi-send-fill text-sm"></i>
+                  class="resend-btn-brand !py-3 !px-6 w-full sm:w-auto cursor-pointer disabled:opacity-50">
+                  <span>Solicitar Cotización</span>
+                  <i class="bi bi-arrow-right text-xs"></i>
                 </button>
 
                 <a
                   href="https://wa.me/573138066800?text=Hola%20CODEVS,%20quiero%20cotizar%20un%20proyecto%20directamente%20por%20WhatsApp."
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white hover:bg-zinc-200 text-zinc-950 font-bold px-6 py-4 rounded-xl transition duration-200 text-sm shadow-md"
+                  class="resend-btn-ghost !py-3 !px-5 w-full sm:w-auto"
                 >
-                  <i class="bi bi-whatsapp text-base text-[#E7000B]"></i>
-                  <span>Prefiero cotizar por WhatsApp</span>
+                  <i class="bi bi-whatsapp text-sm text-[#E7000B]"></i>
+                  <span>Prefiero WhatsApp</span>
                 </a>
               </div>
             </div>
