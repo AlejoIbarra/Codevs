@@ -416,71 +416,69 @@
       </div>
     </section>
 
-    <!-- 4. SOLUTIONS SECTION (Unified Resend Dark Bento Grid) -->
-    <section id="services" class="relative bg-black text-white py-24 lg:py-32 border-t border-white/[0.08]">
+    <!-- 4. SOLUTIONS SECTION (Clean Light Contrast Bento Grid) -->
+    <section id="services" class="relative bg-[#FAFAFA] text-zinc-950 py-24 lg:py-28 border-t border-zinc-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         <!-- Section Header -->
-        <div class="max-w-3xl mb-14 lg:mb-16">
-          <div class="resend-badge mb-4">
+        <div class="max-w-3xl mb-12 lg:mb-14">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-zinc-200 text-xs font-semibold text-zinc-700 mb-4">
             <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
             <span>Ingénierie &amp; Solutions</span>
           </div>
-          <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.06]">
+          <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-zinc-950 tracking-tight leading-[1.06]">
             Solutions <span class="text-[#E7000B]">Sur Mesure.</span>
           </h2>
-          <p class="text-zinc-400 text-base sm:text-lg mt-4 font-normal leading-relaxed">
-            Développement logiciel sur mesure, architecture de bases de données haute concurrence et automatisation par IA pour la <strong class="text-white font-semibold">France et l'Union Européenne</strong>. Conçu par des <strong class="text-white font-semibold">architectes logiciels seniors</strong> pour maximiser votre ROI.
+          <p class="text-zinc-600 text-base sm:text-lg mt-4 font-normal leading-relaxed">
+            Développement logiciel sur mesure, architecture de bases de données haute concurrence et automatisation par IA pour la <strong class="text-zinc-950 font-semibold">France et l'Union Européenne</strong>. Conçu par des <strong class="text-zinc-950 font-semibold">architectes logiciels seniors</strong> pour maximiser votre ROI.
           </p>
         </div>
 
         <!-- Clean 2-Column Bento Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 relative pb-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 relative pb-6">
           <article
             v-for="(item, index) in solutions"
             :key="index"
-            class="resend-card group p-7 sm:p-9 flex flex-col justify-between"
+            class="bg-white border border-zinc-200 hover:border-zinc-400 rounded-2xl group p-7 sm:p-8 flex flex-col justify-between shadow-sm transition-colors duration-200"
           >
-            <div class="resend-hairline-top"></div>
-
             <div>
               <div class="flex items-center justify-between gap-4 mb-5">
                 <div class="flex items-center gap-3">
                   <span class="text-2xl font-extrabold text-[#E7000B] tracking-tight">
                     0{{ index + 1 }}
                   </span>
-                  <div class="w-9 h-9 rounded-lg bg-[#E7000B]/15 border border-[#E7000B]/30 text-[#E7000B] flex items-center justify-center text-base">
+                  <div class="w-9 h-9 rounded-lg bg-red-50 border border-red-100 text-[#E7000B] flex items-center justify-center text-base">
                     <i :class="item.icon"></i>
                   </div>
                 </div>
                 <NuxtLink
                   :to="item.link"
-                  class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.08] hover:bg-[#E7000B] hover:border-[#E7000B] text-zinc-300 hover:text-white flex items-center justify-center transition-colors"
+                  class="w-9 h-9 rounded-lg bg-zinc-100 border border-zinc-200 hover:bg-[#E7000B] hover:border-[#E7000B] text-zinc-700 hover:text-white flex items-center justify-center transition-colors"
                 >
                   <i class="bi bi-arrow-up-right text-xs"></i>
                 </NuxtLink>
               </div>
 
-              <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug mb-3 group-hover:text-[#E7000B] transition-colors">
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight leading-snug mb-3 group-hover:text-[#E7000B] transition-colors">
                 {{ item.title }}
               </h3>
 
-              <p class="text-zinc-400 text-sm sm:text-base leading-relaxed font-normal mb-5">
+              <p class="text-zinc-600 text-sm sm:text-base leading-relaxed font-normal mb-5">
                 {{ item.description }}
               </p>
 
-              <div class="flex flex-wrap gap-1.5 mb-6">
+              <div class="flex flex-wrap gap-1.5 mb-5">
                 <span
                   v-for="(tag, tIdx) in item.tags"
                   :key="tIdx"
-                  class="px-2.5 py-0.5 rounded-md bg-white/[0.04] text-zinc-400 text-[11px] font-medium border border-white/[0.08]"
+                  class="px-2.5 py-0.5 rounded-md bg-zinc-100 text-zinc-700 text-[11px] font-medium border border-zinc-200"
                 >
                   {{ tag }}
                 </span>
               </div>
             </div>
 
-            <div class="pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
+            <div class="pt-4 border-t border-zinc-100 flex flex-wrap items-center justify-between gap-4">
               <a
                 href="#contact"
                 class="resend-btn-brand !py-2 !px-4 !text-xs"
@@ -490,7 +488,7 @@
               </a>
               <NuxtLink
                 :to="item.link"
-                class="inline-flex items-center gap-1.5 text-zinc-400 font-semibold text-xs sm:text-sm group/link hover:text-white transition-colors"
+                class="inline-flex items-center gap-1.5 text-zinc-700 font-semibold text-xs sm:text-sm group/link hover:text-[#E7000B] transition-colors"
               >
                 <span>{{ item.cta }}</span>
                 <i class="bi bi-arrow-right text-xs group-hover/link:translate-x-1 transition-transform"></i>
@@ -502,10 +500,7 @@
       </div>
     </section>
 
-    <!-- 5. NEVER DONE HORIZONTAL SHOWCASE (Auto-detects /fr) -->
-    <NeverDoneSection />
-
-    <!-- 6. PORTFOLIO SECTION (Unified Resend Dark Theme) -->
+    <!-- 5. PORTFOLIO SECTION (Dark Contrast) -->
     <section id="portfolio" class="relative bg-black overflow-hidden py-24 lg:py-32 border-t border-white/[0.08] text-white">
       <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
         
@@ -627,18 +622,18 @@
       </div>
     </section>
 
-    <!-- 7. FAQ SECTION (Tailored for France & EU CTOs & Founders - Resend Unified) -->
-    <section id="faq" class="bg-black text-white py-24 lg:py-32 border-t border-white/[0.08]">
+    <!-- 6. FAQ SECTION (Clean White Contrast Accordion) -->
+    <section id="faq" class="bg-white text-zinc-950 py-20 lg:py-24 border-t border-zinc-200">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-14">
-          <div class="resend-badge mb-4">
+        <div class="text-center mb-12">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-xs font-semibold text-zinc-700 mb-4">
             <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
             <span>Questions Fréquentes</span>
           </div>
-          <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-zinc-950 tracking-tight">
             Questions Fréquentes <span class="text-[#E7000B]">(France &amp; UE)</span>
           </h2>
-          <p class="text-zinc-400 text-base sm:text-lg mt-4">
+          <p class="text-zinc-600 text-base sm:text-lg mt-4">
             Tout ce que les CTOs, DSI et fondateurs en France et dans l'Union Européenne doivent savoir avant de collaborer avec CODEVS.
           </p>
         </div>
@@ -647,16 +642,16 @@
           <div
             v-for="(item, i) in faqs"
             :key="i"
-            class="resend-card"
+            class="bg-[#FAFAFA] border border-zinc-200 hover:border-zinc-400 rounded-2xl overflow-hidden transition-colors"
           >
             <button
               @click="activeFaq = activeFaq === i ? null : i"
-              class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-white text-base sm:text-lg cursor-pointer"
+              class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-zinc-950 text-base sm:text-lg cursor-pointer"
             >
               <span>{{ item.question }}</span>
               <i class="bi text-[#E7000B] text-xl transition-transform" :class="activeFaq === i ? 'bi-dash-lg' : 'bi-plus-lg'"></i>
             </button>
-            <div v-show="activeFaq === i" class="px-6 pb-6 text-zinc-400 text-sm sm:text-base leading-relaxed border-t border-white/[0.06] pt-4">
+            <div v-show="activeFaq === i" class="px-6 pb-6 text-zinc-600 text-sm sm:text-base leading-relaxed border-t border-zinc-200 pt-4">
               {{ item.answer }}
             </div>
           </div>
@@ -818,7 +813,6 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import emailjs from 'emailjs-com';
 import MindMarketTimelineSection from '~/components/MindMarketTimelineSection.vue';
-import NeverDoneSection from '~/components/NeverDoneSection.vue';
 
 const whatsappFRUrl = 'https://wa.me/573138066800?text=Bonjour%20CODEVS%2C%20je%20souhaite%20chiffrer%20un%20projet%20de%20d%C3%A9veloppement%20logiciel%2C%20base%20de%20donn%C3%A9es%20ou%20IA%20pour%20la%20France%20/%20l%27Union%20Europ%C3%A9enne.';
 

@@ -3,25 +3,22 @@
     <!-- 1. Hero con estilo Mesh Gradient, Tecnologías Integradas y Botones Bounce MindMarket -->
     <HeroSectionComponent />
 
-    <!-- 2. Experiencia MindMarket: The Thread SVG Timeline, 4 Bounce Story Tiles, Sticky Numbers Stack & Deluxe Callout -->
+    <!-- 2. Propuesta de Valor, Cohete Interactivo, Métricas y Proceso en 3 Pasos (Fondo Blanco Limpio) -->
     <MindMarketTimelineSection />
 
-    <!-- 3. Sección de Clientes & Casos de Éxito Empresariales (Sin Huellas Prioridad #1) -->
+    <!-- 3. Sección de Clientes & Casos de Éxito Empresariales (Fondo Negro) -->
     <ClientsSection />
 
-    <!-- 4. Showcase Horizontal de Co-Creación -->
-    <NeverDoneSection />
-
-    <!-- 5. Soluciones con Stacking Cards 01 a 08 -->
+    <!-- 4. Soluciones que Venden (Bento Grid Fondo Blanco Suave) -->
     <ServicesSection />
 
-    <!-- 6. Portafolio de Proyectos y Casos de Éxito con Filtros Interactivos -->
+    <!-- 5. Portafolio de Proyectos y Casos de Éxito con Filtros (Fondo Negro) -->
     <PortfolioSection />
 
-    <!-- 7. Sección de Blog & Tendencias Tecnológicas -->
+    <!-- 6. Blog Técnico & SEO (Fondo Blanco Suave) -->
     <BlogSection />
 
-    <!-- 8. Sección FAQ para Dominar el Algoritmo de Google y Búsquedas por IA -->
+    <!-- 7. Preguntas Frecuentes para Dominar Google e IA (Fondo Blanco Suave) -->
     <FaqSection />
 
     <!-- 9. Teaser de Carreras & Trabaja con Nosotros (Solo visible en Colombia) -->
@@ -49,7 +46,6 @@
 import HeroSectionComponent from '~/components/HeroSectionComponent.vue';
 import MindMarketTimelineSection from '~/components/MindMarketTimelineSection.vue';
 import ClientsSection from '~/components/ClientsSection.vue';
-import NeverDoneSection from '~/components/NeverDoneSection.vue';
 import ServicesSection from '~/components/ServicesSection.vue';
 import PortfolioSection from '~/components/PortfolioSection.vue';
 import BlogSection from '~/components/BlogSection.vue';

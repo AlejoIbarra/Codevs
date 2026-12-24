@@ -1,47 +1,45 @@
 <template>
   <section id="services" ref="servicesSection"
-    class="services-section relative bg-black text-white py-24 lg:py-32 border-t border-white/[0.08]">
+    class="services-section relative bg-[#FAFAFA] text-zinc-950 py-24 lg:py-28 border-t border-zinc-200">
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-      <!-- Encabezado Unificado Estilo Resend -->
-      <div class="max-w-3xl mb-14 lg:mb-16 services-header">
-        <div class="resend-badge mb-4">
+      <!-- Encabezado Limpio -->
+      <div class="max-w-3xl mb-12 lg:mb-14 services-header">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-zinc-200 text-xs font-semibold text-zinc-700 mb-4">
           <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
           <span>Capacidades &amp; Arquitectura</span>
         </div>
-        <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.06]">
+        <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-zinc-950 tracking-tight leading-[1.06]">
           Soluciones <span class="text-[#E7000B]">a la Medida.</span>
         </h2>
-        <p class="text-zinc-400 text-base sm:text-lg mt-4 font-normal leading-relaxed">
-          Desarrollo de software a la medida, arquitectura de bases de datos y automatización con IA. Diseñadas por <strong class="text-white font-semibold">ingenieros senior y arquitectos especialistas en software y bases de datos</strong> para multiplicar la rentabilidad de tu empresa.
+        <p class="text-zinc-600 text-base sm:text-lg mt-4 font-normal leading-relaxed">
+          Desarrollo de software a la medida, arquitectura de bases de datos y automatización con IA. Diseñadas por <strong class="text-zinc-950 font-semibold">ingenieros senior y arquitectos especialistas en software y bases de datos</strong> para multiplicar la rentabilidad de tu empresa.
         </p>
       </div>
 
-      <!-- Unified Resend Bento Grid (Replaces heavy stacking cards for speed & visual cohesion) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 relative pb-8">
+      <!-- Bento Grid Claro y Legible -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 relative pb-6">
         <article
           v-for="(item, index) in solutions"
           :key="index"
-          class="resend-card group p-7 sm:p-9 flex flex-col justify-between"
+          class="bg-white border border-zinc-200 hover:border-zinc-400 rounded-2xl group p-7 sm:p-8 flex flex-col justify-between shadow-sm transition-colors duration-200"
         >
-          <div class="resend-hairline-top"></div>
-
           <div>
             <!-- Fila Superior: Número + Categoría -->
-            <div class="flex items-center justify-between gap-4 mb-6">
+            <div class="flex items-center justify-between gap-4 mb-5">
               <div class="flex items-center gap-3">
                 <span class="text-2xl sm:text-3xl font-extrabold text-[#E7000B] tracking-tight">
                   {{ item.number }}
                 </span>
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08]">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200">
                   {{ item.tag }}
                 </span>
               </div>
 
               <NuxtLink
                 :to="item.link"
-                class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.08] hover:bg-[#E7000B] hover:border-[#E7000B] text-zinc-300 hover:text-white flex items-center justify-center transition-colors"
+                class="w-9 h-9 rounded-lg bg-zinc-100 border border-zinc-200 hover:bg-[#E7000B] hover:border-[#E7000B] text-zinc-700 hover:text-white flex items-center justify-center transition-colors"
                 aria-label="Explorar solución"
               >
                 <i class="bi bi-arrow-up-right text-xs"></i>
@@ -49,23 +47,23 @@
             </div>
 
             <!-- Título & Subtítulo -->
-            <div class="space-y-2.5 mb-6">
-              <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug group-hover:text-[#E7000B] transition-colors">
+            <div class="space-y-2 mb-5">
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight leading-snug group-hover:text-[#E7000B] transition-colors">
                 <NuxtLink :to="item.link">
                   {{ item.title }}
                 </NuxtLink>
               </h3>
-              <p class="text-zinc-300 text-sm sm:text-base font-medium leading-relaxed">
+              <p class="text-zinc-700 text-sm sm:text-base font-medium leading-relaxed">
                 {{ item.subtitle }}
               </p>
-              <p class="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
+              <p class="text-xs sm:text-sm text-zinc-500 font-normal leading-relaxed">
                 {{ item.description }}
               </p>
             </div>
           </div>
 
           <!-- Fila Inferior: CTAs Limpios -->
-          <div class="pt-5 border-t border-white/[0.08] flex items-center justify-between gap-4">
+          <div class="pt-4 border-t border-zinc-100 flex items-center justify-between gap-4">
             <a
               href="#contact"
               class="resend-btn-brand !py-2 !px-4 !text-xs"
@@ -75,7 +73,7 @@
             </a>
             <NuxtLink
               :to="item.link"
-              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white transition-colors"
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-zinc-700 hover:text-[#E7000B] transition-colors"
             >
               <span>Ver detalle</span>
               <i class="bi bi-arrow-right text-xs"></i>
@@ -85,25 +83,25 @@
       </div>
 
       <!-- Métricas de Impacto & Credenciales -->
-      <div class="mt-16 pt-12 border-t border-white/[0.08] grid grid-cols-2 md:grid-cols-4 gap-8 text-center services-metrics-bar">
+      <div class="mt-14 pt-10 border-t border-zinc-200 grid grid-cols-2 md:grid-cols-4 gap-8 text-center services-metrics-bar">
         <div class="space-y-1 services-metric">
-          <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">+45</div>
-          <div class="text-xs font-semibold uppercase tracking-wider text-zinc-300 mt-1.5">Proyectos Entregados</div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-zinc-950 tracking-tight">+45</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-zinc-700 mt-1.5">Proyectos Entregados</div>
           <div class="text-xs text-zinc-500">Plataformas, web y apps</div>
         </div>
         <div class="space-y-1 services-metric">
           <div class="text-3xl sm:text-4xl font-extrabold text-[#E7000B] tracking-tight">100%</div>
-          <div class="text-xs font-semibold uppercase tracking-wider text-zinc-300 mt-1.5">Código a la Medida</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-zinc-700 mt-1.5">Código a la Medida</div>
           <div class="text-xs text-zinc-500">Cero plantillas prefabricadas</div>
         </div>
         <div class="space-y-1 services-metric">
-          <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">#1 SEO</div>
-          <div class="text-xs font-semibold uppercase tracking-wider text-zinc-300 mt-1.5">Ranking en Google</div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-zinc-950 tracking-tight">#1 SEO</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-zinc-700 mt-1.5">Ranking en Google</div>
           <div class="text-xs text-zinc-500">En Colombia y LATAM</div>
         </div>
         <div class="space-y-1 services-metric">
-          <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">60 FPS</div>
-          <div class="text-xs font-semibold uppercase tracking-wider text-zinc-300 mt-1.5">Velocidad Extrema</div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-zinc-950 tracking-tight">60 FPS</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-zinc-700 mt-1.5">Velocidad Extrema</div>
           <div class="text-xs text-zinc-500">100% Core Web Vitals</div>
         </div>
       </div>

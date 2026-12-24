@@ -1,38 +1,38 @@
 <template>
-  <section id="faq" class="relative bg-black text-white py-24 lg:py-32 overflow-hidden border-t border-white/[0.08]">
+  <section id="faq" class="relative bg-white text-zinc-950 py-20 lg:py-24 overflow-hidden border-t border-zinc-200">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       
       <!-- Encabezado de la Sección FAQ -->
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <div class="resend-badge mb-4">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-xs font-semibold text-zinc-700 mb-4">
           <span class="w-1.5 h-1.5 rounded-full bg-[#E7000B]"></span>
           <span>Preguntas Frecuentes</span>
         </div>
-        <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.08]">
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-zinc-950 tracking-tight leading-[1.08]">
           Dudas sobre <span class="text-[#E7000B]">Desarrollo de Software, Bases de Datos e IA</span>
         </h2>
-        <p class="text-zinc-400 text-base sm:text-lg mt-4 leading-relaxed">
+        <p class="text-zinc-600 text-base sm:text-lg mt-4 leading-relaxed">
           Resolvemos tus dudas sobre desarrollo de software a la medida, arquitectura de bases de datos, consultoría técnica y automatización en Colombia, Latinoamérica y Estados Unidos.
         </p>
       </div>
 
-      <!-- Acordeón Interactivo Estilo Resend -->
+      <!-- Acordeón Interactivo Limpio -->
       <div class="space-y-3">
         <div 
           v-for="(faq, index) in faqs" 
           :key="index"
-          class="resend-card"
+          class="bg-[#FAFAFA] border border-zinc-200 hover:border-zinc-400 rounded-2xl overflow-hidden transition-colors"
         >
           <button 
             @click="toggle(index)"
             class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 focus:outline-none cursor-pointer group"
             :aria-expanded="openIndex === index"
           >
-            <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-[#E7000B] transition-colors">
+            <h3 class="text-base sm:text-lg font-bold text-zinc-950 group-hover:text-[#E7000B] transition-colors">
               {{ faq.question }}
             </h3>
             <span 
-              class="w-8 h-8 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0 text-zinc-400 transition-all duration-200"
+              class="w-8 h-8 rounded-lg bg-white border border-zinc-200 flex items-center justify-center shrink-0 text-zinc-600 transition-all duration-200"
               :class="{ 'rotate-180 bg-[#E7000B] text-white border-[#E7000B]': openIndex === index }"
             >
               <i class="bi bi-chevron-down text-xs"></i>
@@ -41,7 +41,7 @@
           
           <div 
             v-show="openIndex === index"
-            class="px-5 pb-5 sm:px-6 sm:pb-6 text-zinc-400 text-sm sm:text-base leading-relaxed border-t border-white/[0.06] pt-4"
+            class="px-5 pb-5 sm:px-6 sm:pb-6 text-zinc-600 text-sm sm:text-base leading-relaxed border-t border-zinc-200 pt-4"
           >
             <p>{{ faq.answer }}</p>
           </div>
@@ -49,8 +49,8 @@
       </div>
 
       <!-- Banner de Contacto -->
-      <div class="mt-12 text-center">
-        <p class="text-zinc-400 text-sm">
+      <div class="mt-10 text-center">
+        <p class="text-zinc-600 text-sm">
           ¿Tienes una pregunta específica sobre tu proyecto? 
           <a href="#contact" class="text-[#E7000B] font-semibold hover:underline ml-1">
             Habla directamente con nuestro equipo de ingeniería →
